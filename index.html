@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTP Winnipeg Transit</title>
+<meta name="claude:search" content="Winnipeg Transit on-time performance dashboard by route, stop and month, October to December 2026. A table with a per-route breakdown and a stop map with month and route filters, colored from red (worst) to green (best). Similar to a Power BI report.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: barra superior con pestañas; la vista llena el resto. Mapa = panel lateral de filtros + lienzo. */
+:root{--bg:#f4f5f2;--panel:#ffffff;--ink:#1b2320;--mute:#5f6b66;--line:#dfe3de;--accent:#0b5d57;--map:#eceee9;
+--f-body:"IBM Plex Sans",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--panel:#1a211e;--ink:#e6ebe8;--mute:#92a09a;--line:#2b3531;--accent:#4fb8ad;--map:#161c1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--panel:#1a211e;--ink:#e6ebe8;--mute:#92a09a;--line:#2b3531;--accent:#4fb8ad;--map:#161c1a;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body);display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;font-weight:600;margin:0;text-wrap:balance}
+header .sub{color:var(--mute);font-size:12.5px;flex:1 1 280px}
+nav{display:flex;gap:4px}
+nav button{border:1px solid var(--line);background:transparent;padding:6px 14px;border-radius:6px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:none}
+.view.on{display:flex}
+</style>
+<header>
+  <h1>On time performance, Winnipeg Transit</h1>
+  <div class="sub" id="sub">Loading data…</div>
+  <nav aria-label="Views">
+    <button id="t-rutas" aria-pressed="true">Routes by month</button>
+    <button id="t-mapa" aria-pressed="false">Map</button>
+    <button id="t-hora" aria-pressed="false">Time of day</button>
+  </nav>
+</header>
+<main>
+<section class="view on" id="v-rutas">
+<style>
+#v-rutas{flex-direction:column;padding:12px 16px 16px;gap:10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar input[type=search]{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);width:180px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.note{color:var(--mute);font-size:12.5px}
+.tw{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--panel);z-index:1;cursor:pointer;font-weight:600;font-size:12.5px;border-bottom:2px solid var(--line)}
+thead th[aria-sort]::after{content:attr(data-arrow);color:var(--accent);margin-left:4px}
+tr.route td:first-child{font-weight:600}
+tr.route{cursor:pointer}
+tr.route:hover td:not(.cell){background:color-mix(in srgb,var(--accent) 8%,transparent)}
+tr.all td{font-weight:600;background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+tr.dest{cursor:pointer}
+tr.dest td:first-child{padding-left:30px}
+tr.dest:hover td:not(.cell){background:color-mix(in srgb,var(--accent) 6%,transparent)}
+tr.dest.open .caret{transform:rotate(90deg)}
+.vc{font-weight:400;font-size:11.5px;color:var(--mute);margin-left:6px}
+tr.stop td{font-size:12.5px;color:var(--mute)}
+tr.stop td:first-child{padding-left:62px;font-family:var(--f-mono)}
+.caret{display:inline-block;width:16px;color:var(--mute);transition:transform .15s}
+tr.open .caret{transform:rotate(90deg)}
+.cell{font-family:var(--f-mono);color:var(--ink)}
+.dash{color:var(--mute)}
+</style>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search route" aria-label="Search route">
+    <button class="chip" id="under" aria-pressed="false">Only below the 75% target</button>
+    <span class="note">Click a route to see its destinations, then a destination to see its stops, lowest OTP first.</span>
+  </div>
+  <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section class="view" id="v-mapa">
+<style>
+#v-mapa{flex-direction:row}
+aside{width:300px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;padding:12px;min-height:0;overflow:auto}
+aside h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;font-weight:600}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;border:1px solid var(--line);background:transparent;padding:6px 4px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#rq{width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.rl{display:flex;flex-direction:column;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:6px}
+.ri{display:flex;align-items:center;gap:8px;padding:4px 8px;cursor:pointer;border-bottom:1px solid var(--line)}
+.ri:last-child{border-bottom:0}
+.ri input{margin:0}
+.ri.v{padding-left:30px;font-size:13px;color:var(--mute)}
+.ri b{font-weight:600}
+.ri .p{margin-left:auto;font-family:var(--f-mono);font-size:12px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.links{display:flex;gap:12px;margin-top:6px}
+.links button{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+.legend .grad{height:10px;border-radius:5px;margin:2px 0 4px}
+.legend .ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.stats div{border:1px solid var(--line);border-radius:6px;padding:6px 2px}
+.stats b{display:block;font-size:17px;font-family:var(--f-mono);font-weight:500}
+.stats span{font-size:11.5px;color:var(--mute)}
+.worst{display:flex;flex-direction:column}
+.worst button{display:flex;gap:8px;border:0;border-bottom:1px solid var(--line);background:none;padding:5px 2px;cursor:pointer;text-align:left}
+.worst .p{margin-left:auto;font-family:var(--f-mono);font-size:12px}
+#map{flex:1;min-width:0;background:var(--map)}
+.leaflet-container{font-family:var(--f-body)}
+.leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.4}
+.leaflet-popup-content b{font-family:var(--f-mono)}
+@media (max-width:760px){#v-mapa{flex-direction:column}aside{width:auto;max-height:46%;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+  <aside>
+    <div><h2>Month</h2><div class="seg" id="months"></div></div>
+    <div>
+      <h2>Route</h2>
+      <div class="seg" id="rsort" style="margin-bottom:6px"></div>
+      <input type="search" id="rq" placeholder="Search route" aria-label="Search route on the map">
+      <div class="rl" id="rl" role="group" aria-label="Routes"></div>
+      <div class="links"><button id="clr">Show all</button><span class="note" id="rsel"></span></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="legend"><h2>OTP by stop</h2><div class="grad" id="grad"></div>
+      <div class="ticks"><span>50% or less</span><span>75%</span><span>90% or more</span></div>
+      <div class="note" style="margin-top:6px">Gray lines show the route network. Selected routes are drawn thicker.</div></div>
+    <div><h2>Stops with the lowest OTP</h2><div class="worst" id="worst"></div><div class="note" style="margin-top:6px">Only stops with 10 or more departures.</div></div>
+  </aside>
+  <div id="map" role="img" aria-label="Map of stops colored by on-time performance"></div>
+</section>
+<section class="view" id="v-hora">
+<style>
+#v-hora{flex-direction:column;padding:12px 16px 16px;gap:12px;overflow:auto}
+.hgrid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:16px;align-items:start}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.card h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:600}
+.hb{display:grid;grid-template-columns:96px 1fr 120px;gap:8px;align-items:center;padding:2px 0;font-size:12.5px}
+.hb .t{font-family:var(--f-mono);color:var(--mute)}
+.hb .tr{position:relative;height:16px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:3px}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.hb .tr u{position:absolute;top:-2px;bottom:-2px;width:0;border-left:1.5px dashed var(--ink);opacity:.55}
+.hb .v{font-family:var(--f-mono);font-size:12px;text-align:right}
+.hb .v em{font-style:normal;color:var(--mute)}
+.band{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
+.band b{font-family:var(--f-mono);font-weight:500}
+.band span{color:var(--mute);font-size:12px}
+.hm{border-collapse:separate;border-spacing:0;font-size:12px;font-family:var(--f-mono)}
+.hm th,.hm td{padding:3px 4px;text-align:center;white-space:nowrap}
+.hm th{position:sticky;top:0;background:var(--panel);cursor:pointer;font-weight:500;color:var(--mute);z-index:2}
+.hm th:first-child,.hm td:first-child{position:sticky;left:0;background:var(--panel);text-align:left;font-family:var(--f-body);z-index:1;padding-right:10px}
+.hm th:first-child{z-index:3}
+.hm td.c{min-width:38px}
+.hm td.low{opacity:.45}
+.hm th[aria-sort]::after{content:" ▼";font-size:9px}
+.hmw{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.wl button{display:flex;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:5px 2px;cursor:pointer;text-align:left;font-size:12.5px}
+.wl .p{margin-left:auto;font-family:var(--f-mono)}
+</style>
+  <div class="bar">
+    <div class="seg" id="hm-month" style="min-width:230px"></div>
+    <div class="seg" id="hm-day" style="min-width:300px"></div>
+  </div>
+  <div class="hgrid">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card"><h2>Time bands</h2><div id="bands"></div><div class="note" style="margin-top:6px">Scheduled departure time. Bands: Early 0:00-5:59, AM peak 6:00-8:59, Midday 9:00-14:59, PM peak 15:00-17:59, Evening 18:00-20:59, Late 21:00+.</div></div>
+      <div class="card"><h2>Worst route and time slots</h2><div class="wl" id="hw"></div><div class="note" style="margin-top:6px">Route destination and scheduled hour, 100 or more departures.</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="card"><h2>OTP by scheduled hour</h2><div id="hbars"></div><div class="note" style="margin-top:6px">Dashed line: 75% target. Right column: departures.</div></div>
+      <div class="card" style="min-width:0">
+        <h2>Route by hour</h2>
+        <div class="bar" style="margin-bottom:8px"><input type="search" id="hq" placeholder="Search route or destination" aria-label="Search route"><div class="seg" id="hlv" style="width:230px"></div></div>
+        <div class="hmw"><table class="hm" id="hm"></table></div>
+        <div class="note" style="margin-top:6px">Click an hour header to sort by the lowest OTP in that hour. Faded cells have fewer than 30 departures.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const MONTHS=[['2026-10','Oct'],['2026-11','Nov'],['2026-12','Dec']];
+const $=id=>document.getElementById(id);
+let rows=[],routes=[],byRoute=new Map(),ROUTES={};
+const st={sort:'route',dir:1,q:'',under:false,open:new Set(),openV:new Set(),month:'all',sel:new Set(),rq:'',rs:'route'};
+const pct=(o,n)=>n?o/n:null;
+const fmt=p=>p==null?'–':(p*100).toFixed(1)+'%';
+const cmp=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
+const dl=d=>d||'(no destination listed)';
+const add=(o,m,n,on)=>{const x=o.m[m]||(o.m[m]={n:0,on:0});x.n+=n;x.on+=on;o.n+=n;o.on+=on};
+// Scale: 50% or less = red, 75% = amber, 90% or more = green
+function hue(p){const t=Math.max(.5,Math.min(.9,p));return t<.75?(t-.5)/.25*42:42+(t-.75)/.15*88}
+const col=(p,a=1)=>`hsla(${hue(p).toFixed(0)},72%,44%,${a})`;
+$('grad').style.background=`linear-gradient(90deg,${[.5,.6,.7,.75,.8,.9].map(p=>col(p)).join(',')})`;
+
+fetch('data.csv').then(r=>r.text()).then(t=>{
+  rows=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],stop:c[2],lat:+c[3],lon:+c[4],month:c[5],n:+c[6],on:+c[7]}});
+  for(const r of rows){
+    let o=byRoute.get(r.route);if(!o){o={route:r.route,m:{},n:0,on:0,v:new Map()};byRoute.set(r.route,o)}
+    add(o,r.month,r.n,r.on);
+    let v=o.v.get(r.dest);if(!v){v={dest:r.dest,m:{},n:0,on:0,stops:new Map()};o.v.set(r.dest,v)}
+    add(v,r.month,r.n,r.on);
+    let s=v.stops.get(r.stop);if(!s){s={stop:r.stop,m:{},n:0,on:0};v.stops.set(r.stop,s)}
+    add(s,r.month,r.n,r.on);
+  }
+  routes=[...byRoute.keys()].sort(cmp);
+  const tn=rows.reduce((a,r)=>a+r.n,0),to=rows.reduce((a,r)=>a+r.on,0);
+  const nv=[...byRoute.values()].reduce((a,o)=>a+o.v.size,0);
+  $('sub').textContent=`${routes.length} routes · ${nv} destination variants · ${new Set(rows.map(r=>r.stop)).size.toLocaleString('en')} stops · October to December 2026 (October partial) · on time = 1 min early to 5 min late · 75% target · overall ${fmt(to/tn)}`;
+  buildMonths();renderTable();renderRouteList();
+  if(location.hash==='#mapa')show('mapa');else if(location.hash==='#hora')show('hora');
+});
+
+/* ---------- Table ---------- */
+const COLS=[['route','Route'],...MONTHS.map(m=>[m[0],m[1]]),['tot','Total'],['n','Departures']];
+function val(o,k){if(k==='route')return o.route;if(k==='n')return o.n;if(k==='tot')return pct(o.on,o.n)??-1;const m=o.m[k];return m?pct(m.on,m.n):-1}
+function cell(m){if(!m||!m.n)return '<td class="dash">–</td>';const p=m.on/m.n;return `<td class="cell" style="background:${col(p,.22)}" title="${m.n.toLocaleString('en')} departures">${fmt(p)}</td>`}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function renderTable(){
+  const h=$('tbl').tHead;h.innerHTML='<tr>'+COLS.map(([k,l])=>`<th data-k="${k}"${st.sort===k?` aria-sort="${st.dir>0?'ascending':'descending'}" data-arrow="${st.dir>0?'▲':'▼'}"`:''}>${l}</th>`).join('')+'</tr>';
+  h.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=1}renderTable()});
+  let list=[...byRoute.values()].filter(o=>(!st.q||o.route.toLowerCase().includes(st.q)||[...o.v.keys()].some(d=>d.toLowerCase().includes(st.q)))&&(!st.under||pct(o.on,o.n)<.75));
+  list.sort((a,b)=>{const x=val(a,st.sort),y=val(b,st.sort);return (typeof x==='string'?cmp(x,y):x-y)*st.dir||cmp(a.route,b.route)});
+  const tn=rows.reduce((a,r)=>a+r.n,0),to=rows.reduce((a,r)=>a+r.on,0),tm={};
+  for(const r of rows){const m=tm[r.month]||(tm[r.month]={n:0,on:0});m.n+=r.n;m.on+=r.on}
+  let html=`<tr class="all"><td>All routes</td>${MONTHS.map(([k])=>cell(tm[k])).join('')}${cell({n:tn,on:to})}<td>${tn.toLocaleString('en')}</td></tr>`;
+  for(const o of list){
+    const open=st.open.has(o.route);
+    html+=`<tr class="route${open?' open':''}" data-r="${esc(o.route)}"><td><span class="caret">▸</span>${esc(o.route)} <span class="vc">${o.v.size} destination${o.v.size>1?'s':''}</span></td>${MONTHS.map(([k])=>cell(o.m[k])).join('')}${cell(o)}<td>${o.n.toLocaleString('en')}</td></tr>`;
+    if(!open)continue;
+    const vs=[...o.v.values()].sort((a,b)=>cmp(dl(a.dest),dl(b.dest)));
+    for(const v of vs){
+      const key=o.route+'|'+v.dest,vo=st.openV.has(key);
+      html+=`<tr class="dest${vo?' open':''}" data-v="${esc(key)}"><td><span class="caret">▸</span>to ${esc(dl(v.dest))}</td>${MONTHS.map(([k])=>cell(v.m[k])).join('')}${cell(v)}<td>${v.n.toLocaleString('en')}</td></tr>`;
+      if(!vo)continue;
+      const ss=[...v.stops.values()].sort((a,b)=>pct(a.on,a.n)-pct(b.on,b.n)||b.n-a.n);
+      for(const s of ss)html+=`<tr class="stop"><td>Stop ${esc(s.stop)}</td>${MONTHS.map(([k])=>cell(s.m[k])).join('')}${cell(s)}<td>${s.n.toLocaleString('en')}</td></tr>`;
+    }
+  }
+  if(!list.length)html+='<tr><td colspan="6" class="note">No routes match.</td></tr>';
+  const tb=$('tbl').tBodies[0];tb.innerHTML=html;
+  tb.querySelectorAll('tr.route').forEach(tr=>tr.onclick=()=>{const r=tr.dataset.r;st.open.has(r)?st.open.delete(r):st.open.add(r);renderTable()});
+  tb.querySelectorAll('tr.dest').forEach(tr=>tr.onclick=()=>{const k=tr.dataset.v;st.openV.has(k)?st.openV.delete(k):st.openV.add(k);renderTable()});
+}
+$('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();renderTable()};
+$('under').onclick=e=>{st.under=!st.under;e.currentTarget.setAttribute('aria-pressed',st.under);renderTable()};
+
+/* ---------- Tabs ---------- */
+function show(v){
+  for(const k of ['rutas','mapa','hora']){$('v-'+k).classList.toggle('on',v===k);$('t-'+k).setAttribute('aria-pressed',v===k)}
+  history.replaceState(null,'','#'+v);
+  if(v==='mapa'){initMap();setTimeout(()=>{map.invalidateSize();renderMap(true)},30)}
+  if(v==='hora')loadHours();
+}
+$('t-rutas').onclick=()=>show('rutas');$('t-mapa').onclick=()=>show('mapa');$('t-hora').onclick=()=>show('hora');
+addEventListener('hashchange',()=>{if(rows.length)show(location.hash==='#mapa'?'mapa':location.hash==='#hora'?'hora':'rutas')});
+
+/* ---------- Map ---------- */
+let map,layer,hl,net,roads,markers=[];
+function initMap(){
+  if(map)return;
+  map=L.map('map',{preferCanvas:true,zoomSnap:.5,attributionControl:false}).setView([49.895,-97.14],11);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+  roads=L.layerGroup().addTo(map);net=L.layerGroup().addTo(map);hl=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);
+  fetch('routes.json').then(r=>r.json()).then(j=>{ROUTES=j;
+    for(const k in j)for(const d in j[k])for(const ln of j[k][d])L.polyline(ln,{color:'#8a948f',weight:1.4,opacity:.45,interactive:false}).addTo(net);
+    renderMap(false)}).catch(()=>{});
+  fetch('roads.json').then(r=>r.ok?r.json():[]).then(j=>{
+    const sty={m:['#b9c0bb',2.6],p:['#c7cdc8',2],s:['#d3d8d4',1.4],t:['#dde1dd',1],r:['#9fc4d8',3.5]};
+    for(const o of j){const z=sty[o.c]||sty.t;L.polyline(o.g,{color:z[0],weight:z[1],opacity:.9,interactive:false}).addTo(roads)}
+  }).catch(()=>{});
+  map.on('zoomend',()=>markers.forEach(m=>m.setRadius(rad())));
+  L.control.attribution({prefix:false}).addTo(map).addAttribution('Data and route shapes: Winnipeg Transit, City of Winnipeg Open Data · Map: OpenStreetMap contributors, CARTO');
+}
+const rad=()=>{const z=map.getZoom();return z>=15?9:z>=14?7:z>=13?5.5:z>=12?4.5:3.5};
+function buildMonths(){
+  $('months').innerHTML=[['all','All'],...MONTHS].map(([k,l])=>`<button data-m="${k}" aria-pressed="${k===st.month}">${l}</button>`).join('');
+  $('months').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.month=b.dataset.m;buildMonths();renderRouteList();renderMap(false)});
+}
+function mp(o){let n=0,k=0;for(const m in o.m)if(st.month==='all'||m===st.month){n+=o.m[m].n;k+=o.m[m].on}return pct(k,n)}
+const dot=p=>`<span class="dot" style="background:${p==null?'transparent':col(p)}"></span>`;
+function renderRouteList(){
+  const q=st.rq;let h='';
+  $('rsort').innerHTML=[['route','Route #'],['asc','OTP % low → high'],['desc','OTP % high → low']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${st.rs===k}">${l}</button>`).join('');
+  $('rsort').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.rs=b.dataset.s;renderRouteList()});
+  const key=o=>{const p=mp(o);return p==null?(st.rs==='asc'?2:-1):p};
+  const list=st.rs==='route'?routes:[...routes].sort((a,b)=>(key(byRoute.get(a))-key(byRoute.get(b)))*(st.rs==='asc'?1:-1)||cmp(a,b));
+  for(const r of list){
+    const o=byRoute.get(r);
+    const vs=[...o.v.values()].sort((a,b)=>st.rs==='route'?cmp(dl(a.dest),dl(b.dest)):((mp(a)??2)-(mp(b)??2))*(st.rs==='asc'?1:-1));
+    const rm=r.toLowerCase().includes(q);
+    const shown=rm?vs:vs.filter(v=>v.dest.toLowerCase().includes(q));
+    if(q&&!shown.length)continue;
+    const keys=vs.map(v=>r+'|'+v.dest),nsel=keys.filter(k=>st.sel.has(k)).length;
+    h+=`<label class="ri"><input type="checkbox" data-route="${esc(r)}"${nsel===keys.length?' checked':''}${nsel&&nsel<keys.length?' data-part="1"':''}>${dot(mp(o))}<b>Route ${esc(r)}</b><span class="p">${fmt(mp(o))}</span></label>`;
+    for(const v of shown)h+=`<label class="ri v"><input type="checkbox" data-key="${esc(r+'|'+v.dest)}"${st.sel.has(r+'|'+v.dest)?' checked':''}>${dot(mp(v))}to ${esc(dl(v.dest))}<span class="p">${fmt(mp(v))}</span></label>`;
+  }
+  $('rl').innerHTML=h||'<div class="note" style="padding:8px">No routes match.</div>';
+  $('rl').querySelectorAll('input[data-route]').forEach(i=>{
+    if(i.dataset.part)i.indeterminate=true;
+    i.onchange=()=>{const r=i.dataset.route,ks=[...byRoute.get(r).v.keys()].map(d=>r+'|'+d);const all=ks.every(k=>st.sel.has(k));ks.forEach(k=>all?st.sel.delete(k):st.sel.add(k));renderRouteList();renderMap(true)}});
+  $('rl').querySelectorAll('input[data-key]').forEach(i=>i.onchange=()=>{const k=i.dataset.key;i.checked?st.sel.add(k):st.sel.delete(k);renderRouteList();renderMap(true)});
+  $('rsel').textContent=st.sel.size?`${st.sel.size} variant${st.sel.size>1?'s':''} selected`:'Showing all';
+}
+$('rq').oninput=e=>{st.rq=e.target.value.trim().toLowerCase();renderRouteList()};
+$('clr').onclick=()=>{st.sel.clear();renderRouteList();renderMap(true)};
+function renderMap(fit){
+  if(!map)return;
+  const g=new Map();
+  for(const r of rows){
+    if(st.month!=='all'&&r.month!==st.month)continue;
+    if(st.sel.size&&!st.sel.has(r.route+'|'+r.dest))continue;
+    let s=g.get(r.stop);if(!s){s={stop:r.stop,lat:r.lat,lon:r.lon,n:0,on:0,rt:new Set()};g.set(r.stop,s)}
+    s.n+=r.n;s.on+=r.on;s.rt.add(r.route+' to '+dl(r.dest));
+  }
+  layer.clearLayers();hl.clearLayers();markers=[];
+  for(const k of st.sel){const i=k.indexOf('|');for(const ln of (ROUTES[k.slice(0,i)]||{})[k.slice(i+1)]||[])L.polyline(ln,{color:'#5f6b66',weight:4.5,opacity:.55,interactive:false}).addTo(hl)}
+  const pts=[...g.values()].filter(s=>s.n>0).sort((a,b)=>b.on/b.n-a.on/a.n); // lowest OTP drawn on top
+  const r0=rad();
+  for(const s of pts){
+    const p=s.on/s.n,c=col(p),rt=[...s.rt].sort(cmp);
+    const m=L.circleMarker([s.lat,s.lon],{radius:r0,color:'rgba(0,0,0,.35)',weight:.6,fillColor:c,fillOpacity:.9});
+    m.bindPopup(`<b>Stop ${s.stop}</b><br>OTP <b>${fmt(p)}</b> · ${s.n.toLocaleString('en')} departures<br>Routes: ${esc(rt.slice(0,6).join('; '))}${rt.length>6?' and '+(rt.length-6)+' more':''}`);
+    m.addTo(layer);markers.push(m);s.m=m;
+  }
+  if(fit&&pts.length)map.fitBounds(L.latLngBounds(pts.map(s=>[s.lat,s.lon])),{padding:[24,24],maxZoom:14});
+  const n=pts.reduce((a,s)=>a+s.n,0),o=pts.reduce((a,s)=>a+s.on,0);
+  $('stats').innerHTML=`<div><b>${fmt(pct(o,n))}</b><span>OTP</span></div><div><b>${pts.length.toLocaleString('en')}</b><span>stops</span></div><div><b>${n.toLocaleString('en')}</b><span>departures</span></div>`;
+  const w=pts.filter(s=>s.n>=10).slice(-5).reverse();
+  $('worst').innerHTML=w.map((s,i)=>`<button data-i="${i}"><span class="dot" style="background:${col(s.on/s.n)};margin-top:5px"></span>Stop ${s.stop}<span class="p">${fmt(s.on/s.n)}</span></button>`).join('')||'<div class="note">No data for this selection.</div>';
+  $('worst').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const s=w[i];map.setView([s.lat,s.lon],15);s.m.openPopup()});
+}
+
+/* ---------- Time of day ---------- */
+let HR=[],hst={month:'all',day:'all',lv:'route',q:'',sort:'route'},hready=false;
+const DAYS=[['all','All days'],['Wee','Weekday'],['Sat','Saturday'],['Sun','Sunday']];
+const BANDS=[['Early',0,5],['AM peak',6,8],['Midday',9,14],['PM peak',15,17],['Evening',18,20],['Late',21,24]];
+const hl2=h=>`${h}:00`;
+function loadHours(){
+  if(hready)return;hready=true;
+  fetch('hours.csv').then(r=>r.text()).then(t=>{
+    HR=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],month:c[2],day:c[3],hour:+c[4],n:+c[5],on:+c[6]}});
+    renderHora();
+  });
+}
+function hseg(id,items,key){
+  $(id).innerHTML=items.map(([k,l])=>`<button data-k="${k}" aria-pressed="${hst[key]===k}">${l}</button>`).join('');
+  $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{hst[key]=b.dataset.k;renderHora()});
+}
+function renderHora(){
+  hseg('hm-month',[['all','All months'],...MONTHS],'month');
+  hseg('hm-day',DAYS,'day');
+  hseg('hlv',[['route','By route'],['dest','By destination']],'lv');
+  const rs=HR.filter(r=>(hst.month==='all'||r.month===hst.month)&&(hst.day==='all'||r.day===hst.day));
+  const H={};
+  for(const r of rs){const o=H[r.hour]||(H[r.hour]={n:0,on:0});o.n+=r.n;o.on+=r.on}
+  const hours=Object.keys(H).map(Number).filter(h=>H[h].n>=200).sort((a,b)=>a-b);
+  const maxn=Math.max(...hours.map(h=>H[h].n),1);
+  $('hbars').innerHTML=hours.map(h=>{const p=H[h].on/H[h].n;return `<div class="hb"><span class="t">${hl2(h)}-${h}:59</span><div class="tr"><i style="width:${(p*100).toFixed(1)}%;background:${col(p)}"></i><u style="left:75%"></u></div><span class="v">${fmt(p)} <em>${H[h].n.toLocaleString('en')}</em></span></div>`}).join('')||'<div class="note">No data.</div>';
+  $('bands').innerHTML=BANDS.map(([l,a,b])=>{let n=0,o=0;for(const h in H)if(h>=a&&h<=b){n+=H[h].n;o+=H[h].on}
+    return n?`<div class="band"><span style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:13px"><span class="dot" style="background:${col(o/n)}"></span>${l} <span>${a}:00-${b===24?'23':b}:59</span></span><b>${fmt(o/n)}</b></div>`:''}).join('');
+  // grouping
+  const G=new Map();
+  for(const r of rs){
+    const k=hst.lv==='route'?r.route:r.route+'|'+r.dest;
+    let g=G.get(k);if(!g){g={k,route:r.route,dest:r.dest,h:{},n:0,on:0};G.set(k,g)}
+    const c=g.h[r.hour]||(g.h[r.hour]={n:0,on:0});c.n+=r.n;c.on+=r.on;g.n+=r.n;g.on+=r.on;
+  }
+  // worst slots (always route+destination)
+  const W=new Map();
+  for(const r of rs){const k=r.route+'|'+r.dest+'|'+r.hour;const c=W.get(k)||{route:r.route,dest:r.dest,hour:r.hour,n:0,on:0};c.n+=r.n;c.on+=r.on;W.set(k,c)}
+  const wl=[...W.values()].filter(c=>c.n>=100).sort((a,b)=>a.on/a.n-b.on/b.n).slice(0,15);
+  $('hw').innerHTML=wl.map(c=>`<button data-q="${esc(c.route)}"><span class="dot" style="background:${col(c.on/c.n)};margin-top:5px"></span><span><b>${esc(c.route)}</b> to ${esc(dl(c.dest))}<br><span class="note">${hl2(c.hour)}-${c.hour}:59 · ${c.n.toLocaleString('en')} departures</span></span><span class="p">${fmt(c.on/c.n)}</span></button>`).join('')||'<div class="note">No data.</div>';
+  $('hw').querySelectorAll('button').forEach(b=>b.onclick=()=>{hst.q=b.dataset.q.toLowerCase();$('hq').value=b.dataset.q;renderHora()});
+  // heatmap
+  const q=hst.q;
+  let list=[...G.values()].filter(g=>!q||g.route.toLowerCase().includes(q)||g.dest.toLowerCase().includes(q));
+  const sv=g=>{if(hst.sort==='route')return 0;if(hst.sort==='all')return g.on/g.n;const c=g.h[hst.sort];return c&&c.n>=30?c.on/c.n:9};
+  list.sort((a,b)=>hst.sort==='route'?cmp(a.route,b.route)||cmp(a.dest,b.dest):sv(a)-sv(b)||cmp(a.route,b.route));
+  const hh=hours.filter(h=>h>=4||H[h].n>=200);
+  let t=`<thead><tr><th data-s="route">${hst.lv==='route'?'Route':'Route / destination'}</th>${hh.map(h=>`<th data-s="${h}"${hst.sort==h?' aria-sort="x"':''}>${h}h</th>`).join('')}<th data-s="all"${hst.sort==='all'?' aria-sort="x"':''}>All</th></tr></thead><tbody>`;
+  for(const g of list){
+    t+=`<tr><td>${esc(g.route)}${hst.lv==='dest'?' <span class="note">to '+esc(dl(g.dest))+'</span>':''}</td>${hh.map(h=>{const c=g.h[h];if(!c)return '<td class="c">·</td>';const p=c.on/c.n;return `<td class="c${c.n<30?' low':''}" style="background:${col(p,.3)}" title="${c.n} departures">${(p*100).toFixed(0)}</td>`}).join('')}<td class="c" style="background:${col(g.on/g.n,.3)}"><b>${(g.on/g.n*100).toFixed(0)}</b></td></tr>`;
+  }
+  $('hm').innerHTML=t+'</tbody>';
+  $('hm').querySelectorAll('th').forEach(th=>th.onclick=()=>{hst.sort=th.dataset.s==hst.sort?'route':th.dataset.s;renderHora()});
+}
+$('hq').oninput=e=>{hst.q=e.target.value.trim().toLowerCase();renderHora()};
+</script>
+</body>
+</html>
