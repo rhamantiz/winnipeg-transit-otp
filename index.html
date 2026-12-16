@@ -266,7 +266,7 @@ let map,layer,hl,net,roads,markers=[];
 function initMap(){
   if(map)return;
   map=L.map('map',{preferCanvas:true,zoomSnap:.5,attributionControl:false}).setView([49.895,-97.14],11);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   roads=L.layerGroup().addTo(map);net=L.layerGroup().addTo(map);hl=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);
   fetch('routes.json').then(r=>r.json()).then(j=>{ROUTES=j;
     for(const k in j)for(const d in j[k])for(const ln of j[k][d])L.polyline(ln,{color:'#8a948f',weight:1.4,opacity:.45,interactive:false}).addTo(net);
@@ -276,7 +276,7 @@ function initMap(){
     for(const o of j){const z=sty[o.c]||sty.t;L.polyline(o.g,{color:z[0],weight:z[1],opacity:.9,interactive:false}).addTo(roads)}
   }).catch(()=>{});
   map.on('zoomend',()=>markers.forEach(m=>m.setRadius(rad())));
-  L.control.attribution({prefix:false}).addTo(map).addAttribution('Data and route shapes: Winnipeg Transit, City of Winnipeg Open Data · Map: OpenStreetMap contributors, CARTO');
+  L.control.attribution({prefix:false}).addTo(map).addAttribution('Data and route shapes: Winnipeg Transit, City of Winnipeg Open Data · Map: OpenStreetMap contributors');
 }
 const rad=()=>{const z=map.getZoom();return z>=15?9:z>=14?7:z>=13?5.5:z>=12?4.5:3.5};
 function buildMonths(){
