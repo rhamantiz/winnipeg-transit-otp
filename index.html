@@ -200,8 +200,29 @@ function hue(p){const t=Math.max(.5,Math.min(.9,p));return t<.75?(t-.5)/.25*42:4
 const col=(p,a=1)=>`hsla(${hue(p).toFixed(0)},72%,44%,${a})`;
 $('grad').style.background=`linear-gradient(90deg,${[.5,.6,.7,.75,.8,.9].map(p=>col(p)).join(',')})`;
 
-fetch('data.csv').then(r=>r.text()).then(t=>{
+/* ---------- Display settings (config.json, edited from admin.html) ---------- */
+const DEF={summary:true,hiddenMonths:[],tabs:{rutas:true,mapa:true,hora:true},rutas:{search:true,under:true},
+  mapa:{months:true,sort:true,search:true,stats:true,legend:true,worst:true,network:true},
+  hora:{filters:true,bands:true,worst:true,bars:true,heat:true}};
+let CFG=JSON.parse(JSON.stringify(DEF));
+const mergeCfg=(a,b)=>{for(const k in a){if(b&&k in b){if(a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))mergeCfg(a[k],b[k]);else a[k]=b[k]}}return a};
+const cfgP=fetch('config.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(c=>{CFG=mergeCfg(JSON.parse(JSON.stringify(DEF)),c);if(!Array.isArray(CFG.hiddenMonths))CFG.hiddenMonths=[]});
+const show1=(el,on)=>{if(el)el.style.display=on?'':'none'};
+const firstTab=()=>['rutas','mapa','hora'].find(k=>CFG.tabs[k])||'rutas';
+function applyCfg(){
+  for(const k of ['rutas','mapa','hora'])show1($('t-'+k),CFG.tabs[k]);
+  show1(document.querySelector('header nav'),['rutas','mapa','hora'].filter(k=>CFG.tabs[k]).length>1);
+  show1($('sub'),CFG.summary);
+  show1($('q'),CFG.rutas.search);show1($('under'),CFG.rutas.under);
+  show1($('months').parentElement,CFG.mapa.months);show1($('rsort'),CFG.mapa.sort);show1($('rq'),CFG.mapa.search);
+  show1($('stats'),CFG.mapa.stats);show1(document.querySelector('.legend'),CFG.mapa.legend);show1($('worst').parentElement,CFG.mapa.worst);
+  show1($('hm-month').parentElement,CFG.hora.filters);
+  show1($('bands').closest('.card'),CFG.hora.bands);show1($('hw').closest('.card'),CFG.hora.worst);
+  show1($('hbars').closest('.card'),CFG.hora.bars);show1($('hm').closest('.card'),CFG.hora.heat);
+}
+cfgP.then(()=>fetch('data.csv')).then(r=>r.text()).then(t=>{
   rows=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],stop:c[2],lat:+c[3],lon:+c[4],month:c[5],n:+c[6],on:+c[7]}});
+  if(CFG.hiddenMonths.length)rows=rows.filter(r=>!CFG.hiddenMonths.includes(r.month));
   for(const r of rows){
     let o=byRoute.get(r.route);if(!o){o={route:r.route,m:{},n:0,on:0,v:new Map()};byRoute.set(r.route,o)}
     add(o,r.month,r.n,r.on);
@@ -220,7 +241,9 @@ fetch('data.csv').then(r=>r.text()).then(t=>{
   const nv=[...byRoute.values()].reduce((a,o)=>a+o.v.size,0);
   $('sub').textContent=`${routes.length} routes · ${nv} destination variants · ${new Set(rows.map(r=>r.stop)).size.toLocaleString('en')} stops · ${span} · on time = 1 min early to 5 min late · 75% target · overall ${fmt(to/tn)}`;
   buildMonths();renderTable();renderRouteList();
-  if(location.hash==='#mapa')show('mapa');else if(location.hash==='#hora')show('hora');
+  applyCfg();
+  const want=location.hash==='#mapa'?'mapa':location.hash==='#hora'?'hora':'rutas';
+  show(CFG.tabs[want]?want:firstTab());
 });
 
 /* ---------- Table ---------- */
@@ -258,6 +281,7 @@ $('under').onclick=e=>{st.under=!st.under;e.currentTarget.setAttribute('aria-pre
 
 /* ---------- Tabs ---------- */
 function show(v){
+  if(!CFG.tabs[v])v=firstTab();
   for(const k of ['rutas','mapa','hora']){$('v-'+k).classList.toggle('on',v===k);$('t-'+k).setAttribute('aria-pressed',v===k)}
   history.replaceState(null,'','#'+v);
   if(v==='mapa'){initMap();setTimeout(()=>{map.invalidateSize();renderMap(true)},30)}
@@ -274,7 +298,7 @@ function initMap(){
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   roads=L.layerGroup().addTo(map);net=L.layerGroup().addTo(map);hl=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);
   fetch('routes.json').then(r=>r.json()).then(j=>{ROUTES=j;
-    for(const k in j)for(const d in j[k])for(const ln of j[k][d])L.polyline(ln,{color:'#8a948f',weight:1.4,opacity:.45,interactive:false}).addTo(net);
+    if(CFG.mapa.network)for(const k in j)for(const d in j[k])for(const ln of j[k][d])L.polyline(ln,{color:'#8a948f',weight:1.4,opacity:.45,interactive:false}).addTo(net);
     renderMap(false)}).catch(()=>{});
   fetch('roads.json').then(r=>r.ok?r.json():[]).then(j=>{
     const sty={m:['#b9c0bb',2.6],p:['#c7cdc8',2],s:['#d3d8d4',1.4],t:['#dde1dd',1],r:['#9fc4d8',3.5]};
@@ -351,6 +375,7 @@ function loadHours(){
   if(hready)return;hready=true;
   fetch('hours.csv').then(r=>r.text()).then(t=>{
     HR=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],month:c[2],day:c[3],hour:+c[4],n:+c[5],on:+c[6]}});
+    if(CFG.hiddenMonths.length)HR=HR.filter(r=>!CFG.hiddenMonths.includes(r.month));
     renderHora();
   });
 }

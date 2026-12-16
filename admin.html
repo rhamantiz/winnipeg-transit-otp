@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OTP dashboard settings</title>
+<style>
+:root{--bg:#f4f5f2;--panel:#fff;--ink:#1b2320;--mute:#5f6b66;--line:#dfe3de;--accent:#0b5d57;--bad:#a4281f;--ok:#1b6b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#121715;--panel:#1a211e;--ink:#e6ebe8;--mute:#92a09a;--line:#2b3531;--accent:#4fb8ad;--bad:#ff8a80;--ok:#7ad39a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+label.row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.row:last-child{border-bottom:0}
+label.row small{display:block;color:var(--mute)}
+input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+input[type=password],input[type=text]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:8px 16px;border-radius:6px;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin:10px 0 0;min-height:1.4em}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+ol{padding-left:20px;margin:6px 0} li{margin:3px 0}
+code{font-family:ui-monospace,monospace;font-size:12.5px;background:var(--bg);padding:1px 5px;border-radius:4px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>OTP dashboard settings</h1>
+<p class="sub">Turn parts of the public page on or off. Changes are saved to the repository and appear on the page about 1 to 2 minutes later.</p>
+
+<section class="card" id="login">
+  <h2>Sign in</h2>
+  <p>Only the repository owner can save changes. Paste your GitHub access token to continue. Anyone who opens this page without the token can see the form, but cannot save anything.</p>
+  <input type="password" id="tok" placeholder="GitHub fine-grained token (github_pat_…)" autocomplete="off">
+  <label class="row" style="border:0"><input type="checkbox" id="remember"><span>Remember the token on this device<small>Stored in this browser only. Leave off on shared computers.</small></span></label>
+  <div class="bar"><button id="go">Connect</button></div>
+  <div class="msg" id="lmsg"></div>
+  <details style="margin-top:10px"><summary>How to create the token (once)</summary>
+    <ol>
+      <li>On GitHub open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+      <li>Name: <code>OTP settings</code>. Expiration: 90 days (or the maximum you want).</li>
+      <li>Repository access: <b>Only select repositories</b> → <code>winnipeg-transit-otp</code>.</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Nothing else.</li>
+      <li>Generate the token, copy it and paste it above. You will not be able to see it again on GitHub.</li>
+    </ol>
+  </details>
+</section>
+
+<div id="panel" class="hidden">
+  <section class="card"><h2>Tabs</h2><div id="g-tabs"></div><div class="msg bad" id="tabmsg"></div></section>
+  <section class="card"><h2>Header</h2><div id="g-head"></div></section>
+  <section class="card"><h2>Routes by month tab</h2><div id="g-rutas"></div></section>
+  <section class="card"><h2>Map tab</h2><div id="g-mapa"></div></section>
+  <section class="card"><h2>Time of day tab</h2><div id="g-hora"></div></section>
+  <section class="card"><h2>Months shown</h2><p class="sub" style="margin:0 0 6px">Uncheck a month to hide it from every tab (for example, an incomplete month).</p><div id="g-months"></div></section>
+  <div class="bar">
+    <button id="save">Save changes</button>
+    <button class="ghost" id="reset">Show everything</button>
+    <button class="ghost" id="out">Sign out</button>
+    <a id="view" href="./" target="_blank" rel="noopener">Open the page</a>
+  </div>
+  <div class="msg" id="smsg"></div>
+</div>
+</main>
+
+<script>
+const OWNER='rhamantiz',REPO='winnipeg-transit-otp',FILE='config.json',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+FILE;
+const $=id=>document.getElementById(id);
+const DEF={summary:true,hiddenMonths:[],tabs:{rutas:true,mapa:true,hora:true},rutas:{search:true,under:true},
+  mapa:{months:true,sort:true,search:true,stats:true,legend:true,worst:true,network:true},
+  hora:{filters:true,bands:true,worst:true,bars:true,heat:true}};
+const SCHEMA={
+  tabs:['tabs',[['rutas','Routes by month'],['mapa','Map'],['hora','Time of day']]],
+  head:[null,[['summary','Summary line under the title','Routes, stops, period and overall OTP']]],
+  rutas:['rutas',[['search','Search box'],['under','"Only below the 75% target" button']]],
+  mapa:['mapa',[['months','Month buttons'],['sort','Sort buttons for the route list'],['search','Route search box'],['stats','OTP, stops and departures summary'],['legend','Color legend'],['worst','"Stops with the lowest OTP" list'],['network','Gray route network lines']]],
+  hora:['hora',[['filters','Month and day type filters'],['bands','Time bands'],['worst','Worst route and time slots'],['bars','OTP by scheduled hour (bars)'],['heat','Route by hour (heat map)']]]
+};
+let cfg=JSON.parse(JSON.stringify(DEF)),sha=null,token='';
+const merge=(a,b)=>{for(const k in a){if(b&&k in b){if(a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],b[k]);else a[k]=b[k]}}return a};
+const H=()=>({'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+function say(id,t,c){const e=$(id);e.textContent=t;e.className='msg'+(c?' '+c:'')}
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+
+async function connect(){
+  token=$('tok').value.trim();
+  if(!token){say('lmsg','Paste your token first.','bad');return}
+  $('go').disabled=true;say('lmsg','Checking…');
+  try{
+    const u=await fetch('https://api.github.com/user',{headers:H()});
+    if(!u.ok)throw new Error(u.status===401?'The token is not valid or has expired.':'GitHub answered '+u.status+'.');
+    const me=await u.json();
+    if(me.login.toLowerCase()!==OWNER)throw new Error('This token belongs to another account ('+me.login+'). Only '+OWNER+' can use this page.');
+    const r=await fetch(API+'?ref=main&t='+Date.now(),{headers:H(),cache:'no-store'});
+    if(r.status===404){sha=null;cfg=JSON.parse(JSON.stringify(DEF))}
+    else if(r.ok){const j=await r.json();sha=j.sha;cfg=merge(JSON.parse(JSON.stringify(DEF)),JSON.parse(unb64(j.content)))}
+    else throw new Error('Could not read the settings file ('+r.status+'). Check that the token has access to the repository with Contents permission.');
+    if(!Array.isArray(cfg.hiddenMonths))cfg.hiddenMonths=[];
+    if($('remember').checked)localStorage.setItem('otp_admin_tok',token);else sessionStorage.setItem('otp_admin_tok',token);
+    await months();render();$('login').classList.add('hidden');$('panel').classList.remove('hidden');
+  }catch(e){say('lmsg',e.message||String(e),'bad');token=''}
+  $('go').disabled=false;
+}
+let monthList=[];
+async function months(){
+  try{const t=await (await fetch('data.csv',{cache:'no-store'})).text();
+    monthList=[...new Set(t.trim().split('\n').slice(1).map(l=>l.split(',')[5]))].sort()}catch(e){monthList=[]}
+  for(const m of cfg.hiddenMonths)if(!monthList.includes(m))monthList.push(m);monthList.sort();
+}
+function box(id,label,note,checked,fn){
+  const l=document.createElement('label');l.className='row';
+  l.innerHTML='<input type="checkbox"><span></span>';l.firstChild.checked=checked;
+  l.lastChild.textContent=label;if(note){const s=document.createElement('small');s.textContent=note;l.lastChild.appendChild(s)}
+  l.firstChild.onchange=e=>fn(e.target.checked);$(id).appendChild(l);
+}
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function render(){
+  for(const g of ['g-tabs','g-head','g-rutas','g-mapa','g-hora','g-months'])$(g).innerHTML='';
+  const tabsGroup={tabs:'g-tabs',head:'g-head',rutas:'g-rutas',mapa:'g-mapa',hora:'g-hora'};
+  for(const k in SCHEMA){const [key,items]=SCHEMA[k];
+    for(const it of items){const [f,label,note]=it;
+      const get=()=>key?cfg[key][f]:cfg[f];
+      box(tabsGroup[k],label,note,get(),v=>{if(key)cfg[key][f]=v;else cfg[f]=v;check()})}}
+  for(const m of monthList){box('g-months',MN[+m.slice(5)-1]+' '+m.slice(0,4),'',!cfg.hiddenMonths.includes(m),v=>{
+    cfg.hiddenMonths=cfg.hiddenMonths.filter(x=>x!==m);if(!v)cfg.hiddenMonths.push(m);check()})}
+  if(!monthList.length)$('g-months').textContent='Month list not available.';
+  check();
+}
+function check(){const ok=Object.values(cfg.tabs).some(Boolean);say('tabmsg',ok?'':'Keep at least one tab on.','bad');$('save').disabled=!ok;
+  const left=monthList.filter(m=>!cfg.hiddenMonths.includes(m)).length;if(monthList.length&&!left){say('tabmsg','Keep at least one month on.','bad');$('save').disabled=true}}
+async function save(){
+  $('save').disabled=true;say('smsg','Saving…');
+  try{
+    const body={message:'Update display settings',content:b64(JSON.stringify(cfg,null,2)+'\n'),branch:'main'};if(sha)body.sha=sha;
+    const r=await fetch(API,{method:'PUT',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.status===409||r.status===422){throw new Error('The settings changed elsewhere. Sign out, connect again and repeat the change.')}
+    if(r.status===401||r.status===403||r.status===404)throw new Error('GitHub refused the change ('+r.status+'). Check that the token has Contents: Read and write on '+REPO+'.');
+    if(!r.ok)throw new Error('GitHub answered '+r.status+'.');
+    sha=(await r.json()).content.sha;
+    say('smsg','Saved. The public page updates in about 1 to 2 minutes (reload with Ctrl+F5).','ok');
+  }catch(e){say('smsg',e.message||String(e),'bad')}
+  check();
+}
+$('go').onclick=connect;$('tok').onkeydown=e=>{if(e.key==='Enter')connect()};
+$('save').onclick=save;
+$('reset').onclick=()=>{cfg=merge(JSON.parse(JSON.stringify(DEF)),{});render();say('smsg','Everything is on. Press Save changes to publish.')};
+$('out').onclick=()=>{localStorage.removeItem('otp_admin_tok');sessionStorage.removeItem('otp_admin_tok');token='';$('tok').value='';$('panel').classList.add('hidden');$('login').classList.remove('hidden');say('lmsg','Signed out.')};
+const saved=localStorage.getItem('otp_admin_tok')||sessionStorage.getItem('otp_admin_tok');
+if(saved){$('tok').value=saved;if(localStorage.getItem('otp_admin_tok'))$('remember').checked=true;connect()}
+</script>
+</body>
+</html>

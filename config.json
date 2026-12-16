@@ -1,0 +1,8 @@
+{
+  "summary": true,
+  "hiddenMonths": [],
+  "tabs": { "rutas": true, "mapa": true, "hora": true },
+  "rutas": { "search": true, "under": true },
+  "mapa": { "months": true, "sort": true, "search": true, "stats": true, "legend": true, "worst": true, "network": true },
+  "hora": { "filters": true, "bands": true, "worst": true, "bars": true, "heat": true }
+}
