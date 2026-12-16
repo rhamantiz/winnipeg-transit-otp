@@ -4,7 +4,7 @@
   "tabs": {
     "rutas": true,
     "mapa": false,
-    "hora": false
+    "hora": true
   },
   "rutas": {
     "search": true,
@@ -23,7 +23,7 @@
     "filters": true,
     "bands": true,
     "worst": true,
-    "bars": true,
-    "heat": true
+    "bars": false,
+    "heat": false
   }
 }
