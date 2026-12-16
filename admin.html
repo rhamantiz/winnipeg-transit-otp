@@ -34,9 +34,20 @@ code{font-family:ui-monospace,monospace;font-size:12.5px;background:var(--bg);pa
 <body>
 <main>
 <h1>OTP dashboard settings</h1>
-<p class="sub">Turn parts of the public page on or off. Changes are saved to the repository and appear on the page about 1 to 2 minutes later.</p>
+<p class="sub" id="intro">Turn parts of the public page on or off. Changes are saved to the repository and appear on the page about 1 to 2 minutes later.</p>
 
-<section class="card" id="login">
+<section class="card" id="gate">
+  <h2>Sign in</h2>
+  <p>Enter your username and password to manage the dashboard settings.</p>
+  <label for="usr">Username</label>
+  <input type="text" id="usr" autocomplete="username" autocapitalize="off" spellcheck="false">
+  <label for="pwd" style="display:block;margin-top:10px">Password</label>
+  <input type="password" id="pwd" autocomplete="current-password">
+  <div class="bar" style="margin-top:12px"><button id="login-btn">Log in</button><a href="./">View indicators</a></div>
+  <div class="msg" id="gmsg"></div>
+</section>
+
+<section class="card hidden" id="login">
   <h2>Sign in</h2>
   <p>Only the repository owner can save changes. Paste your GitHub access token to continue. Anyone who opens this page without the token can see the form, but cannot save anything.</p>
   <input type="password" id="tok" placeholder="GitHub fine-grained token (github_pat_…)" autocomplete="off">
@@ -153,9 +164,32 @@ async function save(){
 $('go').onclick=connect;$('tok').onkeydown=e=>{if(e.key==='Enter')connect()};
 $('save').onclick=save;
 $('reset').onclick=()=>{cfg=merge(JSON.parse(JSON.stringify(DEF)),{});render();say('smsg','Everything is on. Press Save changes to publish.')};
-$('out').onclick=()=>{localStorage.removeItem('otp_admin_tok');sessionStorage.removeItem('otp_admin_tok');token='';$('tok').value='';$('panel').classList.add('hidden');$('login').classList.remove('hidden');say('lmsg','Signed out.')};
-const saved=localStorage.getItem('otp_admin_tok')||sessionStorage.getItem('otp_admin_tok');
-if(saved){$('tok').value=saved;if(localStorage.getItem('otp_admin_tok'))$('remember').checked=true;connect()}
+$('out').onclick=()=>{sessionStorage.removeItem('otp_admin_ok');localStorage.removeItem('otp_admin_tok');sessionStorage.removeItem('otp_admin_tok');token='';$('tok').value='';$('panel').classList.add('hidden');$('login').classList.add('hidden');$('intro').classList.add('hidden');$('gate').classList.remove('hidden');say('gmsg','Signed out.','ok')};
+/* ---------- Login gate (salted PBKDF2 hash, no plain-text password in this file) ---------- */
+const CRED={s:'092bb4d0c973b046b0b753b1c8460f50',h:'de1aff32bd1969e1bce8e21382a291a448438a2631bd96ea896f5dcfde9a2be7',n:200000};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+async function hashOf(u,p){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(u.trim().toLowerCase()+':'+p),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unhex(CRED.s),iterations:CRED.n},k,256));
+}
+function enter(){
+  $('gate').classList.add('hidden');$('intro').classList.remove('hidden');$('login').classList.remove('hidden');
+  const saved=localStorage.getItem('otp_admin_tok')||sessionStorage.getItem('otp_admin_tok');
+  if(saved){$('tok').value=saved;if(localStorage.getItem('otp_admin_tok'))$('remember').checked=true;connect()}
+}
+async function doLogin(){
+  $('login-btn').disabled=true;say('gmsg','Checking…');
+  try{
+    const ok=(await hashOf($('usr').value,$('pwd').value))===CRED.h;
+    if(ok){sessionStorage.setItem('otp_admin_ok','1');$('pwd').value='';enter()}
+    else say('gmsg','Incorrect username or password.','bad');
+  }catch(e){say('gmsg','This browser cannot run the login check (a secure https page is required).','bad')}
+  $('login-btn').disabled=false;
+}
+$('login-btn').onclick=doLogin;$('pwd').onkeydown=e=>{if(e.key==='Enter')doLogin()};$('usr').onkeydown=e=>{if(e.key==='Enter')$('pwd').focus()};
+$('intro').classList.add('hidden');
+if(sessionStorage.getItem('otp_admin_ok')==='1')enter();
 </script>
 </body>
 </html>
