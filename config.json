@@ -3,7 +3,7 @@
   "hiddenMonths": [],
   "tabs": {
     "rutas": true,
-    "mapa": false,
+    "mapa": true,
     "hora": true
   },
   "rutas": {
@@ -23,7 +23,7 @@
     "filters": true,
     "bands": true,
     "worst": true,
-    "bars": false,
-    "heat": false
+    "bars": true,
+    "heat": true
   }
 }
