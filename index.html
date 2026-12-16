@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OTP Winnipeg Transit</title>
-<meta name="claude:search" content="Winnipeg Transit on-time performance dashboard by route, stop and month, October to December 2026. A table with a per-route breakdown and a stop map with month and route filters, colored from red (worst) to green (best). Similar to a Power BI report.">
+<meta name="claude:search" content="Winnipeg Transit on-time performance dashboard by route, stop and month. A table with a per-route breakdown and a stop map with month and route filters, colored from red (worst) to green (best). Similar to a Power BI report.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -185,7 +185,8 @@ aside h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const MONTHS=[['2026-10','Oct'],['2026-11','Nov'],['2026-12','Dec']];
+let MONTHS=[],COLS=[];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const $=id=>document.getElementById(id);
 let rows=[],routes=[],byRoute=new Map(),ROUTES={};
 const st={sort:'route',dir:1,q:'',under:false,open:new Set(),openV:new Set(),month:'all',sel:new Set(),rq:'',rs:'route'};
@@ -210,15 +211,19 @@ fetch('data.csv').then(r=>r.text()).then(t=>{
     add(s,r.month,r.n,r.on);
   }
   routes=[...byRoute.keys()].sort(cmp);
+  const ym=[...new Set(rows.map(r=>r.month))].sort();
+  MONTHS=ym.map(k=>[k,MN[+k.slice(5)-1]+(ym[0].slice(0,4)!==ym[ym.length-1].slice(0,4)?' '+k.slice(2,4):'')]);
+  COLS=[['route','Route'],...MONTHS,['tot','Total'],['n','Departures']];
+  const full=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+  const span=full[+ym[0].slice(5)]+' '+ym[0].slice(0,4)+' to '+full[+ym[ym.length-1].slice(5)]+' '+ym[ym.length-1].slice(0,4);
   const tn=rows.reduce((a,r)=>a+r.n,0),to=rows.reduce((a,r)=>a+r.on,0);
   const nv=[...byRoute.values()].reduce((a,o)=>a+o.v.size,0);
-  $('sub').textContent=`${routes.length} routes · ${nv} destination variants · ${new Set(rows.map(r=>r.stop)).size.toLocaleString('en')} stops · October to December 2026 (October partial) · on time = 1 min early to 5 min late · 75% target · overall ${fmt(to/tn)}`;
+  $('sub').textContent=`${routes.length} routes · ${nv} destination variants · ${new Set(rows.map(r=>r.stop)).size.toLocaleString('en')} stops · ${span} · on time = 1 min early to 5 min late · 75% target · overall ${fmt(to/tn)}`;
   buildMonths();renderTable();renderRouteList();
   if(location.hash==='#mapa')show('mapa');else if(location.hash==='#hora')show('hora');
 });
 
 /* ---------- Table ---------- */
-const COLS=[['route','Route'],...MONTHS.map(m=>[m[0],m[1]]),['tot','Total'],['n','Departures']];
 function val(o,k){if(k==='route')return o.route;if(k==='n')return o.n;if(k==='tot')return pct(o.on,o.n)??-1;const m=o.m[k];return m?pct(m.on,m.n):-1}
 function cell(m){if(!m||!m.n)return '<td class="dash">–</td>';const p=m.on/m.n;return `<td class="cell" style="background:${col(p,.22)}" title="${m.n.toLocaleString('en')} departures">${fmt(p)}</td>`}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -276,7 +281,7 @@ function initMap(){
     for(const o of j){const z=sty[o.c]||sty.t;L.polyline(o.g,{color:z[0],weight:z[1],opacity:.9,interactive:false}).addTo(roads)}
   }).catch(()=>{});
   map.on('zoomend',()=>markers.forEach(m=>m.setRadius(rad())));
-  L.control.attribution({prefix:false}).addTo(map).addAttribution('Data and route shapes: Winnipeg Transit, City of Winnipeg Open Data · Map: OpenStreetMap contributors');
+  L.control.attribution({prefix:false}).addTo(map).addAttribution('Data and route shapes: Winnipeg Transit, City of Winnipeg Open Data');
 }
 const rad=()=>{const z=map.getZoom();return z>=15?9:z>=14?7:z>=13?5.5:z>=12?4.5:3.5};
 function buildMonths(){
