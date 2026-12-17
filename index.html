@@ -52,6 +52,7 @@ main{flex:1;min-height:0;position:relative}
 .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
 .note{color:var(--mute);font-size:12.5px}
 .minsel{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+.dsel{flex:none}.dsel button{flex:none;padding:5px 12px}
 .minlab{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12.5px}
 .ri .p small{color:var(--mute);font-weight:400}
 .tw{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
@@ -79,8 +80,9 @@ tr.open .caret{transform:rotate(90deg)}
   <div class="bar">
     <input type="search" id="q" placeholder="Search route" aria-label="Search route">
     <button class="chip" id="under" aria-pressed="false">Only below the 75% target</button>
+    <div class="seg dsel" id="dsel" role="group" aria-label="Day type"></div>
     <label class="minlab" id="minw">Minimum departures per route <select class="minsel" id="minn" aria-label="Minimum departures per route"></select></label>
-    <span class="note">Click a route to see its destinations, then a destination to see its stops, lowest OTP first. The minimum-departures filter looks at each route's total.</span>
+    <span class="note">Click a route to see its destinations, then a destination to see its stops, lowest OTP first. Day buttons show Weekday, Saturday or Sunday figures by route and destination (holidays are only in All days). The minimum-departures filter looks at each route's total.</span>
   </div>
   <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
 </section>
@@ -131,7 +133,7 @@ aside h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(
     </div>
     <div class="stats" id="stats"></div>
     <div class="legend"><h2>OTP by stop</h2><div class="grad" id="grad"></div>
-      <div class="ticks"><span>50% or less</span><span>75%</span><span>90% or more</span></div>
+      <div class="ticks"><span>50% or less</span><span>75%</span><span>75% or more</span></div>
       <div class="note" style="margin-top:6px">Gray lines show the route network. Selected routes are drawn thicker.</div></div>
     <div><h2>Stops with the lowest OTP</h2><div class="worst" id="worst"></div><div class="note" style="margin-top:6px">Only stops with 10 or more departures.</div></div>
   </aside>
@@ -194,7 +196,7 @@ let MONTHS=[],COLS=[];
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const $=id=>document.getElementById(id);
 let rows=[],routes=[],byRoute=new Map(),ROUTES={};
-const st={sort:'route',dir:1,q:'',under:false,open:new Set(),openV:new Set(),month:'all',sel:new Set(),rq:'',rs:'route',min:0};
+const st={sort:'route',dir:1,q:'',under:false,open:new Set(),openV:new Set(),month:'all',sel:new Set(),rq:'',rs:'route',min:0,day:'all'};
 const pct=(o,n)=>n?o/n:null;
 const fmt=p=>p==null?'–':(p*100).toFixed(1)+'%';
 const cmp=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
@@ -206,10 +208,10 @@ const passMin=o=>!st.min||mn(o)>=st.min;
 let TN=0;
 const shr=n=>TN?(n/TN*100).toFixed(n/TN<.01?2:1)+'%':'–';
 const add=(o,m,n,on)=>{const x=o.m[m]||(o.m[m]={n:0,on:0});x.n+=n;x.on+=on;o.n+=n;o.on+=on};
-// Scale: 50% or less = red, 75% = amber, 90% or more = green
-function hue(p){const t=Math.max(.5,Math.min(.9,p));return t<.75?(t-.5)/.25*42:42+(t-.75)/.15*88}
+// Scale: below 75% goes from red (50% or less) to orange (just under 75%); 75% (the target) or more = green
+function hue(p){if(p>=.75)return 125;const t=Math.max(.5,p);return (t-.5)/.25*34}
 const col=(p,a=1)=>`hsla(${hue(p).toFixed(0)},72%,44%,${a})`;
-$('grad').style.background=`linear-gradient(90deg,${[.5,.6,.7,.75,.8,.9].map(p=>col(p)).join(',')})`;
+$('grad').style.background=`linear-gradient(90deg,${[[.5,'0%'],[.7499,'50%'],[.75,'50%'],[.8,'100%']].map(([p,x])=>col(p)+' '+x).join(',')})`;
 
 /* ---------- Display settings (config.json, edited from admin.html) ---------- */
 const DEF={summary:true,hiddenMonths:[],tabs:{rutas:true,mapa:true,hora:true},rutas:{search:true,under:true},
@@ -251,7 +253,7 @@ cfgP.then(()=>fetch('data.csv')).then(r=>r.text()).then(t=>{
   const tn=rows.reduce((a,r)=>a+r.n,0),to=rows.reduce((a,r)=>a+r.on,0);TN=tn;
   const nv=[...byRoute.values()].reduce((a,o)=>a+o.v.size,0);
   $('sub').textContent=`${routes.length} routes · ${nv} destination variants · ${new Set(rows.map(r=>r.stop)).size.toLocaleString('en')} stops · ${span} · on time = 1 min early to 5 min late · 75% target · overall ${fmt(to/tn)}`;
-  buildMin();buildMonths();renderTable();renderRouteList();
+  buildMin();buildDays();buildMonths();renderTable();renderRouteList();
   applyCfg();
   const want=location.hash==='#mapa'?'mapa':location.hash==='#hora'?'hora':'rutas';
   show(CFG.tabs[want]?want:firstTab());
@@ -264,10 +266,12 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'
 function renderTable(){
   const h=$('tbl').tHead;h.innerHTML='<tr>'+COLS.map(([k,l])=>`<th data-k="${k}"${st.sort===k?` aria-sort="${st.dir>0?'ascending':'descending'}" data-arrow="${st.dir>0?'▲':'▼'}"`:''}>${l}</th>`).join('')+'</tr>';
   h.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=1}renderTable()});
-  let list=[...byRoute.values()].filter(o=>(!st.q||o.route.toLowerCase().includes(st.q)||[...o.v.keys()].some(d=>d.toLowerCase().includes(st.q)))&&(!st.under||pct(o.on,o.n)<.75)&&(!st.min||o.n>=st.min));
+  const src=st.day==='all'?byRoute:dayData(st.day);
+  let list=[...src.values()].filter(o=>(!st.q||o.route.toLowerCase().includes(st.q)||[...o.v.keys()].some(d=>d.toLowerCase().includes(st.q)))&&(!st.under||pct(o.on,o.n)<.75)&&(!st.min||o.n>=st.min));
   list.sort((a,b)=>{const x=val(a,st.sort),y=val(b,st.sort);return (typeof x==='string'?cmp(x,y):x-y)*st.dir||cmp(a.route,b.route)});
-  const tn=rows.reduce((a,r)=>a+r.n,0),to=rows.reduce((a,r)=>a+r.on,0),tm={};
-  for(const r of rows){const m=tm[r.month]||(tm[r.month]={n:0,on:0});m.n+=r.n;m.on+=r.on}
+  const tm={};let tn=0,to=0;
+  for(const o of src.values()){tn+=o.n;to+=o.on;for(const k in o.m){const m=tm[k]||(tm[k]={n:0,on:0});m.n+=o.m[k].n;m.on+=o.m[k].on}}
+  TN=tn;
   let html=`<tr class="all"><td>All routes</td>${MONTHS.map(([k])=>cell(tm[k])).join('')}${cell({n:tn,on:to})}<td>${tn.toLocaleString('en')}</td><td>100%</td></tr>`;
   for(const o of list){
     const open=st.open.has(o.route);
@@ -279,6 +283,7 @@ function renderTable(){
       html+=`<tr class="dest${vo?' open':''}" data-v="${esc(key)}"><td><span class="caret">▸</span>to ${esc(dl(v.dest))}</td>${MONTHS.map(([k])=>cell(v.m[k])).join('')}${cell(v)}<td>${v.n.toLocaleString('en')}</td><td>${shr(v.n)}</td></tr>`;
       if(!vo)continue;
       const ss=[...v.stops.values()].sort((a,b)=>pct(a.on,a.n)-pct(b.on,b.n)||b.n-a.n);
+      if(st.day!=='all')html+='<tr class="stop"><td colspan="7" class="note" style="padding-left:62px">Stop detail is only available for all days.</td></tr>';
       for(const s of ss)html+=`<tr class="stop"><td>Stop ${esc(s.stop)}</td>${MONTHS.map(([k])=>cell(s.m[k])).join('')}${cell(s)}<td>${s.n.toLocaleString('en')}</td><td>${shr(s.n)}</td></tr>`;
     }
   }
@@ -288,6 +293,15 @@ function renderTable(){
   tb.querySelectorAll('tr.dest').forEach(tr=>tr.onclick=()=>{const k=tr.dataset.v;st.openV.has(k)?st.openV.delete(k):st.openV.add(k);renderTable()});
 }
 $('q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();renderTable()};
+const DAYB=[['all','All days'],['Wee','Weekday'],['Sat','Saturday'],['Sun','Sunday']];
+function buildDays(){
+  $('dsel').innerHTML=DAYB.map(([k,l])=>`<button data-d="${k}" aria-pressed="${st.day===k}">${l}</button>`).join('');
+  $('dsel').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.d;
+    const go=()=>{st.day=k;buildDays();renderTable()};
+    if(k==='all')go();else{b.textContent='Loading…';hoursP().then(go)}
+  });
+}
 function buildMin(){for(const id of ['minn','minn2'])$(id).innerHTML=MINS.map(([v,l])=>`<option value="${v}"${v===st.min?' selected':''}>${l}</option>`).join('')}
 function setMin(v){st.min=+v;$('minn').value=v;$('minn2').value=v;renderTable();renderRouteList();renderMap(true)}
 $('minn').onchange=e=>setMin(e.target.value);$('minn2').onchange=e=>setMin(e.target.value);
@@ -387,13 +401,30 @@ let HR=[],hst={month:'all',day:'all',lv:'route',q:'',sort:'route'},hready=false;
 const DAYS=[['all','All days'],['Wee','Weekday'],['Sat','Saturday'],['Sun','Sunday']];
 const BANDS=[['Early',0,5],['AM peak',6,8],['Midday',9,14],['PM peak',15,17],['Evening',18,20],['Late',21,24]];
 const hl2=h=>`${h}:00`;
-function loadHours(){
-  if(hready)return;hready=true;
-  fetch('hours.csv').then(r=>r.text()).then(t=>{
+let HP=null;
+function hoursP(){
+  return HP||(HP=fetch('hours.csv').then(r=>r.text()).then(t=>{
     HR=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],month:c[2],day:c[3],hour:+c[4],n:+c[5],on:+c[6]}});
     if(CFG.hiddenMonths.length)HR=HR.filter(r=>!CFG.hiddenMonths.includes(r.month));
-    renderHora();
-  });
+  }));
+}
+function loadHours(){
+  if(hready)return;hready=true;
+  hoursP().then(renderHora);
+}
+/* route/destination figures for one day type, built from hours.csv (no stop detail) */
+const DAYD={};
+function dayData(day){
+  if(DAYD[day])return DAYD[day];
+  const g=new Map();
+  for(const r of HR){
+    if(r.day!==day)continue;
+    let o=g.get(r.route);if(!o){o={route:r.route,m:{},n:0,on:0,v:new Map()};g.set(r.route,o)}
+    add(o,r.month,r.n,r.on);
+    let v=o.v.get(r.dest);if(!v){v={dest:r.dest,m:{},n:0,on:0,stops:new Map()};o.v.set(r.dest,v)}
+    add(v,r.month,r.n,r.on);
+  }
+  return DAYD[day]=g;
 }
 function hseg(id,items,key){
   $(id).innerHTML=items.map(([k,l])=>`<button data-k="${k}" aria-pressed="${hst[key]===k}">${l}</button>`).join('');
