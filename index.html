@@ -220,6 +220,7 @@ const DEF={summary:true,hiddenMonths:[],tabs:{rutas:true,mapa:true,hora:true},ru
   hora:{filters:true,bands:true,worst:true,bars:true,heat:true}};
 let CFG=JSON.parse(JSON.stringify(DEF));
 const mergeCfg=(a,b)=>{for(const k in a){if(b&&k in b){if(a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))mergeCfg(a[k],b[k]);else a[k]=b[k]}}return a};
+let SN={};const sl=id=>SN[id]?id+' · '+SN[id]:'Stop '+id;
 const cfgP=fetch('config.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(c=>{CFG=mergeCfg(JSON.parse(JSON.stringify(DEF)),c);if(!Array.isArray(CFG.hiddenMonths))CFG.hiddenMonths=[]});
 const show1=(el,on)=>{if(el)el.style.display=on?'':'none'};
 const firstTab=()=>['rutas','mapa','hora'].find(k=>CFG.tabs[k])||'rutas';
@@ -234,7 +235,7 @@ function applyCfg(){
   show1($('bands').closest('.card'),CFG.hora.bands);show1($('hw').closest('.card'),CFG.hora.worst);
   show1($('hbars').closest('.card'),CFG.hora.bars);show1($('hm').closest('.card'),CFG.hora.heat);
 }
-cfgP.then(()=>fetch('data.csv')).then(r=>r.text()).then(t=>{
+cfgP.then(()=>Promise.all([fetch('data.csv').then(r=>r.text()),fetch('stops.json').then(r=>r.ok?r.json():{}).catch(()=>({}))])).then(([t,nm])=>{SN=nm;
   rows=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],stop:c[2],lat:+c[3],lon:+c[4],month:c[5],n:+c[6],on:+c[7]}});
   if(CFG.hiddenMonths.length)rows=rows.filter(r=>!CFG.hiddenMonths.includes(r.month));
   for(const r of rows){
@@ -285,7 +286,7 @@ function renderTable(){
       if(!vo)continue;
       const ss=[...v.stops.values()].sort((a,b)=>pct(a.on,a.n)-pct(b.on,b.n)||b.n-a.n);
       if(st.day!=='all')html+='<tr class="stop"><td colspan="7" class="note" style="padding-left:62px">Stop detail is only available for all days.</td></tr>';
-      for(const s of ss)html+=`<tr class="stop"><td>Stop ${esc(s.stop)}</td>${MONTHS.map(([k])=>cell(s.m[k])).join('')}${cell(s)}<td>${s.n.toLocaleString('en')}</td><td>${shr(s.n)}</td></tr>`;
+      for(const s of ss)html+=`<tr class="stop"><td>${esc(sl(s.stop))}</td>${MONTHS.map(([k])=>cell(s.m[k])).join('')}${cell(s)}<td>${s.n.toLocaleString('en')}</td><td>${shr(s.n)}</td></tr>`;
     }
   }
   if(!list.length)html+='<tr><td colspan="7" class="note">No routes match.</td></tr>';
@@ -386,14 +387,14 @@ function renderMap(fit){
   for(const s of pts){
     const p=s.on/s.n,c=col(p),rt=[...s.rt].sort(cmp);
     const m=L.circleMarker([s.lat,s.lon],{radius:r0,color:'rgba(0,0,0,.35)',weight:.6,fillColor:c,fillOpacity:.9});
-    m.bindPopup(`<b>Stop ${s.stop}</b><br>OTP <b>${fmt(p)}</b> · ${s.n.toLocaleString('en')} departures<br>Routes: ${esc(rt.slice(0,6).join('; '))}${rt.length>6?' and '+(rt.length-6)+' more':''}`);
+    m.bindPopup(`<b>Stop ${s.stop}</b>${SN[s.stop]?'<br>'+esc(SN[s.stop]):''}<br>OTP <b>${fmt(p)}</b> · ${s.n.toLocaleString('en')} departures<br>Routes: ${esc(rt.slice(0,6).join('; '))}${rt.length>6?' and '+(rt.length-6)+' more':''}`);
     m.addTo(layer);markers.push(m);s.m=m;
   }
   if(fit&&pts.length)map.fitBounds(L.latLngBounds(pts.map(s=>[s.lat,s.lon])),{padding:[24,24],maxZoom:14});
   const n=pts.reduce((a,s)=>a+s.n,0),o=pts.reduce((a,s)=>a+s.on,0);
   $('stats').innerHTML=`<div><b>${fmt(pct(o,n))}</b><span>OTP</span></div><div><b>${pts.length.toLocaleString('en')}</b><span>stops</span></div><div><b>${n.toLocaleString('en')}</b><span>departures</span></div>`;
   const w=pts.filter(s=>s.n>=10).slice(-5).reverse();
-  $('worst').innerHTML=w.map((s,i)=>`<button data-i="${i}"><span class="dot" style="background:${col(s.on/s.n)};margin-top:5px"></span>Stop ${s.stop}<span class="p">${fmt(s.on/s.n)}</span></button>`).join('')||'<div class="note">No data for this selection.</div>';
+  $('worst').innerHTML=w.map((s,i)=>`<button data-i="${i}"><span class="dot" style="background:${col(s.on/s.n)};margin-top:5px"></span>${esc(sl(s.stop))}<span class="p">${fmt(s.on/s.n)}</span></button>`).join('')||'<div class="note">No data for this selection.</div>';
   $('worst').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const s=w[i];map.setView([s.lat,s.lon],15);s.m.openPopup()});
 }
 
