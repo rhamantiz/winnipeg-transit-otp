@@ -1,6 +1,8 @@
 {
   "summary": true,
-  "hiddenMonths": [],
+  "hiddenMonths": [
+    "2026-10"
+  ],
   "tabs": {
     "rutas": true,
     "mapa": true,
