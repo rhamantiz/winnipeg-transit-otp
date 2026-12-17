@@ -72,6 +72,9 @@ code{font-family:ui-monospace,monospace;font-size:12.5px;background:var(--bg);pa
   <section class="card"><h2>Map tab</h2><div id="g-mapa"></div></section>
   <section class="card"><h2>Time of day tab</h2><div id="g-hora"></div></section>
   <section class="card"><h2>Months shown</h2><p class="sub" style="margin:0 0 6px">Uncheck a month to hide it from every tab (for example, an incomplete month).</p><div id="g-months"></div></section>
+  <section class="card"><h2>Visitors</h2><p class="sub" style="margin:0 0 6px">Anonymous visit counter for the public page. It counts visits, not people's identities.</p>
+    <div id="vis" style="font-size:28px;font-weight:600">&hellip;</div><div class="sub" id="vismsg" style="margin:4px 0 8px"></div>
+    <a href="https://rhamantiz.goatcounter.com/" target="_blank" rel="noopener">Open the full visitor dashboard</a></section>
   <div class="bar">
     <button id="save">Save changes</button>
     <button class="ghost" id="reset">Show everything</button>
@@ -190,6 +193,10 @@ async function doLogin(){
 $('login-btn').onclick=doLogin;$('pwd').onkeydown=e=>{if(e.key==='Enter')doLogin()};$('usr').onkeydown=e=>{if(e.key==='Enter')$('pwd').focus()};
 $('intro').classList.add('hidden');
 if(sessionStorage.getItem('otp_admin_ok')==='1')enter();
+</script>
+<script>
+(function(){var v=document.getElementById('vis'),m=document.getElementById('vismsg');
+fetch('https://rhamantiz.goatcounter.com/counter/TOTAL.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){v.textContent=j.count+' visits';m.textContent='Total since the counter was added.'}).catch(function(){v.textContent='Not available';m.textContent='Turn on "Allow adding visitor counts on your website" in the GoatCounter settings (Settings > Site), or use the full dashboard.'})})();
 </script>
 </body>
 </html>
