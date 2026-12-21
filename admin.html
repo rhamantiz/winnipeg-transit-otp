@@ -98,12 +98,12 @@ code{font-family:ui-monospace,monospace;font-size:12.5px;background:var(--bg);pa
 <script>
 const OWNER='rhamantiz',REPO='winnipeg-transit-otp',FILE='config.json',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+FILE;
 const $=id=>document.getElementById(id);
-const DEF={summary:true,hiddenMonths:[],tabs:{rutas:true,mapa:true,hora:true},rutas:{search:true,under:true},
+const DEF={summary:true,dates:true,hiddenMonths:[],tabs:{rutas:true,mapa:true,hora:true},rutas:{search:true,under:true},
   mapa:{months:true,sort:true,search:true,stats:true,legend:true,worst:true,network:true},
   hora:{filters:true,bands:true,worst:true,bars:true,heat:true}};
 const SCHEMA={
   tabs:['tabs',[['rutas','Routes by month'],['mapa','Map'],['hora','Time of day']]],
-  head:[null,[['summary','Summary line under the title','Routes, stops, period and overall OTP']]],
+  head:[null,[['summary','Summary line under the title','Routes, stops, period and overall OTP'],['dates','Date range filter','Pick a from and to date (last 90 days of daily detail)']]],
   rutas:['rutas',[['search','Search box'],['under','"Only below the 75% target" button']]],
   mapa:['mapa',[['months','Month buttons'],['sort','Sort buttons for the route list'],['search','Route search box'],['stats','OTP, stops and departures summary'],['legend','Color legend'],['worst','"Stops with the lowest OTP" list'],['network','Gray route network lines']]],
   hora:['hora',[['filters','Month and day type filters'],['bands','Time bands'],['worst','Worst route and time slots'],['bars','OTP by scheduled hour (bars)'],['heat','Route by hour (heat map)']]]

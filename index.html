@@ -30,6 +30,12 @@ header .sub{color:var(--mute);font-size:12.5px;flex:1 1 280px}
 nav{display:flex;gap:4px}
 nav button{border:1px solid var(--line);background:transparent;padding:6px 14px;border-radius:6px;cursor:pointer}
 nav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.dr{display:none;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12.5px;color:var(--mute);flex-basis:100%}
+.dr input[type=date]{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.dr button{border:1px solid var(--line);background:transparent;padding:4px 10px;border-radius:6px;cursor:pointer}
+.dr button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.dr .on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.dr .msg{color:var(--mute)}
 main{flex:1;min-height:0;position:relative}
 .view{position:absolute;inset:0;display:none}
 .view.on{display:flex}
@@ -42,6 +48,15 @@ main{flex:1;min-height:0;position:relative}
     <button id="t-mapa" aria-pressed="false">Map</button>
     <button id="t-hora" aria-pressed="false">Time of day</button>
   </nav>
+  <div class="dr" id="dr" role="group" aria-label="Date range">
+    <span>Dates</span>
+    <label>From <input type="date" id="d1"></label>
+    <label>to <input type="date" id="d2"></label>
+    <button class="go" id="dgo">Apply</button>
+    <button id="d7">Last 7 days</button><button id="d14">Last 14 days</button><button id="d30">Last 30 days</button>
+    <button id="dall">All dates</button>
+    <span class="msg" id="dmsg"></span>
+  </div>
 </header>
 <main>
 <section class="view on" id="v-rutas">
@@ -196,7 +211,7 @@ aside h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(
 let MONTHS=[],COLS=[];
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const $=id=>document.getElementById(id);
-let rows=[],routes=[],byRoute=new Map(),ROUTES={};
+let rows=[],routes=[],byRoute=new Map(),ROUTES={},HR0=[];
 const st={sort:'route',dir:1,q:'',under:false,open:new Set(),openV:new Set(),month:'all',sel:new Set(),rq:'',rs:'route',min:0,day:'all'};
 const pct=(o,n)=>n?o/n:null;
 const fmt=p=>p==null?'–':(p*100).toFixed(1)+'%';
@@ -215,7 +230,7 @@ const col=(p,a=1)=>`hsla(${hue(p).toFixed(0)},72%,44%,${a})`;
 $('grad').style.background=`linear-gradient(90deg,${[[.5,'0%'],[.7499,'50%'],[.75,'50%'],[.8,'100%']].map(([p,x])=>col(p)+' '+x).join(',')})`;
 
 /* ---------- Display settings (config.json, edited from admin.html) ---------- */
-const DEF={summary:true,hiddenMonths:[],tabs:{rutas:true,mapa:true,hora:true},rutas:{search:true,under:true},
+const DEF={summary:true,dates:true,hiddenMonths:[],tabs:{rutas:true,mapa:true,hora:true},rutas:{search:true,under:true},
   mapa:{months:true,sort:true,search:true,stats:true,legend:true,worst:true,network:true},
   hora:{filters:true,bands:true,worst:true,bars:true,heat:true}};
 let CFG=JSON.parse(JSON.stringify(DEF));
@@ -235,9 +250,8 @@ function applyCfg(){
   show1($('bands').closest('.card'),CFG.hora.bands);show1($('hw').closest('.card'),CFG.hora.worst);
   show1($('hbars').closest('.card'),CFG.hora.bars);show1($('hm').closest('.card'),CFG.hora.heat);
 }
-cfgP.then(()=>Promise.all([fetch('data.csv').then(r=>r.text()),fetch('stops.json').then(r=>r.ok?r.json():{}).catch(()=>({}))])).then(([t,nm])=>{SN=nm;
-  rows=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],stop:c[2],lat:+c[3],lon:+c[4],month:c[5],n:+c[6],on:+c[7]}});
-  if(CFG.hiddenMonths.length)rows=rows.filter(r=>!CFG.hiddenMonths.includes(r.month));
+function build(period){
+  byRoute=new Map();
   for(const r of rows){
     let o=byRoute.get(r.route);if(!o){o={route:r.route,m:{},n:0,on:0,v:new Map()};byRoute.set(r.route,o)}
     add(o,r.month,r.n,r.on);
@@ -248,15 +262,20 @@ cfgP.then(()=>Promise.all([fetch('data.csv').then(r=>r.text()),fetch('stops.json
   }
   routes=[...byRoute.keys()].sort(cmp);
   const ym=[...new Set(rows.map(r=>r.month))].sort();
-  MONTHS=ym.map(k=>[k,MN[+k.slice(5)-1]+(ym[0].slice(0,4)!==ym[ym.length-1].slice(0,4)?' '+k.slice(2,4):'')]);
+  MONTHS=period?[[ym[0],period]]:ym.map(k=>[k,MN[+k.slice(5)-1]+(ym[0].slice(0,4)!==ym[ym.length-1].slice(0,4)?' '+k.slice(2,4):'')]);
   COLS=[['route','Route'],...MONTHS,['tot','Total'],['n','Departures'],['sh','% of all']];
   const full=['','January','February','March','April','May','June','July','August','September','October','November','December'];
-  const span=full[+ym[0].slice(5)]+' '+ym[0].slice(0,4)+' to '+full[+ym[ym.length-1].slice(5)]+' '+ym[ym.length-1].slice(0,4);
+  const span=period||full[+ym[0].slice(5)]+' '+ym[0].slice(0,4)+' to '+full[+ym[ym.length-1].slice(5)]+' '+ym[ym.length-1].slice(0,4);
   const tn=rows.reduce((a,r)=>a+r.n,0),to=rows.reduce((a,r)=>a+r.on,0);TN=tn;
   const nv=[...byRoute.values()].reduce((a,o)=>a+o.v.size,0);
   $('sub').textContent=`${routes.length} routes · ${nv} destination variants · ${new Set(rows.map(r=>r.stop)).size.toLocaleString('en')} stops · ${span} · on time = 1 min early to 5 min late · 75% target · overall ${fmt(to/tn)}`;
+}
+cfgP.then(()=>Promise.all([fetch('data.csv').then(r=>r.text()),fetch('stops.json').then(r=>r.ok?r.json():{}).catch(()=>({}))])).then(([t,nm])=>{SN=nm;
+  rows=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],stop:c[2],lat:+c[3],lon:+c[4],month:c[5],n:+c[6],on:+c[7]}});
+  if(CFG.hiddenMonths.length)rows=rows.filter(r=>!CFG.hiddenMonths.includes(r.month));
+  build();
   buildMin();buildDays();buildMonths();renderTable();renderRouteList();
-  applyCfg();
+  applyCfg();initRange();
   const want=location.hash==='#mapa'?'mapa':location.hash==='#hora'?'hora':'rutas';
   show(CFG.tabs[want]?want:firstTab());
 });
@@ -406,8 +425,9 @@ const hl2=h=>`${h}:00`;
 let HP=null;
 function hoursP(){
   return HP||(HP=fetch('hours.csv').then(r=>r.text()).then(t=>{
-    HR=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],month:c[2],day:c[3],hour:+c[4],n:+c[5],on:+c[6]}});
-    if(CFG.hiddenMonths.length)HR=HR.filter(r=>!CFG.hiddenMonths.includes(r.month));
+    let hr=t.trim().split('\n').slice(1).map(l=>{const c=l.split(',');return{route:c[0],dest:c[1],month:c[2],day:c[3],hour:+c[4],n:+c[5],on:+c[6]}});
+    if(CFG.hiddenMonths.length)hr=hr.filter(r=>!CFG.hiddenMonths.includes(r.month));
+    HR0=hr;if(!RANGE)HR=hr;
   }));
 }
 function loadHours(){
@@ -415,7 +435,7 @@ function loadHours(){
   hoursP().then(renderHora);
 }
 /* route/destination figures for one day type, built from hours.csv (no stop detail) */
-const DAYD={};
+let DAYD={};
 function dayData(day){
   if(DAYD[day])return DAYD[day];
   const g=new Map();
@@ -471,6 +491,77 @@ function renderHora(){
   $('hm').querySelectorAll('th').forEach(th=>th.onclick=()=>{hst.sort=th.dataset.s==hst.sort?'route':th.dataset.s;renderHora()});
 }
 $('hq').oninput=e=>{hst.q=e.target.value.trim().toLowerCase();renderHora()};
+/* ---------- Date range (daily detail, last 90 days) ---------- */
+let RANGE=null,BASE=null,DAILY=null,DINFO=null,HP0=null;
+const dtxt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+function initRange(){
+  if(!CFG.dates)return;
+  fetch('status.json?'+Date.now()).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.daily_from)return;
+    DINFO=j;$('dr').style.display='flex';
+    for(const id of ['d1','d2']){$(id).min=j.daily_from;$(id).max=j.daily_to}
+    $('d1').value=j.daily_from;$('d2').value=j.daily_to;
+    $('dmsg').textContent='Daily detail from '+dtxt(j.daily_from)+' to '+dtxt(j.daily_to)+'. Older data is only available by month.';
+    $('dgo').onclick=()=>setRange($('d1').value,$('d2').value);
+    for(const n of [7,14,30])$('d'+n).onclick=()=>{const b=DINFO.daily_to,a=addDays(b,-(n-1));setRange(a<DINFO.daily_from?DINFO.daily_from:a,b)};
+    $('dall').onclick=clearRange;
+  }).catch(()=>{});
+}
+function loadDaily(){
+  return DAILY||(DAILY=Promise.all([fetch('daily_meta.json?'+Date.now()).then(r=>r.json()),fetch('daily.csv').then(r=>r.text()),fetch('dailyh.csv').then(r=>r.text())]).catch(e=>{DAILY=null;throw e}));
+}
+function refreshAll(){
+  buildMin();buildDays();buildMonths();renderTable();renderRouteList();
+  if(map)renderMap(true);
+  hready=false;if($('v-hora').classList.contains('on'))loadHours();
+}
+async function setRange(a,b){
+  if(!a||!b){$('dmsg').textContent='Choose both dates.';return}
+  if(a>b){const t=a;a=b;b=t}
+  if(a<DINFO.daily_from)a=DINFO.daily_from;if(b>DINFO.daily_to)b=DINFO.daily_to;
+  $('dmsg').textContent='Loading…';
+  let meta,ds,dh;
+  try{[meta,ds,dh]=await loadDaily()}catch(e){$('dmsg').textContent='Daily data could not be loaded. Try again.';return}
+  if(!BASE)BASE={rows,HP,sub:$('sub').textContent};
+  const LL=new Map();for(const r of BASE.rows)if(!LL.has(r.stop))LL.set(r.stop,[r.lat,r.lon]);
+  const g=new Map();
+  for(const line of ds.split('\n')){
+    if(!line||line[0]==='d')continue;const c=line.split(',');
+    if(c[0]<a||c[0]>b)continue;
+    const k=+c[1];let o=g.get(k);if(!o){o=[0,0];g.set(k,o)}o[0]+=+c[2];o[1]+=+c[3];
+  }
+  const nr=[];
+  for(const [k,[n,on]] of g){const [route,dest,stop]=meta.combos[k],ll=LL.get(stop)||[0,0];nr.push({route,dest,stop,lat:ll[0],lon:ll[1],month:'range',n,on})}
+  const hg=new Map();
+  for(const line of dh.split('\n')){
+    if(!line||line[0]==='d')continue;const c=line.split(',');
+    if(c[0]<a||c[0]>b)continue;const day=meta.days[c[0]];if(!day)continue;
+    const key=c[1]+'|'+day+'|'+c[2];let o=hg.get(key);if(!o){o=[0,0];hg.set(key,o)}o[0]+=+c[3];o[1]+=+c[4];
+  }
+  const nh=[];
+  for(const [key,[n,on]] of hg){const [j,day,h]=key.split('|'),[route,dest]=meta.hcombos[+j];nh.push({route,dest,month:'range',day,hour:+h,n,on})}
+  if(!nr.length){$('dmsg').textContent='No data between those dates.';return}
+  RANGE={a,b};
+  rows=nr;HR=nh;HP=Promise.resolve();DAYD={};hready=false;
+  st.month='all';hst.month='all';st.sel.clear();
+  build(a===b?dtxt(a):dtxt(a)+' to '+dtxt(b));
+  $('d1').value=a;$('d2').value=b;
+  for(const n of [7,14,30])$('d'+n).classList.toggle('on',DINFO.daily_to===b&&addDays(b,-(n-1))===a);
+  $('dall').classList.remove('on');
+  $('dmsg').textContent=(a===b?dtxt(a):dtxt(a)+' to '+dtxt(b))+' · '+nr.reduce((x,r)=>x+r.n,0).toLocaleString('en')+' departures';
+  refreshAll();
+}
+function clearRange(){
+  if(!RANGE)return;
+  RANGE=null;rows=BASE.rows;HP=BASE.HP;HR=HR0;DAYD={};
+  st.month='all';hst.month='all';st.sel.clear();
+  build();
+  $('d1').value=DINFO.daily_from;$('d2').value=DINFO.daily_to;
+  for(const n of [7,14,30])$('d'+n).classList.remove('on');
+  $('dmsg').textContent='Daily detail from '+dtxt(DINFO.daily_from)+' to '+dtxt(DINFO.daily_to)+'. Older data is only available by month.';
+  refreshAll();
+}
 </script>
 </body>
 </html>
