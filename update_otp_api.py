@@ -133,9 +133,15 @@ def main():
                              (ph_, hours, ['route', 'dest', 'month', 'day', 'hour', 'n', 'ontime'])):
         with open(path, 'w', newline='', encoding='utf-8') as f:
             w = csv.DictWriter(f, fieldnames=cols, lineterminator='\n'); w.writeheader(); w.writerows(rows)
-    json.dump({'through': rng['b'][:10], 'api_window_start': str(wmin), 'recomputed_months': sorted(keys),
-               'generated_utc': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ')},
-              open(os.path.join(o.dir, 'status.json'), 'w'), indent=1)
+    now = dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ')
+    st = {'through': rng['b'][:10], 'api_window_start': str(wmin), 'recomputed_months': sorted(keys), 'generated_utc': now}
+    json.dump(st, open(os.path.join(o.dir, 'status.json'), 'w'), indent=1)
+    # historial de corridas (ultimas 120) para el calendario del admin
+    lp = os.path.join(o.dir, 'runs.json')
+    log = json.load(open(lp)) if os.path.exists(lp) else []
+    log.append({'utc': now, 'from': str(wmin), 'to': rng['b'][:10], 'months': sorted(keys), 'departures': total,
+                'stop_rows': len(stops), 'hour_rows': len(hours)})
+    json.dump(log[-120:], open(lp, 'w'), separators=(',', ':'))
     print('Listo. Datos hasta', rng['b'][:10])
 
 

@@ -75,6 +75,16 @@ code{font-family:ui-monospace,monospace;font-size:12.5px;background:var(--bg);pa
   <section class="card"><h2>Visitors</h2><p class="sub" style="margin:0 0 6px">Anonymous visit counter for the public page. It counts visits, not people's identities.</p>
     <div id="vis" style="font-size:28px;font-weight:600">&hellip;</div><div class="sub" id="vismsg" style="margin:4px 0 8px"></div>
     <a href="https://rhamantiz.goatcounter.com/" target="_blank" rel="noopener">Open the full visitor dashboard</a></section>
+  <section class="card" id="upd"><h2>Data updates</h2>
+    <style>#upd .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}#upd .cal div{text-align:center;padding:7px 0;border-radius:6px;font-size:13px;border:1px solid var(--line)}#upd .cal .h{border:0;color:var(--mute);font-size:11px;padding:2px 0}#upd .cal .ok{background:var(--ok);border-color:var(--ok);color:#fff;cursor:pointer}#upd .cal .bad{background:var(--bad);border-color:var(--bad);color:#fff;cursor:pointer}#upd .cal .run{background:#c98a00;border-color:#c98a00;color:#fff;cursor:pointer}#upd .cal .none{color:var(--mute)}#upd .cal .today{outline:2px solid var(--accent);outline-offset:1px}#upd .cal .sel{box-shadow:0 0 0 2px var(--ink)}#upd .nav{display:flex;align-items:center;justify-content:space-between;gap:8px}#upd .nav button{padding:4px 12px}#upd .leg{display:flex;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:12px}#upd .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}</style>
+    <p class="sub" style="margin:0 0 6px">The page data is refreshed automatically every day from the City of Winnipeg open data portal. Green = the update ran correctly, red = it failed.</p>
+    <div id="updsum" style="font-weight:600">&hellip;</div><div class="sub" id="updsum2" style="margin:2px 0 8px"></div>
+    <div class="nav"><button class="ghost" id="calprev" type="button">&lsaquo;</button><b id="calttl"></b><button class="ghost" id="calnext" type="button">&rsaquo;</button></div>
+    <div class="cal" id="cal"></div>
+    <div class="leg"><span><i style="background:var(--ok)"></i>Ran OK</span><span><i style="background:var(--bad)"></i>Failed</span><span><i style="background:#c98a00"></i>Running</span><span><i style="border:1px solid var(--line)"></i>No run</span></div>
+    <div id="upddet" style="margin-top:10px"></div>
+    <div class="bar" style="margin-top:8px"><a href="https://github.com/rhamantiz/winnipeg-transit-otp/actions/workflows/update-data.yml" target="_blank" rel="noopener">Open run history / run it now</a></div>
+  </section>
   <div class="bar">
     <button id="save">Save changes</button>
     <button class="ghost" id="reset">Show everything</button>
@@ -197,6 +207,59 @@ if(sessionStorage.getItem('otp_admin_ok')==='1')enter();
 <script>
 (function(){var v=document.getElementById('vis'),m=document.getElementById('vismsg');
 fetch('https://rhamantiz.goatcounter.com/counter/TOTAL.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){v.textContent=j.count+' visits';m.textContent='Total since the counter was added.'}).catch(function(){v.textContent='Not available';m.textContent='Turn on "Allow adding visitor counts on your website" in the GoatCounter settings (Settings > Site), or use the full dashboard.'})})();
+</script>
+<script>
+(function(){
+var TZ='America/Winnipeg',$=function(i){return document.getElementById(i)};
+var byDay={},logByDay={},log=[],cur=new Date(),sel=null,apiOk=false;
+function ld(d){return new Date(d).toLocaleDateString('en-CA',{timeZone:TZ})}
+function lt(d){return new Date(d).toLocaleString('en-CA',{timeZone:TZ,dateStyle:'medium',timeStyle:'short'})}
+function fmt(x){return new Date(x+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})}
+var today=ld(new Date());cur=new Date(today+'T12:00:00');cur.setDate(1);
+function draw(){
+  var y=cur.getFullYear(),m=cur.getMonth();
+  $('calttl').textContent=cur.toLocaleDateString('en-CA',{month:'long',year:'numeric'});
+  var h='';['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(d){h+='<div class="h">'+d+'</div>'});
+  var first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),i;
+  for(i=0;i<first;i++)h+='<div style="border:0"></div>';
+  for(i=1;i<=n;i++){
+    var k=y+'-'+('0'+(m+1)).slice(-2)+'-'+('0'+i).slice(-2),r=byDay[k],c='none';
+    if(r)c=r.c==='success'?'ok':(r.c==='in_progress'||r.c==='queued'||r.c===null?'run':'bad');
+    else if(!apiOk&&logByDay[k])c='ok';
+    h+='<div class="'+c+(k===today?' today':'')+(k===sel?' sel':'')+'" data-d="'+k+'">'+i+'</div>';
+  }
+  $('cal').innerHTML=h;
+}
+function detail(k){
+  sel=k;draw();var r=byDay[k],e=logByDay[k],t='<b>'+fmt(k)+'</b><br>';
+  if(!r&&!e){t+='No update ran on this day.'}
+  else{
+    if(r){t+='Result: '+(r.c==='success'?'<span style="color:var(--ok)">ran correctly</span>':r.c===null||r.c==='in_progress'?'running':'<span style="color:var(--bad)">failed ('+r.c+')</span>')+' &middot; '+lt(r.t)+'<br>'}
+    if(e){t+='Data brought: from <b>'+fmt(e.from)+'</b> to <b>'+fmt(e.to)+'</b><br>Months refreshed: '+e.months.join(', ')+'<br>Departures in refreshed months: '+e.departures.toLocaleString('en-US')}
+    else if(r&&r.c==='success'){t+='No data change was recorded for this day.'}
+    else if(r&&r.c!=='success'&&r.c!==null){t+='The data on the page was not changed by this run. <a href="'+r.u+'" target="_blank" rel="noopener">See the error log</a>'}
+  }
+  $('upddet').innerHTML=t;
+}
+$('cal').onclick=function(ev){var d=ev.target.getAttribute&&ev.target.getAttribute('data-d');if(d)detail(d)};
+$('calprev').onclick=function(){cur.setMonth(cur.getMonth()-1);draw()};
+$('calnext').onclick=function(){cur.setMonth(cur.getMonth()+1);draw()};
+function summary(){
+  var last=log[log.length-1];
+  if(last){$('updsum').textContent='Last update: '+lt(last.utc);$('updsum2').textContent='The source portal currently holds data from '+fmt(last.from)+' to '+fmt(last.to)+'. The page keeps older months from earlier downloads.'}
+  else{$('updsum').textContent='No automatic update has run yet.';$('updsum2').textContent=''}
+}
+Promise.all([
+  fetch('runs.json?'+Date.now()).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}),
+  fetch('https://api.github.com/repos/rhamantiz/winnipeg-transit-otp/actions/workflows/update-data.yml/runs?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})
+]).then(function(a){
+  log=a[0]||[];log.forEach(function(e){logByDay[ld(e.utc)]=e});
+  if(a[1]&&a[1].workflow_runs){apiOk=true;a[1].workflow_runs.slice().reverse().forEach(function(r){byDay[ld(r.created_at)]={c:r.status==='completed'?r.conclusion:null,t:r.created_at,u:r.html_url}})}
+  summary();draw();
+  if(!apiOk)$('updsum2').textContent+=' (Run results could not be loaded from GitHub right now; days shown come from the update log.)';
+  if(byDay[today]||logByDay[today])detail(today);
+});
+})();
 </script>
 </body>
 </html>
