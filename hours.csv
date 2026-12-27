@@ -513,19 +513,19 @@ route,dest,month,day,hour,n,ontime
 28,Seel Station,2026-11,Wee,21,153,125
 28,Seel Station,2026-11,Wee,22,226,186
 28,Seel Station,2026-11,Wee,23,92,92
-28,Seel Station,2026-12,Hol,7,13,0
-28,Seel Station,2026-12,Hol,8,52,25
-28,Seel Station,2026-12,Hol,9,16,0
-28,Seel Station,2026-12,Hol,10,49,30
-28,Seel Station,2026-12,Hol,11,12,0
-28,Seel Station,2026-12,Hol,12,53,33
-28,Seel Station,2026-12,Hol,14,65,64
-28,Seel Station,2026-12,Hol,16,65,36
-28,Seel Station,2026-12,Hol,17,1,1
-28,Seel Station,2026-12,Hol,18,59,41
-28,Seel Station,2026-12,Hol,19,6,1
-28,Seel Station,2026-12,Hol,20,56,56
-28,Seel Station,2026-12,Hol,21,9,1
+28,Seel Station,2026-12,Hol,7,26,13
+28,Seel Station,2026-12,Hol,8,105,73
+28,Seel Station,2026-12,Hol,9,32,16
+28,Seel Station,2026-12,Hol,10,99,64
+28,Seel Station,2026-12,Hol,11,24,12
+28,Seel Station,2026-12,Hol,12,106,69
+28,Seel Station,2026-12,Hol,14,130,79
+28,Seel Station,2026-12,Hol,16,129,36
+28,Seel Station,2026-12,Hol,17,2,1
+28,Seel Station,2026-12,Hol,18,118,41
+28,Seel Station,2026-12,Hol,19,12,1
+28,Seel Station,2026-12,Hol,20,112,57
+28,Seel Station,2026-12,Hol,21,18,2
 28,Seel Station,2026-12,Sat,5,57,56
 28,Seel Station,2026-12,Sat,6,132,123
 28,Seel Station,2026-12,Sat,7,134,89
@@ -637,21 +637,21 @@ route,dest,month,day,hour,n,ontime
 28,Templeton Walmart,2026-11,Wee,21,252,157
 28,Templeton Walmart,2026-11,Wee,22,104,88
 28,Templeton Walmart,2026-11,Wee,23,259,189
-28,Templeton Walmart,2026-12,Hol,6,18,0
-28,Templeton Walmart,2026-12,Hol,7,54,31
-28,Templeton Walmart,2026-12,Hol,8,20,1
-28,Templeton Walmart,2026-12,Hol,9,53,40
-28,Templeton Walmart,2026-12,Hol,10,19,7
-28,Templeton Walmart,2026-12,Hol,11,54,30
-28,Templeton Walmart,2026-12,Hol,12,11,2
-28,Templeton Walmart,2026-12,Hol,13,62,48
-28,Templeton Walmart,2026-12,Hol,14,3,3
-28,Templeton Walmart,2026-12,Hol,15,67,67
-28,Templeton Walmart,2026-12,Hol,16,3,3
-28,Templeton Walmart,2026-12,Hol,17,68,50
-28,Templeton Walmart,2026-12,Hol,18,5,2
-28,Templeton Walmart,2026-12,Hol,19,64,23
-28,Templeton Walmart,2026-12,Hol,20,9,1
+28,Templeton Walmart,2026-12,Hol,6,37,19
+28,Templeton Walmart,2026-12,Hol,7,108,76
+28,Templeton Walmart,2026-12,Hol,8,40,21
+28,Templeton Walmart,2026-12,Hol,9,106,85
+28,Templeton Walmart,2026-12,Hol,10,38,26
+28,Templeton Walmart,2026-12,Hol,11,108,80
+28,Templeton Walmart,2026-12,Hol,12,22,13
+28,Templeton Walmart,2026-12,Hol,13,124,81
+28,Templeton Walmart,2026-12,Hol,14,6,3
+28,Templeton Walmart,2026-12,Hol,15,134,67
+28,Templeton Walmart,2026-12,Hol,16,6,3
+28,Templeton Walmart,2026-12,Hol,17,136,50
+28,Templeton Walmart,2026-12,Hol,18,10,2
+28,Templeton Walmart,2026-12,Hol,19,128,70
+28,Templeton Walmart,2026-12,Hol,20,18,6
 28,Templeton Walmart,2026-12,Sat,5,60,56
 28,Templeton Walmart,2026-12,Sat,6,150,148
 28,Templeton Walmart,2026-12,Sat,7,150,138
@@ -751,22 +751,31 @@ route,dest,month,day,hour,n,ontime
 31,Riverbend,2026-11,Wee,21,554,367
 31,Riverbend,2026-11,Wee,22,514,379
 31,Riverbend,2026-11,Wee,23,560,291
-31,Riverbend,2026-12,Hol,11,36,19
-31,Riverbend,2026-12,Hol,12,23,18
-31,Riverbend,2026-12,Hol,13,17,5
-31,Riverbend,2026-12,Hol,14,40,23
-31,Riverbend,2026-12,Hol,15,44,27
-31,Riverbend,2026-12,Hol,16,33,25
-31,Riverbend,2026-12,Hol,17,24,20
-31,Riverbend,2026-12,Hol,18,31,13
-31,Riverbend,2026-12,Sun,11,108,87
-31,Riverbend,2026-12,Sun,12,69,69
-31,Riverbend,2026-12,Sun,13,51,28
-31,Riverbend,2026-12,Sun,14,120,81
-31,Riverbend,2026-12,Sun,15,132,100
-31,Riverbend,2026-12,Sun,16,99,67
-31,Riverbend,2026-12,Sun,17,72,55
-31,Riverbend,2026-12,Sun,18,91,56
+31,Riverbend,2026-12,Hol,7,36,30
+31,Riverbend,2026-12,Hol,8,36,29
+31,Riverbend,2026-12,Hol,9,36,27
+31,Riverbend,2026-12,Hol,10,18,18
+31,Riverbend,2026-12,Hol,11,55,26
+31,Riverbend,2026-12,Hol,12,58,52
+31,Riverbend,2026-12,Hol,13,53,36
+31,Riverbend,2026-12,Hol,14,67,48
+31,Riverbend,2026-12,Hol,15,70,53
+31,Riverbend,2026-12,Hol,16,68,50
+31,Riverbend,2026-12,Hol,17,68,61
+31,Riverbend,2026-12,Hol,18,74,48
+31,Riverbend,2026-12,Hol,19,1,1
+31,Riverbend,2026-12,Sun,11,144,109
+31,Riverbend,2026-12,Sun,12,92,92
+31,Riverbend,2026-12,Sun,13,68,36
+31,Riverbend,2026-12,Sun,14,160,101
+31,Riverbend,2026-12,Sun,15,176,134
+31,Riverbend,2026-12,Sun,16,132,93
+31,Riverbend,2026-12,Sun,17,96,73
+31,Riverbend,2026-12,Sun,18,122,65
+31,Riverbend,2026-12,Sun,19,20,20
+31,Riverbend,2026-12,Sun,20,27,26
+31,Riverbend,2026-12,Sun,21,41,31
+31,Riverbend,2026-12,Sun,22,44,26
 31,Riverbend,2026-12,Wee,5,208,154
 31,Riverbend,2026-12,Wee,6,1186,830
 31,Riverbend,2026-12,Wee,7,930,636
@@ -830,22 +839,32 @@ route,dest,month,day,hour,n,ontime
 31,The Forks,2026-11,Wee,21,499,377
 31,The Forks,2026-11,Wee,22,481,360
 31,The Forks,2026-11,Wee,23,120,89
-31,The Forks,2026-12,Hol,10,28,28
-31,The Forks,2026-12,Hol,11,23,18
-31,The Forks,2026-12,Hol,12,37,26
-31,The Forks,2026-12,Hol,13,44,44
-31,The Forks,2026-12,Hol,14,30,30
-31,The Forks,2026-12,Hol,15,14,9
-31,The Forks,2026-12,Hol,16,28,21
-31,The Forks,2026-12,Hol,17,36,32
-31,The Forks,2026-12,Sun,10,84,81
-31,The Forks,2026-12,Sun,11,69,57
-31,The Forks,2026-12,Sun,12,111,103
-31,The Forks,2026-12,Sun,13,132,106
-31,The Forks,2026-12,Sun,14,90,88
-31,The Forks,2026-12,Sun,15,42,33
-31,The Forks,2026-12,Sun,16,83,69
-31,The Forks,2026-12,Sun,17,108,70
+31,The Forks,2026-12,Hol,6,44,38
+31,The Forks,2026-12,Hol,7,34,34
+31,The Forks,2026-12,Hol,8,26,20
+31,The Forks,2026-12,Hol,9,28,28
+31,The Forks,2026-12,Hol,10,72,67
+31,The Forks,2026-12,Hol,11,67,56
+31,The Forks,2026-12,Hol,12,71,60
+31,The Forks,2026-12,Hol,13,67,67
+31,The Forks,2026-12,Hol,14,61,56
+31,The Forks,2026-12,Hol,15,50,45
+31,The Forks,2026-12,Hol,16,62,55
+31,The Forks,2026-12,Hol,17,54,50
+31,The Forks,2026-12,Hol,18,20,16
+31,The Forks,2026-12,Hol,19,8,7
+31,The Forks,2026-12,Sun,10,112,109
+31,The Forks,2026-12,Sun,11,92,78
+31,The Forks,2026-12,Sun,12,148,136
+31,The Forks,2026-12,Sun,13,176,150
+31,The Forks,2026-12,Sun,14,120,118
+31,The Forks,2026-12,Sun,15,56,44
+31,The Forks,2026-12,Sun,16,111,97
+31,The Forks,2026-12,Sun,17,144,106
+31,The Forks,2026-12,Sun,19,24,18
+31,The Forks,2026-12,Sun,20,36,32
+31,The Forks,2026-12,Sun,21,31,29
+31,The Forks,2026-12,Sun,22,5,1
 31,The Forks,2026-12,Wee,5,815,786
 31,The Forks,2026-12,Wee,6,1912,1717
 31,The Forks,2026-12,Wee,7,2641,2240
@@ -871,6 +890,8 @@ route,dest,month,day,hour,n,ontime
 330,Garden City Hub,2026-11,Sun,19,99,96
 330,Garden City Hub,2026-11,Wee,18,660,499
 330,Garden City Hub,2026-11,Wee,19,45,7
+330,Garden City Hub,2026-12,Hol,18,6,5
+330,Garden City Hub,2026-12,Hol,19,20,18
 330,Garden City Hub,2026-12,Sat,18,88,54
 330,Garden City Hub,2026-12,Sat,19,6,3
 330,Garden City Hub,2026-12,Sun,18,23,17
@@ -979,6 +1000,12 @@ route,dest,month,day,hour,n,ontime
 330,McLeod & Louelda,2026-11,Sun,16,125,86
 330,McLeod & Louelda,2026-11,Sun,17,100,84
 330,McLeod & Louelda,2026-11,Sun,18,125,99
+330,McLeod & Louelda,2026-12,Hol,8,25,25
+330,McLeod & Louelda,2026-12,Hol,10,25,25
+330,McLeod & Louelda,2026-12,Hol,12,25,25
+330,McLeod & Louelda,2026-12,Hol,14,25,25
+330,McLeod & Louelda,2026-12,Hol,16,25,24
+330,McLeod & Louelda,2026-12,Hol,18,25,19
 330,McLeod & Louelda,2026-12,Sun,7,25,25
 330,McLeod & Louelda,2026-12,Sun,8,100,85
 330,McLeod & Louelda,2026-12,Sun,9,23,23
@@ -1057,6 +1084,16 @@ route,dest,month,day,hour,n,ontime
 330,Templeton Walmart,2026-11,Wee,16,901,636
 330,Templeton Walmart,2026-11,Wee,17,1017,588
 330,Templeton Walmart,2026-11,Wee,18,168,104
+330,Templeton Walmart,2026-12,Hol,8,19,10
+330,Templeton Walmart,2026-12,Hol,9,10,8
+330,Templeton Walmart,2026-12,Hol,10,19,18
+330,Templeton Walmart,2026-12,Hol,11,10,8
+330,Templeton Walmart,2026-12,Hol,12,16,15
+330,Templeton Walmart,2026-12,Hol,13,13,13
+330,Templeton Walmart,2026-12,Hol,14,15,15
+330,Templeton Walmart,2026-12,Hol,15,14,10
+330,Templeton Walmart,2026-12,Hol,16,12,10
+330,Templeton Walmart,2026-12,Hol,17,17,13
 330,Templeton Walmart,2026-12,Sat,5,6,6
 330,Templeton Walmart,2026-12,Sat,6,146,146
 330,Templeton Walmart,2026-12,Sat,7,122,119
@@ -1248,6 +1285,12 @@ route,dest,month,day,hour,n,ontime
 336,Dr Jose Rizal,2026-11,Sun,16,72,54
 336,Dr Jose Rizal,2026-11,Sun,17,90,69
 336,Dr Jose Rizal,2026-11,Sun,18,72,58
+336,Dr Jose Rizal,2026-12,Hol,7,18,16
+336,Dr Jose Rizal,2026-12,Hol,9,18,17
+336,Dr Jose Rizal,2026-12,Hol,11,18,16
+336,Dr Jose Rizal,2026-12,Hol,13,18,18
+336,Dr Jose Rizal,2026-12,Hol,15,18,13
+336,Dr Jose Rizal,2026-12,Hol,17,18,12
 336,Dr Jose Rizal,2026-12,Sun,7,72,65
 336,Dr Jose Rizal,2026-12,Sun,8,18,13
 336,Dr Jose Rizal,2026-12,Sun,9,72,72
@@ -1386,6 +1429,18 @@ route,dest,month,day,hour,n,ontime
 336,Templeton Walmart,2026-11,Wee,16,1240,881
 336,Templeton Walmart,2026-11,Wee,17,1342,1000
 336,Templeton Walmart,2026-11,Wee,18,374,228
+336,Templeton Walmart,2026-12,Hol,7,18,14
+336,Templeton Walmart,2026-12,Hol,8,4,4
+336,Templeton Walmart,2026-12,Hol,9,18,13
+336,Templeton Walmart,2026-12,Hol,10,4,4
+336,Templeton Walmart,2026-12,Hol,11,16,15
+336,Templeton Walmart,2026-12,Hol,12,6,3
+336,Templeton Walmart,2026-12,Hol,13,15,15
+336,Templeton Walmart,2026-12,Hol,14,7,5
+336,Templeton Walmart,2026-12,Hol,15,12,5
+336,Templeton Walmart,2026-12,Hol,16,10,5
+336,Templeton Walmart,2026-12,Hol,17,10,4
+336,Templeton Walmart,2026-12,Hol,18,12,6
 336,Templeton Walmart,2026-12,Sat,6,129,123
 336,Templeton Walmart,2026-12,Sat,7,84,78
 336,Templeton Walmart,2026-12,Sat,8,158,148
@@ -1501,6 +1556,22 @@ route,dest,month,day,hour,n,ontime
 37,Cathedral & Main,2026-11,Wee,20,941,809
 37,Cathedral & Main,2026-11,Wee,21,76,70
 37,Cathedral & Main,2026-11,Wee,22,76,76
+37,Cathedral & Main,2026-12,Hol,7,50,50
+37,Cathedral & Main,2026-12,Hol,8,48,46
+37,Cathedral & Main,2026-12,Hol,9,47,38
+37,Cathedral & Main,2026-12,Hol,10,43,40
+37,Cathedral & Main,2026-12,Hol,11,40,37
+37,Cathedral & Main,2026-12,Hol,12,38,34
+37,Cathedral & Main,2026-12,Hol,13,38,32
+37,Cathedral & Main,2026-12,Hol,14,38,38
+37,Cathedral & Main,2026-12,Hol,15,38,38
+37,Cathedral & Main,2026-12,Hol,16,38,27
+37,Cathedral & Main,2026-12,Hol,17,38,29
+37,Cathedral & Main,2026-12,Hol,18,44,39
+37,Cathedral & Main,2026-12,Hol,19,46,46
+37,Cathedral & Main,2026-12,Hol,20,50,50
+37,Cathedral & Main,2026-12,Hol,21,47,47
+37,Cathedral & Main,2026-12,Hol,22,3,3
 37,Cathedral & Main,2026-12,Sat,6,114,112
 37,Cathedral & Main,2026-12,Sat,7,150,147
 37,Cathedral & Main,2026-12,Sat,8,144,143
@@ -1636,22 +1707,22 @@ route,dest,month,day,hour,n,ontime
 37,Waterford Green,2026-12,Sat,20,94,45
 37,Waterford Green,2026-12,Sat,21,84,42
 37,Waterford Green,2026-12,Sat,22,74,70
-37,Waterford Green,2026-12,Sun,6,14,14
-37,Waterford Green,2026-12,Sun,7,150,142
-37,Waterford Green,2026-12,Sun,8,140,129
-37,Waterford Green,2026-12,Sun,9,134,128
-37,Waterford Green,2026-12,Sun,10,114,112
-37,Waterford Green,2026-12,Sun,11,111,86
-37,Waterford Green,2026-12,Sun,12,109,106
-37,Waterford Green,2026-12,Sun,13,110,88
-37,Waterford Green,2026-12,Sun,14,109,97
-37,Waterford Green,2026-12,Sun,15,109,105
-37,Waterford Green,2026-12,Sun,16,111,111
-37,Waterford Green,2026-12,Sun,17,125,117
-37,Waterford Green,2026-12,Sun,18,131,116
-37,Waterford Green,2026-12,Sun,19,140,137
-37,Waterford Green,2026-12,Sun,20,137,125
-37,Waterford Green,2026-12,Sun,21,126,106
+37,Waterford Green,2026-12,Sun,6,19,19
+37,Waterford Green,2026-12,Sun,7,200,189
+37,Waterford Green,2026-12,Sun,8,186,175
+37,Waterford Green,2026-12,Sun,9,179,170
+37,Waterford Green,2026-12,Sun,10,152,146
+37,Waterford Green,2026-12,Sun,11,147,120
+37,Waterford Green,2026-12,Sun,12,146,140
+37,Waterford Green,2026-12,Sun,13,147,124
+37,Waterford Green,2026-12,Sun,14,146,132
+37,Waterford Green,2026-12,Sun,15,146,142
+37,Waterford Green,2026-12,Sun,16,148,146
+37,Waterford Green,2026-12,Sun,17,167,155
+37,Waterford Green,2026-12,Sun,18,175,160
+37,Waterford Green,2026-12,Sun,19,187,182
+37,Waterford Green,2026-12,Sun,20,183,171
+37,Waterford Green,2026-12,Sun,21,168,143
 37,Waterford Green,2026-12,Wee,5,391,337
 37,Waterford Green,2026-12,Wee,6,576,509
 37,Waterford Green,2026-12,Wee,7,591,551
@@ -1997,22 +2068,22 @@ route,dest,month,day,hour,n,ontime
 39,Cathedral & Main,2026-12,Sat,20,44,12
 39,Cathedral & Main,2026-12,Sat,21,44,22
 39,Cathedral & Main,2026-12,Sat,22,44,44
-39,Cathedral & Main,2026-12,Sun,7,66,58
-39,Cathedral & Main,2026-12,Sun,8,64,48
-39,Cathedral & Main,2026-12,Sun,9,65,44
-39,Cathedral & Main,2026-12,Sun,10,66,48
-39,Cathedral & Main,2026-12,Sun,11,80,61
-39,Cathedral & Main,2026-12,Sun,12,78,61
-39,Cathedral & Main,2026-12,Sun,13,72,54
-39,Cathedral & Main,2026-12,Sun,14,81,56
-39,Cathedral & Main,2026-12,Sun,15,78,57
-39,Cathedral & Main,2026-12,Sun,16,72,44
-39,Cathedral & Main,2026-12,Sun,17,66,45
-39,Cathedral & Main,2026-12,Sun,18,66,58
-39,Cathedral & Main,2026-12,Sun,19,63,51
-39,Cathedral & Main,2026-12,Sun,20,66,49
-39,Cathedral & Main,2026-12,Sun,21,62,52
-39,Cathedral & Main,2026-12,Sun,22,65,61
+39,Cathedral & Main,2026-12,Sun,7,88,75
+39,Cathedral & Main,2026-12,Sun,8,86,69
+39,Cathedral & Main,2026-12,Sun,9,87,66
+39,Cathedral & Main,2026-12,Sun,10,88,66
+39,Cathedral & Main,2026-12,Sun,11,107,83
+39,Cathedral & Main,2026-12,Sun,12,104,85
+39,Cathedral & Main,2026-12,Sun,13,96,72
+39,Cathedral & Main,2026-12,Sun,14,108,79
+39,Cathedral & Main,2026-12,Sun,15,104,72
+39,Cathedral & Main,2026-12,Sun,16,96,60
+39,Cathedral & Main,2026-12,Sun,17,88,60
+39,Cathedral & Main,2026-12,Sun,18,88,76
+39,Cathedral & Main,2026-12,Sun,19,83,64
+39,Cathedral & Main,2026-12,Sun,20,88,62
+39,Cathedral & Main,2026-12,Sun,21,84,70
+39,Cathedral & Main,2026-12,Sun,22,87,75
 39,Cathedral & Main,2026-12,Wee,5,159,145
 39,Cathedral & Main,2026-12,Wee,6,384,335
 39,Cathedral & Main,2026-12,Wee,7,370,309
@@ -2101,6 +2172,22 @@ route,dest,month,day,hour,n,ontime
 39,Waterford Green,2026-11,Wee,20,582,372
 39,Waterford Green,2026-11,Wee,21,246,182
 39,Waterford Green,2026-11,Wee,22,46,35
+39,Waterford Green,2026-12,Hol,7,23,23
+39,Waterford Green,2026-12,Hol,8,23,23
+39,Waterford Green,2026-12,Hol,9,23,23
+39,Waterford Green,2026-12,Hol,10,23,22
+39,Waterford Green,2026-12,Hol,11,23,19
+39,Waterford Green,2026-12,Hol,12,28,28
+39,Waterford Green,2026-12,Hol,13,27,27
+39,Waterford Green,2026-12,Hol,14,27,23
+39,Waterford Green,2026-12,Hol,15,28,28
+39,Waterford Green,2026-12,Hol,16,27,25
+39,Waterford Green,2026-12,Hol,17,24,23
+39,Waterford Green,2026-12,Hol,18,23,23
+39,Waterford Green,2026-12,Hol,19,23,15
+39,Waterford Green,2026-12,Hol,20,23,17
+39,Waterford Green,2026-12,Hol,21,23,23
+39,Waterford Green,2026-12,Hol,22,23,23
 39,Waterford Green,2026-12,Sat,5,48,48
 39,Waterford Green,2026-12,Sat,6,90,90
 39,Waterford Green,2026-12,Sat,7,69,69
@@ -3557,6 +3644,18 @@ route,dest,month,day,hour,n,ontime
 671,Prairie Pointe,2026-11,Wee,20,510,262
 671,Prairie Pointe,2026-11,Wee,21,510,217
 671,Prairie Pointe,2026-11,Wee,22,510,289
+671,Prairie Pointe,2026-12,Hol,8,34,30
+671,Prairie Pointe,2026-12,Hol,9,34,27
+671,Prairie Pointe,2026-12,Hol,10,34,22
+671,Prairie Pointe,2026-12,Hol,11,32,19
+671,Prairie Pointe,2026-12,Hol,12,30,30
+671,Prairie Pointe,2026-12,Hol,13,29,19
+671,Prairie Pointe,2026-12,Hol,14,29,27
+671,Prairie Pointe,2026-12,Hol,15,29,24
+671,Prairie Pointe,2026-12,Hol,16,29,16
+671,Prairie Pointe,2026-12,Hol,17,29,26
+671,Prairie Pointe,2026-12,Hol,18,31,31
+671,Prairie Pointe,2026-12,Hol,19,34,34
 671,Prairie Pointe,2026-12,Sat,7,68,52
 671,Prairie Pointe,2026-12,Sat,8,68,67
 671,Prairie Pointe,2026-12,Sat,9,68,56
@@ -3666,6 +3765,18 @@ route,dest,month,day,hour,n,ontime
 671,University of Manitoba,2026-11,Wee,19,1054,814
 671,University of Manitoba,2026-11,Wee,20,510,317
 671,University of Manitoba,2026-11,Wee,21,510,284
+671,University of Manitoba,2026-12,Hol,7,11,11
+671,University of Manitoba,2026-12,Hol,8,31,31
+671,University of Manitoba,2026-12,Hol,9,32,24
+671,University of Manitoba,2026-12,Hol,10,30,24
+671,University of Manitoba,2026-12,Hol,11,32,17
+671,University of Manitoba,2026-12,Hol,12,34,29
+671,University of Manitoba,2026-12,Hol,13,34,34
+671,University of Manitoba,2026-12,Hol,14,34,34
+671,University of Manitoba,2026-12,Hol,15,34,34
+671,University of Manitoba,2026-12,Hol,16,34,28
+671,University of Manitoba,2026-12,Hol,17,34,28
+671,University of Manitoba,2026-12,Hol,18,34,34
 671,University of Manitoba,2026-12,Sat,6,26,26
 671,University of Manitoba,2026-12,Sat,7,64,61
 671,University of Manitoba,2026-12,Sat,8,62,61
@@ -3955,6 +4066,18 @@ route,dest,month,day,hour,n,ontime
 676,Bridgwater,2026-11,Wee,17,2998,1702
 676,Bridgwater,2026-11,Wee,18,2461,1908
 676,Bridgwater,2026-11,Wee,19,866,663
+676,Bridgwater,2026-12,Hol,7,45,39
+676,Bridgwater,2026-12,Hol,8,17,17
+676,Bridgwater,2026-12,Hol,9,48,45
+676,Bridgwater,2026-12,Hol,10,14,14
+676,Bridgwater,2026-12,Hol,11,53,50
+676,Bridgwater,2026-12,Hol,12,9,1
+676,Bridgwater,2026-12,Hol,13,55,41
+676,Bridgwater,2026-12,Hol,14,7,0
+676,Bridgwater,2026-12,Hol,15,57,17
+676,Bridgwater,2026-12,Hol,16,5,2
+676,Bridgwater,2026-12,Hol,17,59,47
+676,Bridgwater,2026-12,Hol,18,3,1
 676,Bridgwater,2026-12,Sat,6,76,68
 676,Bridgwater,2026-12,Sat,7,183,166
 676,Bridgwater,2026-12,Sat,8,141,118
@@ -3970,18 +4093,18 @@ route,dest,month,day,hour,n,ontime
 676,Bridgwater,2026-12,Sat,18,126,85
 676,Bridgwater,2026-12,Sat,19,25,18
 676,Bridgwater,2026-12,Sun,7,90,89
-676,Bridgwater,2026-12,Sun,8,124,114
-676,Bridgwater,2026-12,Sun,9,130,122
-676,Bridgwater,2026-12,Sun,10,128,116
-676,Bridgwater,2026-12,Sun,11,130,115
-676,Bridgwater,2026-12,Sun,12,126,103
-676,Bridgwater,2026-12,Sun,13,125,87
-676,Bridgwater,2026-12,Sun,14,125,104
-676,Bridgwater,2026-12,Sun,15,125,100
-676,Bridgwater,2026-12,Sun,16,128,122
-676,Bridgwater,2026-12,Sun,17,123,106
-676,Bridgwater,2026-12,Sun,18,126,85
-676,Bridgwater,2026-12,Sun,19,28,14
+676,Bridgwater,2026-12,Sun,8,169,151
+676,Bridgwater,2026-12,Sun,9,147,125
+676,Bridgwater,2026-12,Sun,10,178,161
+676,Bridgwater,2026-12,Sun,11,142,118
+676,Bridgwater,2026-12,Sun,12,180,141
+676,Bridgwater,2026-12,Sun,13,133,87
+676,Bridgwater,2026-12,Sun,14,181,154
+676,Bridgwater,2026-12,Sun,15,131,106
+676,Bridgwater,2026-12,Sun,16,187,180
+676,Bridgwater,2026-12,Sun,17,126,109
+676,Bridgwater,2026-12,Sun,18,186,140
+676,Bridgwater,2026-12,Sun,19,42,26
 676,Bridgwater,2026-12,Wee,5,866,777
 676,Bridgwater,2026-12,Wee,6,1814,1610
 676,Bridgwater,2026-12,Wee,7,1586,1436
@@ -4065,6 +4188,18 @@ route,dest,month,day,hour,n,ontime
 676,Creek Bend via Burland,2026-11,Wee,17,2649,1821
 676,Creek Bend via Burland,2026-11,Wee,18,1925,1404
 676,Creek Bend via Burland,2026-11,Wee,19,656,545
+676,Creek Bend via Burland,2026-12,Hol,8,48,48
+676,Creek Bend via Burland,2026-12,Hol,9,25,18
+676,Creek Bend via Burland,2026-12,Hol,10,51,51
+676,Creek Bend via Burland,2026-12,Hol,11,22,17
+676,Creek Bend via Burland,2026-12,Hol,12,55,30
+676,Creek Bend via Burland,2026-12,Hol,13,18,6
+676,Creek Bend via Burland,2026-12,Hol,14,57,54
+676,Creek Bend via Burland,2026-12,Hol,15,16,5
+676,Creek Bend via Burland,2026-12,Hol,16,61,54
+676,Creek Bend via Burland,2026-12,Hol,17,12,12
+676,Creek Bend via Burland,2026-12,Hol,18,65,50
+676,Creek Bend via Burland,2026-12,Hol,19,8,3
 676,Creek Bend via Burland,2026-12,Sat,6,122,82
 676,Creek Bend via Burland,2026-12,Sat,7,180,132
 676,Creek Bend via Burland,2026-12,Sat,8,206,202
@@ -4079,18 +4214,18 @@ route,dest,month,day,hour,n,ontime
 676,Creek Bend via Burland,2026-12,Sat,17,162,125
 676,Creek Bend via Burland,2026-12,Sat,18,215,173
 676,Creek Bend via Burland,2026-12,Sat,19,24,14
-676,Creek Bend via Burland,2026-12,Sun,7,85,79
-676,Creek Bend via Burland,2026-12,Sun,8,156,152
-676,Creek Bend via Burland,2026-12,Sun,9,146,112
-676,Creek Bend via Burland,2026-12,Sun,10,148,139
-676,Creek Bend via Burland,2026-12,Sun,11,150,134
-676,Creek Bend via Burland,2026-12,Sun,12,150,98
-676,Creek Bend via Burland,2026-12,Sun,13,145,115
-676,Creek Bend via Burland,2026-12,Sun,14,144,88
-676,Creek Bend via Burland,2026-12,Sun,15,145,129
-676,Creek Bend via Burland,2026-12,Sun,16,150,91
-676,Creek Bend via Burland,2026-12,Sun,17,147,121
-676,Creek Bend via Burland,2026-12,Sun,18,147,103
+676,Creek Bend via Burland,2026-12,Sun,7,127,119
+676,Creek Bend via Burland,2026-12,Sun,8,186,169
+676,Creek Bend via Burland,2026-12,Sun,9,194,140
+676,Creek Bend via Burland,2026-12,Sun,10,173,147
+676,Creek Bend via Burland,2026-12,Sun,11,203,158
+676,Creek Bend via Burland,2026-12,Sun,12,170,100
+676,Creek Bend via Burland,2026-12,Sun,13,201,150
+676,Creek Bend via Burland,2026-12,Sun,14,161,90
+676,Creek Bend via Burland,2026-12,Sun,15,204,171
+676,Creek Bend via Burland,2026-12,Sun,16,164,105
+676,Creek Bend via Burland,2026-12,Sun,17,210,182
+676,Creek Bend via Burland,2026-12,Sun,18,157,110
 676,Creek Bend via Burland,2026-12,Sun,19,16,3
 676,Creek Bend via Burland,2026-12,Wee,5,1213,1072
 676,Creek Bend via Burland,2026-12,Wee,6,2018,1669
@@ -4205,19 +4340,19 @@ route,dest,month,day,hour,n,ontime
 677,Beaumont Station,2026-12,Sat,20,78,65
 677,Beaumont Station,2026-12,Sat,21,78,76
 677,Beaumont Station,2026-12,Sat,22,42,42
-677,Beaumont Station,2026-12,Sun,7,25,17
-677,Beaumont Station,2026-12,Sun,8,46,42
-677,Beaumont Station,2026-12,Sun,9,42,37
-677,Beaumont Station,2026-12,Sun,10,36,34
-677,Beaumont Station,2026-12,Sun,11,44,28
-677,Beaumont Station,2026-12,Sun,12,44,44
-677,Beaumont Station,2026-12,Sun,13,30,29
-677,Beaumont Station,2026-12,Sun,14,47,47
+677,Beaumont Station,2026-12,Sun,7,38,29
+677,Beaumont Station,2026-12,Sun,8,72,53
+677,Beaumont Station,2026-12,Sun,9,63,47
+677,Beaumont Station,2026-12,Sun,10,54,50
+677,Beaumont Station,2026-12,Sun,11,70,53
+677,Beaumont Station,2026-12,Sun,12,66,61
+677,Beaumont Station,2026-12,Sun,13,45,31
+677,Beaumont Station,2026-12,Sun,14,61,47
 677,Beaumont Station,2026-12,Sun,15,48,48
 677,Beaumont Station,2026-12,Sun,16,29,16
-677,Beaumont Station,2026-12,Sun,17,45,45
-677,Beaumont Station,2026-12,Sun,18,42,38
-677,Beaumont Station,2026-12,Sun,19,28,27
+677,Beaumont Station,2026-12,Sun,17,57,46
+677,Beaumont Station,2026-12,Sun,18,68,42
+677,Beaumont Station,2026-12,Sun,19,42,27
 677,Beaumont Station,2026-12,Wee,6,371,347
 677,Beaumont Station,2026-12,Wee,7,312,281
 677,Beaumont Station,2026-12,Wee,8,222,205
@@ -4330,19 +4465,19 @@ route,dest,month,day,hour,n,ontime
 677,Outlet Mall,2026-12,Sat,20,54,34
 677,Outlet Mall,2026-12,Sat,21,50,39
 677,Outlet Mall,2026-12,Sat,22,16,9
-677,Outlet Mall,2026-12,Sun,7,15,10
-677,Outlet Mall,2026-12,Sun,8,39,28
-677,Outlet Mall,2026-12,Sun,9,40,34
-677,Outlet Mall,2026-12,Sun,10,37,23
-677,Outlet Mall,2026-12,Sun,11,24,16
-677,Outlet Mall,2026-12,Sun,12,30,19
-677,Outlet Mall,2026-12,Sun,13,35,27
-677,Outlet Mall,2026-12,Sun,14,22,17
+677,Outlet Mall,2026-12,Sun,7,25,20
+677,Outlet Mall,2026-12,Sun,8,59,44
+677,Outlet Mall,2026-12,Sun,9,60,44
+677,Outlet Mall,2026-12,Sun,10,57,24
+677,Outlet Mall,2026-12,Sun,11,37,19
+677,Outlet Mall,2026-12,Sun,12,47,32
+677,Outlet Mall,2026-12,Sun,13,55,34
+677,Outlet Mall,2026-12,Sun,14,32,17
 677,Outlet Mall,2026-12,Sun,15,28,20
 677,Outlet Mall,2026-12,Sun,16,40,20
-677,Outlet Mall,2026-12,Sun,17,26,22
-677,Outlet Mall,2026-12,Sun,18,21,13
-677,Outlet Mall,2026-12,Sun,19,20,14
+677,Outlet Mall,2026-12,Sun,17,29,25
+677,Outlet Mall,2026-12,Sun,18,38,24
+677,Outlet Mall,2026-12,Sun,19,30,14
 677,Outlet Mall,2026-12,Wee,5,140,106
 677,Outlet Mall,2026-12,Wee,6,236,196
 677,Outlet Mall,2026-12,Wee,7,144,107
@@ -4782,6 +4917,7 @@ route,dest,month,day,hour,n,ontime
 74,Polo Park,2026-11,Wee,19,604,395
 74,Polo Park,2026-11,Wee,22,32,29
 74,Polo Park,2026-11,Wee,23,446,282
+74,Polo Park,2026-12,Hol,23,34,30
 74,Polo Park,2026-12,Sat,22,8,7
 74,Polo Park,2026-12,Sat,23,59,49
 74,Polo Park,2026-12,Wee,7,70,66
@@ -4842,6 +4978,18 @@ route,dest,month,day,hour,n,ontime
 74,University of Manitoba,2026-11,Wee,21,482,256
 74,University of Manitoba,2026-11,Wee,22,65,32
 74,University of Manitoba,2026-11,Wee,23,5,0
+74,University of Manitoba,2026-12,Hol,8,3,3
+74,University of Manitoba,2026-12,Hol,9,56,40
+74,University of Manitoba,2026-12,Hol,10,11,2
+74,University of Manitoba,2026-12,Hol,11,20,20
+74,University of Manitoba,2026-12,Hol,12,46,30
+74,University of Manitoba,2026-12,Hol,13,4,0
+74,University of Manitoba,2026-12,Hol,14,24,12
+74,University of Manitoba,2026-12,Hol,15,32,3
+74,University of Manitoba,2026-12,Hol,17,29,26
+74,University of Manitoba,2026-12,Hol,18,41,36
+74,University of Manitoba,2026-12,Hol,20,44,36
+74,University of Manitoba,2026-12,Hol,21,26,19
 74,University of Manitoba,2026-12,Sat,6,110,76
 74,University of Manitoba,2026-12,Sat,7,99,65
 74,University of Manitoba,2026-12,Sat,8,11,10
@@ -4930,6 +5078,18 @@ route,dest,month,day,hour,n,ontime
 74,Waterford Green,2026-11,Wee,21,435,342
 74,Waterford Green,2026-11,Wee,22,634,485
 74,Waterford Green,2026-11,Wee,23,146,32
+74,Waterford Green,2026-12,Hol,7,15,15
+74,Waterford Green,2026-12,Hol,8,55,50
+74,Waterford Green,2026-12,Hol,10,25,24
+74,Waterford Green,2026-12,Hol,11,45,27
+74,Waterford Green,2026-12,Hol,13,34,34
+74,Waterford Green,2026-12,Hol,14,36,7
+74,Waterford Green,2026-12,Hol,16,13,5
+74,Waterford Green,2026-12,Hol,17,34,34
+74,Waterford Green,2026-12,Hol,19,47,45
+74,Waterford Green,2026-12,Hol,20,23,14
+74,Waterford Green,2026-12,Hol,21,12,11
+74,Waterford Green,2026-12,Hol,22,58,57
 74,Waterford Green,2026-12,Sat,5,97,73
 74,Waterford Green,2026-12,Sat,6,75,34
 74,Waterford Green,2026-12,Sat,7,34,34
@@ -5391,20 +5551,20 @@ route,dest,month,day,hour,n,ontime
 91,Baylor & Killarney,2026-12,Sat,17,39,39
 91,Baylor & Killarney,2026-12,Sat,18,47,47
 91,Baylor & Killarney,2026-12,Sat,19,3,3
-91,Baylor & Killarney,2026-12,Sun,6,26,26
-91,Baylor & Killarney,2026-12,Sun,7,74,74
-91,Baylor & Killarney,2026-12,Sun,8,98,81
-91,Baylor & Killarney,2026-12,Sun,9,61,53
-91,Baylor & Killarney,2026-12,Sun,10,90,76
-91,Baylor & Killarney,2026-12,Sun,11,80,66
-91,Baylor & Killarney,2026-12,Sun,12,70,60
-91,Baylor & Killarney,2026-12,Sun,13,94,90
-91,Baylor & Killarney,2026-12,Sun,14,60,57
-91,Baylor & Killarney,2026-12,Sun,15,96,76
-91,Baylor & Killarney,2026-12,Sun,16,72,62
-91,Baylor & Killarney,2026-12,Sun,17,78,78
-91,Baylor & Killarney,2026-12,Sun,18,94,67
-91,Baylor & Killarney,2026-12,Sun,19,6,6
+91,Baylor & Killarney,2026-12,Sun,6,39,39
+91,Baylor & Killarney,2026-12,Sun,7,111,111
+91,Baylor & Killarney,2026-12,Sun,8,147,129
+91,Baylor & Killarney,2026-12,Sun,9,92,84
+91,Baylor & Killarney,2026-12,Sun,10,135,116
+91,Baylor & Killarney,2026-12,Sun,11,120,106
+91,Baylor & Killarney,2026-12,Sun,12,105,86
+91,Baylor & Killarney,2026-12,Sun,13,141,136
+91,Baylor & Killarney,2026-12,Sun,14,90,87
+91,Baylor & Killarney,2026-12,Sun,15,144,124
+91,Baylor & Killarney,2026-12,Sun,16,108,93
+91,Baylor & Killarney,2026-12,Sun,17,117,117
+91,Baylor & Killarney,2026-12,Sun,18,141,114
+91,Baylor & Killarney,2026-12,Sun,19,9,8
 91,Baylor & Killarney,2026-12,Wee,5,375,327
 91,Baylor & Killarney,2026-12,Wee,6,585,520
 91,Baylor & Killarney,2026-12,Wee,7,540,425
@@ -5491,20 +5651,20 @@ route,dest,month,day,hour,n,ontime
 91,St. Norbert,2026-12,Sat,17,21,18
 91,St. Norbert,2026-12,Sat,18,27,22
 91,St. Norbert,2026-12,Sat,19,16,15
-91,St. Norbert,2026-12,Sun,6,32,30
-91,St. Norbert,2026-12,Sun,7,62,38
-91,St. Norbert,2026-12,Sun,8,34,30
-91,St. Norbert,2026-12,Sun,9,64,46
-91,St. Norbert,2026-12,Sun,10,41,22
-91,St. Norbert,2026-12,Sun,11,54,34
-91,St. Norbert,2026-12,Sun,12,56,34
-91,St. Norbert,2026-12,Sun,13,40,38
-91,St. Norbert,2026-12,Sun,14,64,54
-91,St. Norbert,2026-12,Sun,15,32,26
-91,St. Norbert,2026-12,Sun,16,64,51
-91,St. Norbert,2026-12,Sun,17,42,26
-91,St. Norbert,2026-12,Sun,18,54,52
-91,St. Norbert,2026-12,Sun,19,32,29
+91,St. Norbert,2026-12,Sun,6,47,45
+91,St. Norbert,2026-12,Sun,7,93,55
+91,St. Norbert,2026-12,Sun,8,51,35
+91,St. Norbert,2026-12,Sun,9,96,57
+91,St. Norbert,2026-12,Sun,10,62,31
+91,St. Norbert,2026-12,Sun,11,81,37
+91,St. Norbert,2026-12,Sun,12,84,55
+91,St. Norbert,2026-12,Sun,13,60,52
+91,St. Norbert,2026-12,Sun,14,96,82
+91,St. Norbert,2026-12,Sun,15,48,42
+91,St. Norbert,2026-12,Sun,16,96,79
+91,St. Norbert,2026-12,Sun,17,63,47
+91,St. Norbert,2026-12,Sun,18,81,71
+91,St. Norbert,2026-12,Sun,19,48,45
 91,St. Norbert,2026-12,Wee,5,239,195
 91,St. Norbert,2026-12,Wee,6,480,414
 91,St. Norbert,2026-12,Wee,7,450,376
@@ -5650,20 +5810,20 @@ BLUE,St. Norbert,2026-12,Sat,19,35,12
 BLUE,St. Norbert,2026-12,Sat,20,16,0
 BLUE,St. Norbert,2026-12,Sat,22,31,24
 BLUE,St. Norbert,2026-12,Sat,23,29,9
-BLUE,St. Norbert,2026-12,Sun,5,26,25
-BLUE,St. Norbert,2026-12,Sun,6,198,160
-BLUE,St. Norbert,2026-12,Sun,7,215,153
-BLUE,St. Norbert,2026-12,Sun,8,196,162
-BLUE,St. Norbert,2026-12,Sun,9,176,143
+BLUE,St. Norbert,2026-12,Sun,5,27,26
+BLUE,St. Norbert,2026-12,Sun,6,255,205
+BLUE,St. Norbert,2026-12,Sun,7,242,170
+BLUE,St. Norbert,2026-12,Sun,8,214,169
+BLUE,St. Norbert,2026-12,Sun,9,220,166
 BLUE,St. Norbert,2026-12,Sun,10,206,156
-BLUE,St. Norbert,2026-12,Sun,11,244,174
-BLUE,St. Norbert,2026-12,Sun,12,235,189
-BLUE,St. Norbert,2026-12,Sun,13,174,137
-BLUE,St. Norbert,2026-12,Sun,14,255,200
-BLUE,St. Norbert,2026-12,Sun,15,174,127
-BLUE,St. Norbert,2026-12,Sun,16,191,153
-BLUE,St. Norbert,2026-12,Sun,17,205,151
-BLUE,St. Norbert,2026-12,Sun,18,101,64
+BLUE,St. Norbert,2026-12,Sun,11,295,211
+BLUE,St. Norbert,2026-12,Sun,12,286,224
+BLUE,St. Norbert,2026-12,Sun,13,210,159
+BLUE,St. Norbert,2026-12,Sun,14,340,267
+BLUE,St. Norbert,2026-12,Sun,15,206,150
+BLUE,St. Norbert,2026-12,Sun,16,243,202
+BLUE,St. Norbert,2026-12,Sun,17,286,222
+BLUE,St. Norbert,2026-12,Sun,18,115,76
 BLUE,St. Norbert,2026-12,Sun,19,12,0
 BLUE,St. Norbert,2026-12,Wee,0,138,124
 BLUE,St. Norbert,2026-12,Wee,1,96,82
@@ -5775,10 +5935,12 @@ BLUE,Unicity Shopping Centre,2026-11,Wee,20,1565,1123
 BLUE,Unicity Shopping Centre,2026-11,Wee,21,415,270
 BLUE,Unicity Shopping Centre,2026-11,Wee,22,205,137
 BLUE,Unicity Shopping Centre,2026-11,Wee,23,112,91
-BLUE,Unicity Shopping Centre,2026-12,Hol,6,16,16
-BLUE,Unicity Shopping Centre,2026-12,Hol,7,35,32
-BLUE,Unicity Shopping Centre,2026-12,Hol,9,42,40
-BLUE,Unicity Shopping Centre,2026-12,Hol,10,56,51
+BLUE,Unicity Shopping Centre,2026-12,Hol,5,7,1
+BLUE,Unicity Shopping Centre,2026-12,Hol,6,24,24
+BLUE,Unicity Shopping Centre,2026-12,Hol,7,56,51
+BLUE,Unicity Shopping Centre,2026-12,Hol,8,24,17
+BLUE,Unicity Shopping Centre,2026-12,Hol,9,50,48
+BLUE,Unicity Shopping Centre,2026-12,Hol,10,93,81
 BLUE,Unicity Shopping Centre,2026-12,Hol,11,13,9
 BLUE,Unicity Shopping Centre,2026-12,Hol,12,57,53
 BLUE,Unicity Shopping Centre,2026-12,Hol,13,36,32
@@ -5809,21 +5971,21 @@ BLUE,Unicity Shopping Centre,2026-12,Sat,20,25,0
 BLUE,Unicity Shopping Centre,2026-12,Sat,21,57,31
 BLUE,Unicity Shopping Centre,2026-12,Sat,22,22,22
 BLUE,Unicity Shopping Centre,2026-12,Sat,23,62,18
-BLUE,Unicity Shopping Centre,2026-12,Sun,5,72,57
-BLUE,Unicity Shopping Centre,2026-12,Sun,6,264,193
-BLUE,Unicity Shopping Centre,2026-12,Sun,7,304,275
-BLUE,Unicity Shopping Centre,2026-12,Sun,8,305,208
-BLUE,Unicity Shopping Centre,2026-12,Sun,9,292,257
-BLUE,Unicity Shopping Centre,2026-12,Sun,10,444,344
-BLUE,Unicity Shopping Centre,2026-12,Sun,11,216,149
-BLUE,Unicity Shopping Centre,2026-12,Sun,12,388,260
-BLUE,Unicity Shopping Centre,2026-12,Sun,13,270,219
-BLUE,Unicity Shopping Centre,2026-12,Sun,14,300,202
-BLUE,Unicity Shopping Centre,2026-12,Sun,15,333,234
-BLUE,Unicity Shopping Centre,2026-12,Sun,16,208,173
-BLUE,Unicity Shopping Centre,2026-12,Sun,17,299,232
-BLUE,Unicity Shopping Centre,2026-12,Sun,18,156,102
-BLUE,Unicity Shopping Centre,2026-12,Sun,19,67,21
+BLUE,Unicity Shopping Centre,2026-12,Sun,5,83,66
+BLUE,Unicity Shopping Centre,2026-12,Sun,6,299,214
+BLUE,Unicity Shopping Centre,2026-12,Sun,7,395,329
+BLUE,Unicity Shopping Centre,2026-12,Sun,8,337,222
+BLUE,Unicity Shopping Centre,2026-12,Sun,9,315,275
+BLUE,Unicity Shopping Centre,2026-12,Sun,10,518,408
+BLUE,Unicity Shopping Centre,2026-12,Sun,11,238,154
+BLUE,Unicity Shopping Centre,2026-12,Sun,12,470,312
+BLUE,Unicity Shopping Centre,2026-12,Sun,13,357,293
+BLUE,Unicity Shopping Centre,2026-12,Sun,14,346,236
+BLUE,Unicity Shopping Centre,2026-12,Sun,15,429,304
+BLUE,Unicity Shopping Centre,2026-12,Sun,16,276,209
+BLUE,Unicity Shopping Centre,2026-12,Sun,17,366,289
+BLUE,Unicity Shopping Centre,2026-12,Sun,18,214,156
+BLUE,Unicity Shopping Centre,2026-12,Sun,19,87,40
 BLUE,Unicity Shopping Centre,2026-12,Sun,20,22,0
 BLUE,Unicity Shopping Centre,2026-12,Sun,21,10,0
 BLUE,Unicity Shopping Centre,2026-12,Sun,22,3,0
@@ -5919,6 +6081,12 @@ BLUE,University of Manitoba,2026-11,Wee,20,1100,807
 BLUE,University of Manitoba,2026-11,Wee,21,983,743
 BLUE,University of Manitoba,2026-11,Wee,22,213,199
 BLUE,University of Manitoba,2026-11,Wee,23,67,62
+BLUE,University of Manitoba,2026-12,Hol,6,37,34
+BLUE,University of Manitoba,2026-12,Hol,7,7,0
+BLUE,University of Manitoba,2026-12,Hol,8,16,13
+BLUE,University of Manitoba,2026-12,Hol,9,28,22
+BLUE,University of Manitoba,2026-12,Hol,10,2,2
+BLUE,University of Manitoba,2026-12,Hol,11,10,7
 BLUE,University of Manitoba,2026-12,Sat,0,24,13
 BLUE,University of Manitoba,2026-12,Sat,1,20,20
 BLUE,University of Manitoba,2026-12,Sat,5,72,60
@@ -5938,17 +6106,17 @@ BLUE,University of Manitoba,2026-12,Sat,18,81,73
 BLUE,University of Manitoba,2026-12,Sat,20,43,41
 BLUE,University of Manitoba,2026-12,Sat,21,18,1
 BLUE,University of Manitoba,2026-12,Sat,22,27,0
-BLUE,University of Manitoba,2026-12,Sun,6,172,142
+BLUE,University of Manitoba,2026-12,Sun,6,196,161
 BLUE,University of Manitoba,2026-12,Sun,7,28,14
-BLUE,University of Manitoba,2026-12,Sun,8,104,88
+BLUE,University of Manitoba,2026-12,Sun,8,142,122
 BLUE,University of Manitoba,2026-12,Sun,9,116,94
 BLUE,University of Manitoba,2026-12,Sun,10,23,23
-BLUE,University of Manitoba,2026-12,Sun,11,193,162
-BLUE,University of Manitoba,2026-12,Sun,12,7,6
-BLUE,University of Manitoba,2026-12,Sun,13,155,125
-BLUE,University of Manitoba,2026-12,Sun,14,60,47
-BLUE,University of Manitoba,2026-12,Sun,15,74,44
-BLUE,University of Manitoba,2026-12,Sun,16,144,111
+BLUE,University of Manitoba,2026-12,Sun,11,222,183
+BLUE,University of Manitoba,2026-12,Sun,12,8,6
+BLUE,University of Manitoba,2026-12,Sun,13,181,148
+BLUE,University of Manitoba,2026-12,Sun,14,75,57
+BLUE,University of Manitoba,2026-12,Sun,15,85,55
+BLUE,University of Manitoba,2026-12,Sun,16,177,140
 BLUE,University of Manitoba,2026-12,Sun,20,24,0
 BLUE,University of Manitoba,2026-12,Sun,21,19,0
 BLUE,University of Manitoba,2026-12,Wee,0,44,35
@@ -6222,19 +6390,22 @@ D11,Beaumont Station,2026-11,Wee,20,195,170
 D11,Beaumont Station,2026-11,Wee,21,137,112
 D11,Beaumont Station,2026-11,Wee,22,104,87
 D11,Beaumont Station,2026-11,Wee,23,147,113
-D11,Beaumont Station,2026-12,Hol,7,40,30
-D11,Beaumont Station,2026-12,Hol,8,17,11
-D11,Beaumont Station,2026-12,Hol,9,35,21
-D11,Beaumont Station,2026-12,Hol,10,40,31
-D11,Beaumont Station,2026-12,Hol,11,9,3
-D11,Beaumont Station,2026-12,Hol,12,43,25
-D11,Beaumont Station,2026-12,Hol,13,26,26
-D11,Beaumont Station,2026-12,Hol,14,20,6
-D11,Beaumont Station,2026-12,Hol,15,45,37
-D11,Beaumont Station,2026-12,Hol,16,10,9
-D11,Beaumont Station,2026-12,Hol,17,37,19
-D11,Beaumont Station,2026-12,Hol,18,30,27
-D11,Beaumont Station,2026-12,Hol,19,16,9
+D11,Beaumont Station,2026-12,Hol,6,4,4
+D11,Beaumont Station,2026-12,Hol,7,122,104
+D11,Beaumont Station,2026-12,Hol,8,75,63
+D11,Beaumont Station,2026-12,Hol,9,86,61
+D11,Beaumont Station,2026-12,Hol,10,115,105
+D11,Beaumont Station,2026-12,Hol,11,56,50
+D11,Beaumont Station,2026-12,Hol,12,94,70
+D11,Beaumont Station,2026-12,Hol,13,98,90
+D11,Beaumont Station,2026-12,Hol,14,62,35
+D11,Beaumont Station,2026-12,Hol,15,114,66
+D11,Beaumont Station,2026-12,Hol,16,60,45
+D11,Beaumont Station,2026-12,Hol,17,80,42
+D11,Beaumont Station,2026-12,Hol,18,106,70
+D11,Beaumont Station,2026-12,Hol,19,58,45
+D11,Beaumont Station,2026-12,Hol,20,20,13
+D11,Beaumont Station,2026-12,Hol,21,46,35
 D11,Beaumont Station,2026-12,Sat,6,54,41
 D11,Beaumont Station,2026-12,Sat,7,124,112
 D11,Beaumont Station,2026-12,Sat,8,97,90
@@ -6267,8 +6438,8 @@ D11,Beaumont Station,2026-12,Sun,18,206,147
 D11,Beaumont Station,2026-12,Sun,19,192,140
 D11,Beaumont Station,2026-12,Sun,20,184,151
 D11,Beaumont Station,2026-12,Sun,21,178,143
-D11,Beaumont Station,2026-12,Sun,22,83,47
-D11,Beaumont Station,2026-12,Sun,23,7,6
+D11,Beaumont Station,2026-12,Sun,22,122,75
+D11,Beaumont Station,2026-12,Sun,23,14,8
 D11,Beaumont Station,2026-12,Wee,5,1051,905
 D11,Beaumont Station,2026-12,Wee,6,2409,2046
 D11,Beaumont Station,2026-12,Wee,7,3592,2878
@@ -6364,19 +6535,22 @@ D11,Templeton & Salter,2026-11,Wee,20,177,85
 D11,Templeton & Salter,2026-11,Wee,21,170,111
 D11,Templeton & Salter,2026-11,Wee,22,132,112
 D11,Templeton & Salter,2026-11,Wee,23,60,31
-D11,Templeton & Salter,2026-12,Hol,6,19,19
-D11,Templeton & Salter,2026-12,Hol,7,29,21
-D11,Templeton & Salter,2026-12,Hol,8,48,33
-D11,Templeton & Salter,2026-12,Hol,9,25,25
-D11,Templeton & Salter,2026-12,Hol,10,23,12
-D11,Templeton & Salter,2026-12,Hol,11,48,22
-D11,Templeton & Salter,2026-12,Hol,12,14,14
-D11,Templeton & Salter,2026-12,Hol,13,34,2
-D11,Templeton & Salter,2026-12,Hol,14,34,34
-D11,Templeton & Salter,2026-12,Hol,15,14,6
-D11,Templeton & Salter,2026-12,Hol,16,48,24
-D11,Templeton & Salter,2026-12,Hol,17,17,16
-D11,Templeton & Salter,2026-12,Hol,18,31,17
+D11,Templeton & Salter,2026-12,Hol,6,67,64
+D11,Templeton & Salter,2026-12,Hol,7,81,70
+D11,Templeton & Salter,2026-12,Hol,8,121,103
+D11,Templeton & Salter,2026-12,Hol,9,98,90
+D11,Templeton & Salter,2026-12,Hol,10,68,45
+D11,Templeton & Salter,2026-12,Hol,11,122,79
+D11,Templeton & Salter,2026-12,Hol,12,76,69
+D11,Templeton & Salter,2026-12,Hol,13,76,43
+D11,Templeton & Salter,2026-12,Hol,14,108,108
+D11,Templeton & Salter,2026-12,Hol,15,56,36
+D11,Templeton & Salter,2026-12,Hol,16,116,86
+D11,Templeton & Salter,2026-12,Hol,17,82,70
+D11,Templeton & Salter,2026-12,Hol,18,74,37
+D11,Templeton & Salter,2026-12,Hol,19,36,26
+D11,Templeton & Salter,2026-12,Hol,20,40,39
+D11,Templeton & Salter,2026-12,Hol,21,8,8
 D11,Templeton & Salter,2026-12,Sat,6,115,86
 D11,Templeton & Salter,2026-12,Sat,7,74,68
 D11,Templeton & Salter,2026-12,Sat,8,98,68
@@ -6408,8 +6582,8 @@ D11,Templeton & Salter,2026-12,Sun,17,197,172
 D11,Templeton & Salter,2026-12,Sun,18,211,155
 D11,Templeton & Salter,2026-12,Sun,19,168,141
 D11,Templeton & Salter,2026-12,Sun,20,188,151
-D11,Templeton & Salter,2026-12,Sun,21,123,94
-D11,Templeton & Salter,2026-12,Sun,22,107,102
+D11,Templeton & Salter,2026-12,Sun,21,144,100
+D11,Templeton & Salter,2026-12,Sun,22,134,107
 D11,Templeton & Salter,2026-12,Sun,23,16,16
 D11,Templeton & Salter,2026-12,Wee,0,96,95
 D11,Templeton & Salter,2026-12,Wee,5,1721,1562
@@ -6671,6 +6845,24 @@ D13,The Airport,2026-11,Wee,20,325,280
 D13,The Airport,2026-11,Wee,21,593,516
 D13,The Airport,2026-11,Wee,22,616,474
 D13,The Airport,2026-11,Wee,23,105,77
+D13,The Airport,2026-12,Hol,6,8,8
+D13,The Airport,2026-12,Hol,7,34,33
+D13,The Airport,2026-12,Hol,8,38,34
+D13,The Airport,2026-12,Hol,9,35,29
+D13,The Airport,2026-12,Hol,10,32,28
+D13,The Airport,2026-12,Hol,11,31,30
+D13,The Airport,2026-12,Hol,12,27,24
+D13,The Airport,2026-12,Hol,13,23,23
+D13,The Airport,2026-12,Hol,14,28,27
+D13,The Airport,2026-12,Hol,15,27,26
+D13,The Airport,2026-12,Hol,16,27,18
+D13,The Airport,2026-12,Hol,17,31,29
+D13,The Airport,2026-12,Hol,18,31,30
+D13,The Airport,2026-12,Hol,19,31,30
+D13,The Airport,2026-12,Hol,20,32,30
+D13,The Airport,2026-12,Hol,21,34,28
+D13,The Airport,2026-12,Hol,22,37,29
+D13,The Airport,2026-12,Hol,23,21,7
 D13,The Airport,2026-12,Sat,5,1,0
 D13,The Airport,2026-12,Sat,6,138,69
 D13,The Airport,2026-12,Sat,7,130,51
@@ -6815,6 +7007,23 @@ D13,The Forks,2026-11,Wee,20,313,249
 D13,The Forks,2026-11,Wee,21,627,573
 D13,The Forks,2026-11,Wee,22,627,532
 D13,The Forks,2026-11,Wee,23,63,32
+D13,The Forks,2026-12,Hol,6,31,21
+D13,The Forks,2026-12,Hol,7,31,28
+D13,The Forks,2026-12,Hol,8,31,19
+D13,The Forks,2026-12,Hol,9,31,28
+D13,The Forks,2026-12,Hol,10,31,29
+D13,The Forks,2026-12,Hol,11,31,22
+D13,The Forks,2026-12,Hol,12,31,27
+D13,The Forks,2026-12,Hol,13,31,27
+D13,The Forks,2026-12,Hol,14,31,30
+D13,The Forks,2026-12,Hol,15,31,13
+D13,The Forks,2026-12,Hol,16,31,6
+D13,The Forks,2026-12,Hol,17,31,10
+D13,The Forks,2026-12,Hol,18,30,10
+D13,The Forks,2026-12,Hol,19,32,31
+D13,The Forks,2026-12,Hol,20,31,28
+D13,The Forks,2026-12,Hol,21,31,3
+D13,The Forks,2026-12,Hol,22,31,15
 D13,The Forks,2026-12,Sat,6,138,94
 D13,The Forks,2026-12,Sat,7,138,96
 D13,The Forks,2026-12,Sat,8,134,103
@@ -7217,20 +7426,20 @@ D15,Sage Creek,2026-11,Wee,20,2185,1755
 D15,Sage Creek,2026-11,Wee,21,502,363
 D15,Sage Creek,2026-11,Wee,22,540,402
 D15,Sage Creek,2026-11,Wee,23,261,148
-D15,Sage Creek,2026-12,Hol,7,69,67
-D15,Sage Creek,2026-12,Hol,8,28,23
-D15,Sage Creek,2026-12,Hol,9,83,64
-D15,Sage Creek,2026-12,Hol,10,57,45
-D15,Sage Creek,2026-12,Hol,11,33,26
-D15,Sage Creek,2026-12,Hol,12,82,60
-D15,Sage Creek,2026-12,Hol,13,43,25
-D15,Sage Creek,2026-12,Hol,14,43,35
-D15,Sage Creek,2026-12,Hol,15,82,61
-D15,Sage Creek,2026-12,Hol,16,33,23
-D15,Sage Creek,2026-12,Hol,17,54,50
-D15,Sage Creek,2026-12,Hol,18,82,62
-D15,Sage Creek,2026-12,Hol,19,30,26
-D15,Sage Creek,2026-12,Hol,20,41,41
+D15,Sage Creek,2026-12,Hol,7,106,103
+D15,Sage Creek,2026-12,Hol,8,116,104
+D15,Sage Creek,2026-12,Hol,9,116,91
+D15,Sage Creek,2026-12,Hol,10,117,101
+D15,Sage Creek,2026-12,Hol,11,114,88
+D15,Sage Creek,2026-12,Hol,12,107,85
+D15,Sage Creek,2026-12,Hol,13,116,97
+D15,Sage Creek,2026-12,Hol,14,114,56
+D15,Sage Creek,2026-12,Hol,15,106,84
+D15,Sage Creek,2026-12,Hol,16,113,64
+D15,Sage Creek,2026-12,Hol,17,111,94
+D15,Sage Creek,2026-12,Hol,18,83,62
+D15,Sage Creek,2026-12,Hol,19,66,62
+D15,Sage Creek,2026-12,Hol,20,84,80
 D15,Sage Creek,2026-12,Hol,21,71,65
 D15,Sage Creek,2026-12,Hol,22,5,3
 D15,Sage Creek,2026-12,Sat,5,60,46
@@ -7251,23 +7460,23 @@ D15,Sage Creek,2026-12,Sat,19,246,150
 D15,Sage Creek,2026-12,Sat,20,370,268
 D15,Sage Creek,2026-12,Sat,21,213,182
 D15,Sage Creek,2026-12,Sat,22,131,102
-D15,Sage Creek,2026-12,Sun,6,58,56
-D15,Sage Creek,2026-12,Sun,7,254,181
-D15,Sage Creek,2026-12,Sun,8,370,289
-D15,Sage Creek,2026-12,Sun,9,405,338
-D15,Sage Creek,2026-12,Sun,10,224,127
-D15,Sage Creek,2026-12,Sun,11,420,292
-D15,Sage Creek,2026-12,Sun,12,360,275
-D15,Sage Creek,2026-12,Sun,13,234,182
-D15,Sage Creek,2026-12,Sun,14,442,340
-D15,Sage Creek,2026-12,Sun,15,308,226
-D15,Sage Creek,2026-12,Sun,16,258,194
-D15,Sage Creek,2026-12,Sun,17,469,337
-D15,Sage Creek,2026-12,Sun,18,330,258
-D15,Sage Creek,2026-12,Sun,19,332,273
-D15,Sage Creek,2026-12,Sun,20,478,350
-D15,Sage Creek,2026-12,Sun,21,307,202
-D15,Sage Creek,2026-12,Sun,22,106,87
+D15,Sage Creek,2026-12,Sun,6,87,85
+D15,Sage Creek,2026-12,Sun,7,373,299
+D15,Sage Creek,2026-12,Sun,8,380,292
+D15,Sage Creek,2026-12,Sun,9,480,409
+D15,Sage Creek,2026-12,Sun,10,307,191
+D15,Sage Creek,2026-12,Sun,11,423,295
+D15,Sage Creek,2026-12,Sun,12,460,325
+D15,Sage Creek,2026-12,Sun,13,289,220
+D15,Sage Creek,2026-12,Sun,14,457,355
+D15,Sage Creek,2026-12,Sun,15,414,300
+D15,Sage Creek,2026-12,Sun,16,295,203
+D15,Sage Creek,2026-12,Sun,17,494,352
+D15,Sage Creek,2026-12,Sun,18,471,379
+D15,Sage Creek,2026-12,Sun,19,400,311
+D15,Sage Creek,2026-12,Sun,20,528,386
+D15,Sage Creek,2026-12,Sun,21,410,286
+D15,Sage Creek,2026-12,Sun,22,111,88
 D15,Sage Creek,2026-12,Wee,0,1,0
 D15,Sage Creek,2026-12,Wee,5,1366,1141
 D15,Sage Creek,2026-12,Wee,6,2155,1759
@@ -7374,20 +7583,22 @@ D15,Unicity,2026-11,Wee,20,2058,1408
 D15,Unicity,2026-11,Wee,21,966,692
 D15,Unicity,2026-11,Wee,22,321,223
 D15,Unicity,2026-11,Wee,23,183,117
-D15,Unicity,2026-12,Hol,7,30,27
-D15,Unicity,2026-12,Hol,8,90,70
-D15,Unicity,2026-12,Hol,9,40,32
-D15,Unicity,2026-12,Hol,10,51,47
-D15,Unicity,2026-12,Hol,11,84,64
-D15,Unicity,2026-12,Hol,12,27,21
-D15,Unicity,2026-12,Hol,13,65,59
-D15,Unicity,2026-12,Hol,14,81,36
-D15,Unicity,2026-12,Hol,15,24,18
-D15,Unicity,2026-12,Hol,16,81,75
+D15,Unicity,2026-12,Hol,7,89,85
+D15,Unicity,2026-12,Hol,8,121,101
+D15,Unicity,2026-12,Hol,9,127,119
+D15,Unicity,2026-12,Hol,10,114,107
+D15,Unicity,2026-12,Hol,11,113,93
+D15,Unicity,2026-12,Hol,12,110,97
+D15,Unicity,2026-12,Hol,13,113,96
+D15,Unicity,2026-12,Hol,14,121,73
+D15,Unicity,2026-12,Hol,15,104,69
+D15,Unicity,2026-12,Hol,16,118,105
 D15,Unicity,2026-12,Hol,17,67,39
-D15,Unicity,2026-12,Hol,18,25,22
-D15,Unicity,2026-12,Hol,19,85,75
-D15,Unicity,2026-12,Hol,20,50,18
+D15,Unicity,2026-12,Hol,18,76,71
+D15,Unicity,2026-12,Hol,19,114,102
+D15,Unicity,2026-12,Hol,20,51,19
+D15,Unicity,2026-12,Hol,21,68,67
+D15,Unicity,2026-12,Hol,22,11,7
 D15,Unicity,2026-12,Sat,5,29,29
 D15,Unicity,2026-12,Sat,6,70,57
 D15,Unicity,2026-12,Sat,7,244,196
@@ -7407,22 +7618,22 @@ D15,Unicity,2026-12,Sat,20,218,136
 D15,Unicity,2026-12,Sat,21,226,140
 D15,Unicity,2026-12,Sat,22,146,96
 D15,Unicity,2026-12,Sun,6,40,21
-D15,Unicity,2026-12,Sun,7,389,330
-D15,Unicity,2026-12,Sun,8,398,292
-D15,Unicity,2026-12,Sun,9,252,206
-D15,Unicity,2026-12,Sun,10,465,393
-D15,Unicity,2026-12,Sun,11,283,205
-D15,Unicity,2026-12,Sun,12,298,231
-D15,Unicity,2026-12,Sun,13,432,364
-D15,Unicity,2026-12,Sun,14,272,191
-D15,Unicity,2026-12,Sun,15,346,284
-D15,Unicity,2026-12,Sun,16,423,312
-D15,Unicity,2026-12,Sun,17,276,131
-D15,Unicity,2026-12,Sun,18,374,327
-D15,Unicity,2026-12,Sun,19,463,349
-D15,Unicity,2026-12,Sun,20,251,173
-D15,Unicity,2026-12,Sun,21,448,401
-D15,Unicity,2026-12,Sun,22,264,151
+D15,Unicity,2026-12,Sun,7,392,333
+D15,Unicity,2026-12,Sun,8,505,392
+D15,Unicity,2026-12,Sun,9,302,254
+D15,Unicity,2026-12,Sun,10,489,417
+D15,Unicity,2026-12,Sun,11,394,299
+D15,Unicity,2026-12,Sun,12,323,238
+D15,Unicity,2026-12,Sun,13,470,396
+D15,Unicity,2026-12,Sun,14,382,276
+D15,Unicity,2026-12,Sun,15,358,285
+D15,Unicity,2026-12,Sun,16,485,368
+D15,Unicity,2026-12,Sun,17,421,234
+D15,Unicity,2026-12,Sun,18,402,344
+D15,Unicity,2026-12,Sun,19,553,428
+D15,Unicity,2026-12,Sun,20,391,291
+D15,Unicity,2026-12,Sun,21,480,426
+D15,Unicity,2026-12,Sun,22,319,185
 D15,Unicity,2026-12,Wee,5,644,579
 D15,Unicity,2026-12,Wee,6,2702,2242
 D15,Unicity,2026-12,Wee,7,4453,3506
@@ -7743,22 +7954,22 @@ D17,Kildonan Place,2026-12,Sat,16,84,71
 D17,Kildonan Place,2026-12,Sat,17,98,77
 D17,Kildonan Place,2026-12,Sat,18,71,58
 D17,Kildonan Place,2026-12,Sat,19,105,64
-D17,Kildonan Place,2026-12,Sun,6,10,7
-D17,Kildonan Place,2026-12,Sun,7,330,281
-D17,Kildonan Place,2026-12,Sun,8,235,185
-D17,Kildonan Place,2026-12,Sun,9,321,263
-D17,Kildonan Place,2026-12,Sun,10,258,205
-D17,Kildonan Place,2026-12,Sun,11,246,214
-D17,Kildonan Place,2026-12,Sun,12,287,230
-D17,Kildonan Place,2026-12,Sun,13,219,185
-D17,Kildonan Place,2026-12,Sun,14,305,275
-D17,Kildonan Place,2026-12,Sun,15,215,150
-D17,Kildonan Place,2026-12,Sun,16,302,224
-D17,Kildonan Place,2026-12,Sun,17,238,181
-D17,Kildonan Place,2026-12,Sun,18,282,190
-D17,Kildonan Place,2026-12,Sun,19,282,187
-D17,Kildonan Place,2026-12,Sun,20,189,126
-D17,Kildonan Place,2026-12,Sun,21,155,112
+D17,Kildonan Place,2026-12,Sun,6,12,7
+D17,Kildonan Place,2026-12,Sun,7,426,324
+D17,Kildonan Place,2026-12,Sun,8,271,208
+D17,Kildonan Place,2026-12,Sun,9,400,328
+D17,Kildonan Place,2026-12,Sun,10,326,259
+D17,Kildonan Place,2026-12,Sun,11,286,248
+D17,Kildonan Place,2026-12,Sun,12,376,302
+D17,Kildonan Place,2026-12,Sun,13,246,211
+D17,Kildonan Place,2026-12,Sun,14,394,354
+D17,Kildonan Place,2026-12,Sun,15,247,167
+D17,Kildonan Place,2026-12,Sun,16,384,272
+D17,Kildonan Place,2026-12,Sun,17,291,234
+D17,Kildonan Place,2026-12,Sun,18,336,221
+D17,Kildonan Place,2026-12,Sun,19,370,234
+D17,Kildonan Place,2026-12,Sun,20,205,132
+D17,Kildonan Place,2026-12,Sun,21,208,155
 D17,Kildonan Place,2026-12,Sun,22,99,46
 D17,Kildonan Place,2026-12,Wee,0,134,52
 D17,Kildonan Place,2026-12,Wee,5,269,261
@@ -7883,22 +8094,22 @@ D17,RRC Polytech,2026-12,Sat,17,80,61
 D17,RRC Polytech,2026-12,Sat,18,112,90
 D17,RRC Polytech,2026-12,Sat,19,55,33
 D17,RRC Polytech,2026-12,Sat,20,95,37
-D17,RRC Polytech,2026-12,Sun,6,67,56
-D17,RRC Polytech,2026-12,Sun,7,254,226
-D17,RRC Polytech,2026-12,Sun,8,332,273
-D17,RRC Polytech,2026-12,Sun,9,246,224
-D17,RRC Polytech,2026-12,Sun,10,296,239
-D17,RRC Polytech,2026-12,Sun,11,277,179
-D17,RRC Polytech,2026-12,Sun,12,237,216
-D17,RRC Polytech,2026-12,Sun,13,301,222
-D17,RRC Polytech,2026-12,Sun,14,224,171
-D17,RRC Polytech,2026-12,Sun,15,312,183
-D17,RRC Polytech,2026-12,Sun,16,225,133
-D17,RRC Polytech,2026-12,Sun,17,300,133
-D17,RRC Polytech,2026-12,Sun,18,275,163
-D17,RRC Polytech,2026-12,Sun,19,253,163
-D17,RRC Polytech,2026-12,Sun,20,298,163
-D17,RRC Polytech,2026-12,Sun,21,150,120
+D17,RRC Polytech,2026-12,Sun,6,97,84
+D17,RRC Polytech,2026-12,Sun,7,292,249
+D17,RRC Polytech,2026-12,Sun,8,425,359
+D17,RRC Polytech,2026-12,Sun,9,293,267
+D17,RRC Polytech,2026-12,Sun,10,357,296
+D17,RRC Polytech,2026-12,Sun,11,356,245
+D17,RRC Polytech,2026-12,Sun,12,271,245
+D17,RRC Polytech,2026-12,Sun,13,389,307
+D17,RRC Polytech,2026-12,Sun,14,256,191
+D17,RRC Polytech,2026-12,Sun,15,403,270
+D17,RRC Polytech,2026-12,Sun,16,261,168
+D17,RRC Polytech,2026-12,Sun,17,372,184
+D17,RRC Polytech,2026-12,Sun,18,341,227
+D17,RRC Polytech,2026-12,Sun,19,296,206
+D17,RRC Polytech,2026-12,Sun,20,380,237
+D17,RRC Polytech,2026-12,Sun,21,157,121
 D17,RRC Polytech,2026-12,Wee,0,44,9
 D17,RRC Polytech,2026-12,Wee,5,229,205
 D17,RRC Polytech,2026-12,Wee,6,1782,1537
@@ -7975,6 +8186,14 @@ D18,Downtown,2026-11,Wee,17,2456,1214
 D18,Downtown,2026-11,Wee,18,1471,1074
 D18,Downtown,2026-11,Wee,19,38,32
 D18,Downtown,2026-11,Wee,20,21,19
+D18,Downtown,2026-12,Hol,7,42,42
+D18,Downtown,2026-12,Hol,8,27,27
+D18,Downtown,2026-12,Hol,9,34,34
+D18,Downtown,2026-12,Hol,10,35,29
+D18,Downtown,2026-12,Hol,11,23,23
+D18,Downtown,2026-12,Hol,12,37,36
+D18,Downtown,2026-12,Hol,13,32,32
+D18,Downtown,2026-12,Hol,14,23,23
 D18,Downtown,2026-12,Sat,6,25,9
 D18,Downtown,2026-12,Sat,7,23,6
 D18,Downtown,2026-12,Sat,8,38,32
@@ -7994,6 +8213,10 @@ D18,Downtown,2026-12,Sun,9,34,30
 D18,Downtown,2026-12,Sun,10,35,23
 D18,Downtown,2026-12,Sun,11,23,15
 D18,Downtown,2026-12,Sun,12,20,20
+D18,Downtown,2026-12,Sun,15,37,33
+D18,Downtown,2026-12,Sun,16,29,17
+D18,Downtown,2026-12,Sun,17,23,18
+D18,Downtown,2026-12,Sun,19,3,0
 D18,Downtown,2026-12,Wee,5,292,236
 D18,Downtown,2026-12,Wee,6,1175,956
 D18,Downtown,2026-12,Wee,7,1460,1206
@@ -8060,6 +8283,14 @@ D18,RRC Polytech,2026-11,Wee,17,773,241
 D18,RRC Polytech,2026-11,Wee,18,690,427
 D18,RRC Polytech,2026-11,Wee,19,410,318
 D18,RRC Polytech,2026-11,Wee,20,6,5
+D18,RRC Polytech,2026-12,Hol,7,21,21
+D18,RRC Polytech,2026-12,Hol,8,37,37
+D18,RRC Polytech,2026-12,Hol,9,26,26
+D18,RRC Polytech,2026-12,Hol,10,27,27
+D18,RRC Polytech,2026-12,Hol,11,36,36
+D18,RRC Polytech,2026-12,Hol,12,21,17
+D18,RRC Polytech,2026-12,Hol,13,27,25
+D18,RRC Polytech,2026-12,Hol,14,32,29
 D18,RRC Polytech,2026-12,Sat,6,19,9
 D18,RRC Polytech,2026-12,Sat,7,41,38
 D18,RRC Polytech,2026-12,Sat,8,22,15
@@ -8077,6 +8308,9 @@ D18,RRC Polytech,2026-12,Sun,8,37,36
 D18,RRC Polytech,2026-12,Sun,9,26,21
 D18,RRC Polytech,2026-12,Sun,10,27,21
 D18,RRC Polytech,2026-12,Sun,11,35,19
+D18,RRC Polytech,2026-12,Sun,15,21,19
+D18,RRC Polytech,2026-12,Sun,16,27,23
+D18,RRC Polytech,2026-12,Sun,17,34,30
 D18,RRC Polytech,2026-12,Wee,5,342,296
 D18,RRC Polytech,2026-12,Wee,6,1550,1212
 D18,RRC Polytech,2026-12,Wee,7,2854,2173
@@ -8397,20 +8631,20 @@ F5,Fort Rouge Station,2026-12,Sat,19,112,75
 F5,Fort Rouge Station,2026-12,Sat,20,26,7
 F5,Fort Rouge Station,2026-12,Sat,21,24,9
 F5,Fort Rouge Station,2026-12,Sat,22,30,29
-F5,Fort Rouge Station,2026-12,Sun,6,118,107
-F5,Fort Rouge Station,2026-12,Sun,7,98,86
-F5,Fort Rouge Station,2026-12,Sun,8,63,54
-F5,Fort Rouge Station,2026-12,Sun,9,164,151
-F5,Fort Rouge Station,2026-12,Sun,10,142,112
-F5,Fort Rouge Station,2026-12,Sun,11,157,126
-F5,Fort Rouge Station,2026-12,Sun,12,174,137
-F5,Fort Rouge Station,2026-12,Sun,13,133,93
-F5,Fort Rouge Station,2026-12,Sun,14,164,136
-F5,Fort Rouge Station,2026-12,Sun,15,179,162
-F5,Fort Rouge Station,2026-12,Sun,16,105,78
-F5,Fort Rouge Station,2026-12,Sun,17,138,97
-F5,Fort Rouge Station,2026-12,Sun,18,134,122
-F5,Fort Rouge Station,2026-12,Sun,19,84,58
+F5,Fort Rouge Station,2026-12,Sun,6,148,134
+F5,Fort Rouge Station,2026-12,Sun,7,127,114
+F5,Fort Rouge Station,2026-12,Sun,8,77,67
+F5,Fort Rouge Station,2026-12,Sun,9,202,184
+F5,Fort Rouge Station,2026-12,Sun,10,181,143
+F5,Fort Rouge Station,2026-12,Sun,11,197,162
+F5,Fort Rouge Station,2026-12,Sun,12,217,178
+F5,Fort Rouge Station,2026-12,Sun,13,170,125
+F5,Fort Rouge Station,2026-12,Sun,14,204,160
+F5,Fort Rouge Station,2026-12,Sun,15,222,203
+F5,Fort Rouge Station,2026-12,Sun,16,142,112
+F5,Fort Rouge Station,2026-12,Sun,17,178,132
+F5,Fort Rouge Station,2026-12,Sun,18,178,139
+F5,Fort Rouge Station,2026-12,Sun,19,120,90
 F5,Fort Rouge Station,2026-12,Wee,0,40,34
 F5,Fort Rouge Station,2026-12,Wee,1,20,9
 F5,Fort Rouge Station,2026-12,Wee,5,1806,1584
@@ -8519,20 +8753,20 @@ F5,Garden City Centre,2026-12,Sat,21,19,17
 F5,Garden City Centre,2026-12,Sat,22,11,4
 F5,Garden City Centre,2026-12,Sat,23,26,19
 F5,Garden City Centre,2026-12,Sun,5,5,5
-F5,Garden City Centre,2026-12,Sun,6,65,53
-F5,Garden City Centre,2026-12,Sun,7,75,54
-F5,Garden City Centre,2026-12,Sun,8,124,96
-F5,Garden City Centre,2026-12,Sun,9,172,140
-F5,Garden City Centre,2026-12,Sun,10,169,135
-F5,Garden City Centre,2026-12,Sun,11,138,100
-F5,Garden City Centre,2026-12,Sun,12,157,108
-F5,Garden City Centre,2026-12,Sun,13,178,147
-F5,Garden City Centre,2026-12,Sun,14,144,114
-F5,Garden City Centre,2026-12,Sun,15,156,119
-F5,Garden City Centre,2026-12,Sun,16,150,104
-F5,Garden City Centre,2026-12,Sun,17,88,59
-F5,Garden City Centre,2026-12,Sun,18,132,90
-F5,Garden City Centre,2026-12,Sun,19,140,87
+F5,Garden City Centre,2026-12,Sun,6,80,66
+F5,Garden City Centre,2026-12,Sun,7,90,65
+F5,Garden City Centre,2026-12,Sun,8,157,127
+F5,Garden City Centre,2026-12,Sun,9,218,181
+F5,Garden City Centre,2026-12,Sun,10,210,173
+F5,Garden City Centre,2026-12,Sun,11,175,130
+F5,Garden City Centre,2026-12,Sun,12,197,143
+F5,Garden City Centre,2026-12,Sun,13,218,182
+F5,Garden City Centre,2026-12,Sun,14,181,139
+F5,Garden City Centre,2026-12,Sun,15,199,156
+F5,Garden City Centre,2026-12,Sun,16,190,138
+F5,Garden City Centre,2026-12,Sun,17,125,85
+F5,Garden City Centre,2026-12,Sun,18,175,130
+F5,Garden City Centre,2026-12,Sun,19,180,118
 F5,Garden City Centre,2026-12,Wee,0,56,47
 F5,Garden City Centre,2026-12,Wee,1,62,32
 F5,Garden City Centre,2026-12,Wee,5,1491,1243
@@ -8632,17 +8866,22 @@ F6,South St. Vital,2026-11,Wee,18,2633,1698
 F6,South St. Vital,2026-11,Wee,19,785,652
 F6,South St. Vital,2026-11,Wee,20,939,789
 F6,South St. Vital,2026-11,Wee,21,128,121
-F6,South St. Vital,2026-12,Hol,6,29,29
-F6,South St. Vital,2026-12,Hol,7,25,21
-F6,South St. Vital,2026-12,Hol,8,39,39
-F6,South St. Vital,2026-12,Hol,9,15,8
-F6,South St. Vital,2026-12,Hol,10,54,43
-F6,South St. Vital,2026-12,Hol,12,52,34
-F6,South St. Vital,2026-12,Hol,13,2,0
-F6,South St. Vital,2026-12,Hol,14,47,38
-F6,South St. Vital,2026-12,Hol,15,11,2
-F6,South St. Vital,2026-12,Hol,16,39,37
-F6,South St. Vital,2026-12,Hol,17,14,5
+F6,South St. Vital,2026-12,Hol,5,8,8
+F6,South St. Vital,2026-12,Hol,6,75,66
+F6,South St. Vital,2026-12,Hol,7,41,37
+F6,South St. Vital,2026-12,Hol,8,89,74
+F6,South St. Vital,2026-12,Hol,9,77,51
+F6,South St. Vital,2026-12,Hol,10,97,75
+F6,South St. Vital,2026-12,Hol,11,62,46
+F6,South St. Vital,2026-12,Hol,12,95,65
+F6,South St. Vital,2026-12,Hol,13,69,44
+F6,South St. Vital,2026-12,Hol,14,90,63
+F6,South St. Vital,2026-12,Hol,15,75,54
+F6,South St. Vital,2026-12,Hol,16,91,75
+F6,South St. Vital,2026-12,Hol,17,67,46
+F6,South St. Vital,2026-12,Hol,18,63,27
+F6,South St. Vital,2026-12,Hol,19,48,34
+F6,South St. Vital,2026-12,Hol,20,10,0
 F6,South St. Vital,2026-12,Sat,5,92,79
 F6,South St. Vital,2026-12,Sat,6,208,160
 F6,South St. Vital,2026-12,Sat,7,185,152
@@ -8661,10 +8900,10 @@ F6,South St. Vital,2026-12,Sat,19,194,125
 F6,South St. Vital,2026-12,Sat,20,154,111
 F6,South St. Vital,2026-12,Sat,21,63,63
 F6,South St. Vital,2026-12,Sun,5,8,8
-F6,South St. Vital,2026-12,Sun,6,104,95
-F6,South St. Vital,2026-12,Sun,7,120,101
-F6,South St. Vital,2026-12,Sun,8,140,129
-F6,South St. Vital,2026-12,Sun,9,179,157
+F6,South St. Vital,2026-12,Sun,6,133,121
+F6,South St. Vital,2026-12,Sun,7,145,116
+F6,South St. Vital,2026-12,Sun,8,179,161
+F6,South St. Vital,2026-12,Sun,9,194,165
 F6,South St. Vital,2026-12,Sun,10,221,133
 F6,South St. Vital,2026-12,Sun,11,147,101
 F6,South St. Vital,2026-12,Sun,12,219,139
@@ -8769,16 +9008,20 @@ F6,Templeton & Salter,2026-11,Wee,18,2180,1283
 F6,Templeton & Salter,2026-11,Wee,19,842,724
 F6,Templeton & Salter,2026-11,Wee,20,621,574
 F6,Templeton & Salter,2026-11,Wee,21,78,57
-F6,Templeton & Salter,2026-12,Hol,6,24,16
-F6,Templeton & Salter,2026-12,Hol,7,42,41
-F6,Templeton & Salter,2026-12,Hol,8,16,14
-F6,Templeton & Salter,2026-12,Hol,9,98,88
-F6,Templeton & Salter,2026-12,Hol,10,19,16
-F6,Templeton & Salter,2026-12,Hol,11,58,35
-F6,Templeton & Salter,2026-12,Hol,13,54,37
-F6,Templeton & Salter,2026-12,Hol,14,4,0
-F6,Templeton & Salter,2026-12,Hol,15,45,40
-F6,Templeton & Salter,2026-12,Hol,16,10,1
+F6,Templeton & Salter,2026-12,Hol,6,41,31
+F6,Templeton & Salter,2026-12,Hol,7,83,75
+F6,Templeton & Salter,2026-12,Hol,8,39,35
+F6,Templeton & Salter,2026-12,Hol,9,144,127
+F6,Templeton & Salter,2026-12,Hol,10,90,67
+F6,Templeton & Salter,2026-12,Hol,11,102,70
+F6,Templeton & Salter,2026-12,Hol,12,68,54
+F6,Templeton & Salter,2026-12,Hol,13,92,59
+F6,Templeton & Salter,2026-12,Hol,14,70,53
+F6,Templeton & Salter,2026-12,Hol,15,89,60
+F6,Templeton & Salter,2026-12,Hol,16,65,43
+F6,Templeton & Salter,2026-12,Hol,17,55,30
+F6,Templeton & Salter,2026-12,Hol,18,47,47
+F6,Templeton & Salter,2026-12,Hol,19,8,0
 F6,Templeton & Salter,2026-12,Sat,5,71,65
 F6,Templeton & Salter,2026-12,Sat,6,204,168
 F6,Templeton & Salter,2026-12,Sat,7,228,193
@@ -8796,11 +9039,11 @@ F6,Templeton & Salter,2026-12,Sat,18,181,95
 F6,Templeton & Salter,2026-12,Sat,19,149,109
 F6,Templeton & Salter,2026-12,Sat,20,156,59
 F6,Templeton & Salter,2026-12,Sat,21,32,14
-F6,Templeton & Salter,2026-12,Sun,6,120,115
-F6,Templeton & Salter,2026-12,Sun,7,128,106
-F6,Templeton & Salter,2026-12,Sun,8,113,102
-F6,Templeton & Salter,2026-12,Sun,9,311,218
-F6,Templeton & Salter,2026-12,Sun,10,203,146
+F6,Templeton & Salter,2026-12,Sun,6,144,125
+F6,Templeton & Salter,2026-12,Sun,7,170,148
+F6,Templeton & Salter,2026-12,Sun,8,129,115
+F6,Templeton & Salter,2026-12,Sun,9,351,248
+F6,Templeton & Salter,2026-12,Sun,10,222,152
 F6,Templeton & Salter,2026-12,Sun,11,238,163
 F6,Templeton & Salter,2026-12,Sun,12,161,120
 F6,Templeton & Salter,2026-12,Sun,13,212,180
@@ -8896,6 +9139,8 @@ F7,Broadway & Portage,2026-11,Wee,20,844,652
 F7,Broadway & Portage,2026-11,Wee,21,975,768
 F7,Broadway & Portage,2026-11,Wee,22,336,256
 F7,Broadway & Portage,2026-11,Wee,23,10,10
+F7,Broadway & Portage,2026-12,Hol,5,3,3
+F7,Broadway & Portage,2026-12,Hol,6,41,41
 F7,Broadway & Portage,2026-12,Sat,6,85,68
 F7,Broadway & Portage,2026-12,Sat,7,42,37
 F7,Broadway & Portage,2026-12,Sat,8,127,112
@@ -9129,18 +9374,19 @@ F8,Downtown,2026-11,Wee,16,4122,2543
 F8,Downtown,2026-11,Wee,17,3509,1820
 F8,Downtown,2026-11,Wee,18,2491,1619
 F8,Downtown,2026-11,Wee,19,479,269
-F8,Downtown,2026-12,Hol,9,18,18
-F8,Downtown,2026-12,Hol,10,71,59
-F8,Downtown,2026-12,Hol,11,37,24
-F8,Downtown,2026-12,Hol,12,72,58
-F8,Downtown,2026-12,Hol,13,35,28
-F8,Downtown,2026-12,Hol,14,72,65
-F8,Downtown,2026-12,Hol,15,35,34
-F8,Downtown,2026-12,Hol,16,71,61
-F8,Downtown,2026-12,Hol,17,36,24
-F8,Downtown,2026-12,Hol,18,66,40
-F8,Downtown,2026-12,Hol,19,6,0
-F8,Downtown,2026-12,Hol,20,29,7
+F8,Downtown,2026-12,Hol,9,71,67
+F8,Downtown,2026-12,Hol,10,107,95
+F8,Downtown,2026-12,Hol,11,96,75
+F8,Downtown,2026-12,Hol,12,86,70
+F8,Downtown,2026-12,Hol,13,93,61
+F8,Downtown,2026-12,Hol,14,84,75
+F8,Downtown,2026-12,Hol,15,95,93
+F8,Downtown,2026-12,Hol,16,82,71
+F8,Downtown,2026-12,Hol,17,96,74
+F8,Downtown,2026-12,Hol,18,78,45
+F8,Downtown,2026-12,Hol,19,66,53
+F8,Downtown,2026-12,Hol,20,44,20
+F8,Downtown,2026-12,Hol,21,27,26
 F8,Downtown,2026-12,Sat,9,65,60
 F8,Downtown,2026-12,Sat,10,181,162
 F8,Downtown,2026-12,Sat,11,123,105
@@ -9156,17 +9402,17 @@ F8,Downtown,2026-12,Sat,20,178,132
 F8,Downtown,2026-12,Sat,21,2,1
 F8,Downtown,2026-12,Sun,9,194,148
 F8,Downtown,2026-12,Sun,10,140,113
-F8,Downtown,2026-12,Sun,11,219,155
-F8,Downtown,2026-12,Sun,12,132,93
-F8,Downtown,2026-12,Sun,13,221,164
-F8,Downtown,2026-12,Sun,14,128,110
-F8,Downtown,2026-12,Sun,15,225,188
-F8,Downtown,2026-12,Sun,16,126,88
-F8,Downtown,2026-12,Sun,17,223,191
-F8,Downtown,2026-12,Sun,18,129,98
-F8,Downtown,2026-12,Sun,19,265,205
-F8,Downtown,2026-12,Sun,20,186,156
-F8,Downtown,2026-12,Sun,21,109,83
+F8,Downtown,2026-12,Sun,11,225,161
+F8,Downtown,2026-12,Sun,12,155,113
+F8,Downtown,2026-12,Sun,13,233,175
+F8,Downtown,2026-12,Sun,14,153,135
+F8,Downtown,2026-12,Sun,15,235,190
+F8,Downtown,2026-12,Sun,16,152,114
+F8,Downtown,2026-12,Sun,17,232,200
+F8,Downtown,2026-12,Sun,18,155,119
+F8,Downtown,2026-12,Sun,19,274,211
+F8,Downtown,2026-12,Sun,20,220,184
+F8,Downtown,2026-12,Sun,21,110,83
 F8,Downtown,2026-12,Wee,6,1132,995
 F8,Downtown,2026-12,Wee,7,2709,2155
 F8,Downtown,2026-12,Wee,8,1654,1200
@@ -9257,22 +9503,24 @@ F8,Glenway,2026-12,Sat,12,74,63
 F8,Glenway,2026-12,Sat,13,8,8
 F8,Glenway,2026-12,Sat,14,48,45
 F8,Glenway,2026-12,Sun,0,38,28
-F8,Glenway,2026-12,Sun,6,63,60
-F8,Glenway,2026-12,Sun,7,81,64
-F8,Glenway,2026-12,Sun,8,74,43
-F8,Glenway,2026-12,Sun,9,58,39
-F8,Glenway,2026-12,Sun,10,28,14
-F8,Glenway,2026-12,Sun,11,8,3
-F8,Glenway,2026-12,Sun,12,48,35
-F8,Glenway,2026-12,Sun,14,35,32
-F8,Glenway,2026-12,Sun,15,21,16
-F8,Glenway,2026-12,Sun,16,12,12
-F8,Glenway,2026-12,Sun,17,44,40
-F8,Glenway,2026-12,Sun,19,41,40
-F8,Glenway,2026-12,Sun,20,15,13
-F8,Glenway,2026-12,Sun,21,28,27
-F8,Glenway,2026-12,Sun,22,28,19
-F8,Glenway,2026-12,Sun,23,18,18
+F8,Glenway,2026-12,Sun,6,139,132
+F8,Glenway,2026-12,Sun,7,160,118
+F8,Glenway,2026-12,Sun,8,139,99
+F8,Glenway,2026-12,Sun,9,146,96
+F8,Glenway,2026-12,Sun,10,62,37
+F8,Glenway,2026-12,Sun,11,66,34
+F8,Glenway,2026-12,Sun,12,96,60
+F8,Glenway,2026-12,Sun,13,34,15
+F8,Glenway,2026-12,Sun,14,89,49
+F8,Glenway,2026-12,Sun,15,52,28
+F8,Glenway,2026-12,Sun,16,70,52
+F8,Glenway,2026-12,Sun,17,82,48
+F8,Glenway,2026-12,Sun,18,38,26
+F8,Glenway,2026-12,Sun,19,59,47
+F8,Glenway,2026-12,Sun,20,40,36
+F8,Glenway,2026-12,Sun,21,87,63
+F8,Glenway,2026-12,Sun,22,60,43
+F8,Glenway,2026-12,Sun,23,63,51
 F8,Glenway,2026-12,Wee,0,83,43
 F8,Glenway,2026-12,Wee,1,82,49
 F8,Glenway,2026-12,Wee,4,15,12
@@ -9379,18 +9627,20 @@ F8,University of Manitoba,2026-11,Wee,20,778,700
 F8,University of Manitoba,2026-11,Wee,21,148,60
 F8,University of Manitoba,2026-11,Wee,22,26,25
 F8,University of Manitoba,2026-11,Wee,23,32,32
-F8,University of Manitoba,2026-12,Hol,8,12,11
-F8,University of Manitoba,2026-12,Hol,9,78,46
-F8,University of Manitoba,2026-12,Hol,10,43,34
-F8,University of Manitoba,2026-12,Hol,11,76,49
-F8,University of Manitoba,2026-12,Hol,12,38,29
-F8,University of Manitoba,2026-12,Hol,13,78,38
-F8,University of Manitoba,2026-12,Hol,14,38,24
-F8,University of Manitoba,2026-12,Hol,15,77,35
-F8,University of Manitoba,2026-12,Hol,16,38,27
-F8,University of Manitoba,2026-12,Hol,17,78,50
-F8,University of Manitoba,2026-12,Hol,18,14,6
-F8,University of Manitoba,2026-12,Hol,19,38,21
+F8,University of Manitoba,2026-12,Hol,8,58,33
+F8,University of Manitoba,2026-12,Hol,9,124,71
+F8,University of Manitoba,2026-12,Hol,10,122,83
+F8,University of Manitoba,2026-12,Hol,11,95,64
+F8,University of Manitoba,2026-12,Hol,12,95,76
+F8,University of Manitoba,2026-12,Hol,13,97,51
+F8,University of Manitoba,2026-12,Hol,14,97,59
+F8,University of Manitoba,2026-12,Hol,15,94,52
+F8,University of Manitoba,2026-12,Hol,16,98,75
+F8,University of Manitoba,2026-12,Hol,17,94,56
+F8,University of Manitoba,2026-12,Hol,18,78,42
+F8,University of Manitoba,2026-12,Hol,19,55,28
+F8,University of Manitoba,2026-12,Hol,20,65,53
+F8,University of Manitoba,2026-12,Hol,21,6,0
 F8,University of Manitoba,2026-12,Sat,5,3,0
 F8,University of Manitoba,2026-12,Sat,6,90,56
 F8,University of Manitoba,2026-12,Sat,7,15,8
@@ -9408,24 +9658,25 @@ F8,University of Manitoba,2026-12,Sat,18,139,57
 F8,University of Manitoba,2026-12,Sat,19,210,103
 F8,University of Manitoba,2026-12,Sat,20,167,131
 F8,University of Manitoba,2026-12,Sat,21,70,31
-F8,University of Manitoba,2026-12,Sun,6,86,70
-F8,University of Manitoba,2026-12,Sun,7,69,49
-F8,University of Manitoba,2026-12,Sun,8,234,158
-F8,University of Manitoba,2026-12,Sun,9,215,150
-F8,University of Manitoba,2026-12,Sun,10,271,166
-F8,University of Manitoba,2026-12,Sun,11,174,103
-F8,University of Manitoba,2026-12,Sun,12,225,146
-F8,University of Manitoba,2026-12,Sun,13,194,127
-F8,University of Manitoba,2026-12,Sun,14,238,150
-F8,University of Manitoba,2026-12,Sun,15,178,121
-F8,University of Manitoba,2026-12,Sun,16,261,135
-F8,University of Manitoba,2026-12,Sun,17,139,88
-F8,University of Manitoba,2026-12,Sun,18,320,229
-F8,University of Manitoba,2026-12,Sun,19,205,119
-F8,University of Manitoba,2026-12,Sun,20,347,220
-F8,University of Manitoba,2026-12,Sun,21,121,62
-F8,University of Manitoba,2026-12,Sun,22,30,28
-F8,University of Manitoba,2026-12,Sun,23,28,25
+F8,University of Manitoba,2026-12,Sun,0,20,18
+F8,University of Manitoba,2026-12,Sun,6,140,121
+F8,University of Manitoba,2026-12,Sun,7,151,127
+F8,University of Manitoba,2026-12,Sun,8,317,213
+F8,University of Manitoba,2026-12,Sun,9,270,195
+F8,University of Manitoba,2026-12,Sun,10,333,198
+F8,University of Manitoba,2026-12,Sun,11,226,145
+F8,University of Manitoba,2026-12,Sun,12,294,169
+F8,University of Manitoba,2026-12,Sun,13,275,179
+F8,University of Manitoba,2026-12,Sun,14,291,180
+F8,University of Manitoba,2026-12,Sun,15,259,166
+F8,University of Manitoba,2026-12,Sun,16,304,157
+F8,University of Manitoba,2026-12,Sun,17,216,146
+F8,University of Manitoba,2026-12,Sun,18,339,232
+F8,University of Manitoba,2026-12,Sun,19,272,179
+F8,University of Manitoba,2026-12,Sun,20,418,240
+F8,University of Manitoba,2026-12,Sun,21,158,88
+F8,University of Manitoba,2026-12,Sun,22,67,48
+F8,University of Manitoba,2026-12,Sun,23,35,31
 F8,University of Manitoba,2026-12,Wee,0,136,97
 F8,University of Manitoba,2026-12,Wee,1,49,14
 F8,University of Manitoba,2026-12,Wee,5,2386,1958
@@ -9525,6 +9776,23 @@ F9,Kildonan Place,2026-11,Wee,19,757,452
 F9,Kildonan Place,2026-11,Wee,20,532,317
 F9,Kildonan Place,2026-11,Wee,21,311,64
 F9,Kildonan Place,2026-11,Wee,22,28,28
+F9,Kildonan Place,2026-12,Hol,5,5,5
+F9,Kildonan Place,2026-12,Hol,6,31,20
+F9,Kildonan Place,2026-12,Hol,7,39,32
+F9,Kildonan Place,2026-12,Hol,8,49,37
+F9,Kildonan Place,2026-12,Hol,9,30,18
+F9,Kildonan Place,2026-12,Hol,10,45,35
+F9,Kildonan Place,2026-12,Hol,11,42,32
+F9,Kildonan Place,2026-12,Hol,12,29,18
+F9,Kildonan Place,2026-12,Hol,13,49,40
+F9,Kildonan Place,2026-12,Hol,14,25,11
+F9,Kildonan Place,2026-12,Hol,15,41,24
+F9,Kildonan Place,2026-12,Hol,16,42,13
+F9,Kildonan Place,2026-12,Hol,17,27,22
+F9,Kildonan Place,2026-12,Hol,18,22,1
+F9,Kildonan Place,2026-12,Hol,19,27,10
+F9,Kildonan Place,2026-12,Hol,20,4,1
+F9,Kildonan Place,2026-12,Hol,21,31,25
 F9,Kildonan Place,2026-12,Sat,5,24,18
 F9,Kildonan Place,2026-12,Sat,6,38,33
 F9,Kildonan Place,2026-12,Sat,7,62,52
@@ -9543,21 +9811,21 @@ F9,Kildonan Place,2026-12,Sat,19,30,26
 F9,Kildonan Place,2026-12,Sat,20,18,14
 F9,Kildonan Place,2026-12,Sat,21,13,12
 F9,Kildonan Place,2026-12,Sun,5,10,10
-F9,Kildonan Place,2026-12,Sun,6,77,53
-F9,Kildonan Place,2026-12,Sun,7,84,73
-F9,Kildonan Place,2026-12,Sun,8,120,89
-F9,Kildonan Place,2026-12,Sun,9,70,50
-F9,Kildonan Place,2026-12,Sun,10,98,77
-F9,Kildonan Place,2026-12,Sun,11,114,49
-F9,Kildonan Place,2026-12,Sun,12,83,56
-F9,Kildonan Place,2026-12,Sun,13,143,120
-F9,Kildonan Place,2026-12,Sun,14,71,56
+F9,Kildonan Place,2026-12,Sun,6,103,72
+F9,Kildonan Place,2026-12,Sun,7,102,89
+F9,Kildonan Place,2026-12,Sun,8,133,100
+F9,Kildonan Place,2026-12,Sun,9,101,74
+F9,Kildonan Place,2026-12,Sun,10,111,87
+F9,Kildonan Place,2026-12,Sun,11,132,63
+F9,Kildonan Place,2026-12,Sun,12,112,79
+F9,Kildonan Place,2026-12,Sun,13,149,126
+F9,Kildonan Place,2026-12,Sun,14,97,77
 F9,Kildonan Place,2026-12,Sun,15,123,59
 F9,Kildonan Place,2026-12,Sun,16,119,93
-F9,Kildonan Place,2026-12,Sun,17,85,59
-F9,Kildonan Place,2026-12,Sun,18,146,108
-F9,Kildonan Place,2026-12,Sun,19,88,51
-F9,Kildonan Place,2026-12,Sun,20,97,61
+F9,Kildonan Place,2026-12,Sun,17,86,60
+F9,Kildonan Place,2026-12,Sun,18,174,130
+F9,Kildonan Place,2026-12,Sun,19,93,52
+F9,Kildonan Place,2026-12,Sun,20,126,80
 F9,Kildonan Place,2026-12,Sun,21,124,89
 F9,Kildonan Place,2026-12,Sun,22,93,70
 F9,Kildonan Place,2026-12,Wee,0,24,14
@@ -9668,6 +9936,22 @@ F9,University of Manitoba,2026-11,Wee,19,466,209
 F9,University of Manitoba,2026-11,Wee,20,528,322
 F9,University of Manitoba,2026-11,Wee,21,51,30
 F9,University of Manitoba,2026-11,Wee,22,12,11
+F9,University of Manitoba,2026-12,Hol,6,50,24
+F9,University of Manitoba,2026-12,Hol,7,39,24
+F9,University of Manitoba,2026-12,Hol,8,30,15
+F9,University of Manitoba,2026-12,Hol,9,53,31
+F9,University of Manitoba,2026-12,Hol,10,31,14
+F9,University of Manitoba,2026-12,Hol,11,33,18
+F9,University of Manitoba,2026-12,Hol,12,50,19
+F9,University of Manitoba,2026-12,Hol,13,27,22
+F9,University of Manitoba,2026-12,Hol,14,47,35
+F9,University of Manitoba,2026-12,Hol,15,31,8
+F9,University of Manitoba,2026-12,Hol,16,31,25
+F9,University of Manitoba,2026-12,Hol,17,31,6
+F9,University of Manitoba,2026-12,Hol,18,17,3
+F9,University of Manitoba,2026-12,Hol,19,14,4
+F9,University of Manitoba,2026-12,Hol,20,30,1
+F9,University of Manitoba,2026-12,Hol,22,31,21
 F9,University of Manitoba,2026-12,Sat,6,46,40
 F9,University of Manitoba,2026-12,Sat,7,16,16
 F9,University of Manitoba,2026-12,Sat,8,62,54
@@ -9683,22 +9967,22 @@ F9,University of Manitoba,2026-12,Sat,17,12,12
 F9,University of Manitoba,2026-12,Sat,18,31,15
 F9,University of Manitoba,2026-12,Sat,19,8,4
 F9,University of Manitoba,2026-12,Sat,20,23,18
-F9,University of Manitoba,2026-12,Sun,6,112,90
-F9,University of Manitoba,2026-12,Sun,7,95,77
-F9,University of Manitoba,2026-12,Sun,8,63,53
-F9,University of Manitoba,2026-12,Sun,9,119,99
-F9,University of Manitoba,2026-12,Sun,10,80,64
-F9,University of Manitoba,2026-12,Sun,11,83,69
-F9,University of Manitoba,2026-12,Sun,12,141,90
-F9,University of Manitoba,2026-12,Sun,13,81,63
+F9,University of Manitoba,2026-12,Sun,6,120,97
+F9,University of Manitoba,2026-12,Sun,7,118,98
+F9,University of Manitoba,2026-12,Sun,8,94,79
+F9,University of Manitoba,2026-12,Sun,9,123,102
+F9,University of Manitoba,2026-12,Sun,10,107,91
+F9,University of Manitoba,2026-12,Sun,11,105,88
+F9,University of Manitoba,2026-12,Sun,12,150,94
+F9,University of Manitoba,2026-12,Sun,13,112,87
 F9,University of Manitoba,2026-12,Sun,14,139,109
 F9,University of Manitoba,2026-12,Sun,15,83,63
 F9,University of Manitoba,2026-12,Sun,16,91,69
-F9,University of Manitoba,2026-12,Sun,17,146,89
-F9,University of Manitoba,2026-12,Sun,18,87,45
-F9,University of Manitoba,2026-12,Sun,19,129,70
-F9,University of Manitoba,2026-12,Sun,20,112,51
-F9,University of Manitoba,2026-12,Sun,21,150,88
+F9,University of Manitoba,2026-12,Sun,17,165,106
+F9,University of Manitoba,2026-12,Sun,18,99,51
+F9,University of Manitoba,2026-12,Sun,19,160,88
+F9,University of Manitoba,2026-12,Sun,20,123,59
+F9,University of Manitoba,2026-12,Sun,21,169,104
 F9,University of Manitoba,2026-12,Sun,22,122,90
 F9,University of Manitoba,2026-12,Wee,5,749,643
 F9,University of Manitoba,2026-12,Wee,6,2805,2180
@@ -9824,20 +10108,20 @@ FX2,Garden City Centre,2026-12,Sat,16,144,15
 FX2,Garden City Centre,2026-12,Sat,17,129,6
 FX2,Garden City Centre,2026-12,Sat,18,161,89
 FX2,Garden City Centre,2026-12,Sat,19,70,29
-FX2,Garden City Centre,2026-12,Sun,6,159,128
-FX2,Garden City Centre,2026-12,Sun,7,94,77
-FX2,Garden City Centre,2026-12,Sun,8,127,83
-FX2,Garden City Centre,2026-12,Sun,9,173,101
-FX2,Garden City Centre,2026-12,Sun,10,55,26
-FX2,Garden City Centre,2026-12,Sun,11,175,114
-FX2,Garden City Centre,2026-12,Sun,12,232,180
-FX2,Garden City Centre,2026-12,Sun,13,178,109
-FX2,Garden City Centre,2026-12,Sun,14,234,172
-FX2,Garden City Centre,2026-12,Sun,15,166,109
-FX2,Garden City Centre,2026-12,Sun,16,196,109
-FX2,Garden City Centre,2026-12,Sun,17,183,88
-FX2,Garden City Centre,2026-12,Sun,18,136,78
-FX2,Garden City Centre,2026-12,Sun,19,142,29
+FX2,Garden City Centre,2026-12,Sun,6,199,165
+FX2,Garden City Centre,2026-12,Sun,7,112,90
+FX2,Garden City Centre,2026-12,Sun,8,149,105
+FX2,Garden City Centre,2026-12,Sun,9,211,133
+FX2,Garden City Centre,2026-12,Sun,10,63,34
+FX2,Garden City Centre,2026-12,Sun,11,211,145
+FX2,Garden City Centre,2026-12,Sun,12,288,216
+FX2,Garden City Centre,2026-12,Sun,13,214,145
+FX2,Garden City Centre,2026-12,Sun,14,290,218
+FX2,Garden City Centre,2026-12,Sun,15,203,128
+FX2,Garden City Centre,2026-12,Sun,16,245,155
+FX2,Garden City Centre,2026-12,Sun,17,232,123
+FX2,Garden City Centre,2026-12,Sun,18,170,93
+FX2,Garden City Centre,2026-12,Sun,19,179,56
 FX2,Garden City Centre,2026-12,Wee,0,70,57
 FX2,Garden City Centre,2026-12,Wee,1,86,68
 FX2,Garden City Centre,2026-12,Wee,5,1774,1597
@@ -9959,19 +10243,19 @@ FX2,St. Vital Centre,2026-12,Sat,18,127,75
 FX2,St. Vital Centre,2026-12,Sat,19,63,50
 FX2,St. Vital Centre,2026-12,Sat,20,2,0
 FX2,St. Vital Centre,2026-12,Sun,5,4,1
-FX2,St. Vital Centre,2026-12,Sun,6,48,46
-FX2,St. Vital Centre,2026-12,Sun,7,178,130
-FX2,St. Vital Centre,2026-12,Sun,8,113,89
-FX2,St. Vital Centre,2026-12,Sun,9,92,82
-FX2,St. Vital Centre,2026-12,Sun,10,176,95
-FX2,St. Vital Centre,2026-12,Sun,11,230,208
-FX2,St. Vital Centre,2026-12,Sun,12,177,139
-FX2,St. Vital Centre,2026-12,Sun,13,220,162
-FX2,St. Vital Centre,2026-12,Sun,14,183,142
-FX2,St. Vital Centre,2026-12,Sun,15,244,191
-FX2,St. Vital Centre,2026-12,Sun,16,156,60
-FX2,St. Vital Centre,2026-12,Sun,17,162,106
-FX2,St. Vital Centre,2026-12,Sun,18,139,31
+FX2,St. Vital Centre,2026-12,Sun,6,51,49
+FX2,St. Vital Centre,2026-12,Sun,7,215,167
+FX2,St. Vital Centre,2026-12,Sun,8,140,111
+FX2,St. Vital Centre,2026-12,Sun,9,105,93
+FX2,St. Vital Centre,2026-12,Sun,10,216,122
+FX2,St. Vital Centre,2026-12,Sun,11,283,256
+FX2,St. Vital Centre,2026-12,Sun,12,215,160
+FX2,St. Vital Centre,2026-12,Sun,13,273,212
+FX2,St. Vital Centre,2026-12,Sun,14,221,167
+FX2,St. Vital Centre,2026-12,Sun,15,301,243
+FX2,St. Vital Centre,2026-12,Sun,16,196,90
+FX2,St. Vital Centre,2026-12,Sun,17,203,147
+FX2,St. Vital Centre,2026-12,Sun,18,179,65
 FX2,St. Vital Centre,2026-12,Wee,0,89,81
 FX2,St. Vital Centre,2026-12,Wee,1,47,34
 FX2,St. Vital Centre,2026-12,Wee,5,1982,1826
@@ -10101,6 +10385,15 @@ FX3,Redonda & Pandora,2026-11,Wee,20,424,247
 FX3,Redonda & Pandora,2026-11,Wee,21,208,189
 FX3,Redonda & Pandora,2026-11,Wee,22,243,194
 FX3,Redonda & Pandora,2026-11,Wee,23,105,61
+FX3,Redonda & Pandora,2026-12,Hol,10,28,27
+FX3,Redonda & Pandora,2026-12,Hol,11,36,36
+FX3,Redonda & Pandora,2026-12,Hol,13,41,39
+FX3,Redonda & Pandora,2026-12,Hol,14,23,11
+FX3,Redonda & Pandora,2026-12,Hol,15,7,0
+FX3,Redonda & Pandora,2026-12,Hol,16,43,28
+FX3,Redonda & Pandora,2026-12,Hol,17,14,14
+FX3,Redonda & Pandora,2026-12,Hol,18,21,5
+FX3,Redonda & Pandora,2026-12,Hol,19,42,42
 FX3,Redonda & Pandora,2026-12,Sat,0,102,57
 FX3,Redonda & Pandora,2026-12,Sat,1,88,22
 FX3,Redonda & Pandora,2026-12,Sat,6,176,156
@@ -10122,19 +10415,19 @@ FX3,Redonda & Pandora,2026-12,Sat,21,115,105
 FX3,Redonda & Pandora,2026-12,Sat,22,113,106
 FX3,Redonda & Pandora,2026-12,Sat,23,154,128
 FX3,Redonda & Pandora,2026-12,Sun,5,2,1
-FX3,Redonda & Pandora,2026-12,Sun,6,162,140
-FX3,Redonda & Pandora,2026-12,Sun,7,177,133
-FX3,Redonda & Pandora,2026-12,Sun,8,77,59
-FX3,Redonda & Pandora,2026-12,Sun,9,227,189
-FX3,Redonda & Pandora,2026-12,Sun,10,177,130
-FX3,Redonda & Pandora,2026-12,Sun,11,241,220
-FX3,Redonda & Pandora,2026-12,Sun,12,237,208
-FX3,Redonda & Pandora,2026-12,Sun,13,162,91
-FX3,Redonda & Pandora,2026-12,Sun,14,246,175
-FX3,Redonda & Pandora,2026-12,Sun,15,191,99
-FX3,Redonda & Pandora,2026-12,Sun,16,156,120
-FX3,Redonda & Pandora,2026-12,Sun,17,202,168
-FX3,Redonda & Pandora,2026-12,Sun,18,166,91
+FX3,Redonda & Pandora,2026-12,Sun,6,190,167
+FX3,Redonda & Pandora,2026-12,Sun,7,213,169
+FX3,Redonda & Pandora,2026-12,Sun,8,80,62
+FX3,Redonda & Pandora,2026-12,Sun,9,275,234
+FX3,Redonda & Pandora,2026-12,Sun,10,197,150
+FX3,Redonda & Pandora,2026-12,Sun,11,273,243
+FX3,Redonda & Pandora,2026-12,Sun,12,282,251
+FX3,Redonda & Pandora,2026-12,Sun,13,170,99
+FX3,Redonda & Pandora,2026-12,Sun,14,270,175
+FX3,Redonda & Pandora,2026-12,Sun,15,231,99
+FX3,Redonda & Pandora,2026-12,Sun,16,177,140
+FX3,Redonda & Pandora,2026-12,Sun,17,228,187
+FX3,Redonda & Pandora,2026-12,Sun,18,194,111
 FX3,Redonda & Pandora,2026-12,Sun,19,198,130
 FX3,Redonda & Pandora,2026-12,Sun,20,33,18
 FX3,Redonda & Pandora,2026-12,Sun,21,5,5
@@ -10242,6 +10535,13 @@ FX3,Sturgeon & Murray Park,2026-11,Wee,20,1836,1478
 FX3,Sturgeon & Murray Park,2026-11,Wee,21,358,212
 FX3,Sturgeon & Murray Park,2026-11,Wee,22,148,133
 FX3,Sturgeon & Murray Park,2026-11,Wee,23,277,236
+FX3,Sturgeon & Murray Park,2026-12,Hol,11,17,17
+FX3,Sturgeon & Murray Park,2026-12,Hol,12,42,38
+FX3,Sturgeon & Murray Park,2026-12,Hol,13,3,0
+FX3,Sturgeon & Murray Park,2026-12,Hol,14,25,3
+FX3,Sturgeon & Murray Park,2026-12,Hol,15,37,32
+FX3,Sturgeon & Murray Park,2026-12,Hol,17,35,17
+FX3,Sturgeon & Murray Park,2026-12,Hol,18,27,15
 FX3,Sturgeon & Murray Park,2026-12,Sat,0,113,89
 FX3,Sturgeon & Murray Park,2026-12,Sat,1,87,69
 FX3,Sturgeon & Murray Park,2026-12,Sat,2,8,8
@@ -10266,19 +10566,19 @@ FX3,Sturgeon & Murray Park,2026-12,Sat,22,131,74
 FX3,Sturgeon & Murray Park,2026-12,Sat,23,103,71
 FX3,Sturgeon & Murray Park,2026-12,Sun,0,23,17
 FX3,Sturgeon & Murray Park,2026-12,Sun,6,39,39
-FX3,Sturgeon & Murray Park,2026-12,Sun,7,140,120
-FX3,Sturgeon & Murray Park,2026-12,Sun,8,211,152
+FX3,Sturgeon & Murray Park,2026-12,Sun,7,159,139
+FX3,Sturgeon & Murray Park,2026-12,Sun,8,254,186
 FX3,Sturgeon & Murray Park,2026-12,Sun,9,62,62
-FX3,Sturgeon & Murray Park,2026-12,Sun,10,195,162
-FX3,Sturgeon & Murray Park,2026-12,Sun,11,235,222
-FX3,Sturgeon & Murray Park,2026-12,Sun,12,166,119
-FX3,Sturgeon & Murray Park,2026-12,Sun,13,242,165
-FX3,Sturgeon & Murray Park,2026-12,Sun,14,173,128
-FX3,Sturgeon & Murray Park,2026-12,Sun,15,194,148
-FX3,Sturgeon & Murray Park,2026-12,Sun,16,193,82
+FX3,Sturgeon & Murray Park,2026-12,Sun,10,222,189
+FX3,Sturgeon & Murray Park,2026-12,Sun,11,297,282
+FX3,Sturgeon & Murray Park,2026-12,Sun,12,167,119
+FX3,Sturgeon & Murray Park,2026-12,Sun,13,281,179
+FX3,Sturgeon & Murray Park,2026-12,Sun,14,196,128
+FX3,Sturgeon & Murray Park,2026-12,Sun,15,237,149
+FX3,Sturgeon & Murray Park,2026-12,Sun,16,261,103
 FX3,Sturgeon & Murray Park,2026-12,Sun,17,147,107
-FX3,Sturgeon & Murray Park,2026-12,Sun,18,215,165
-FX3,Sturgeon & Murray Park,2026-12,Sun,19,134,84
+FX3,Sturgeon & Murray Park,2026-12,Sun,18,236,182
+FX3,Sturgeon & Murray Park,2026-12,Sun,19,175,110
 FX3,Sturgeon & Murray Park,2026-12,Sun,20,20,20
 FX3,Sturgeon & Murray Park,2026-12,Sun,21,42,37
 FX3,Sturgeon & Murray Park,2026-12,Sun,23,39,38
@@ -10330,14 +10630,14 @@ FX4,Downtown,2026-12,Hol,15,13,4
 FX4,Downtown,2026-12,Hol,16,18,17
 FX4,Downtown,2026-12,Hol,17,21,20
 FX4,Downtown,2026-12,Hol,18,12,9
-FX4,Downtown,2026-12,Sun,11,52,42
-FX4,Downtown,2026-12,Sun,12,81,66
-FX4,Downtown,2026-12,Sun,13,75,68
-FX4,Downtown,2026-12,Sun,14,86,57
-FX4,Downtown,2026-12,Sun,15,83,74
-FX4,Downtown,2026-12,Sun,16,74,34
-FX4,Downtown,2026-12,Sun,17,81,59
-FX4,Downtown,2026-12,Sun,18,78,51
+FX4,Downtown,2026-12,Sun,11,65,48
+FX4,Downtown,2026-12,Sun,12,102,67
+FX4,Downtown,2026-12,Sun,13,93,69
+FX4,Downtown,2026-12,Sun,14,99,59
+FX4,Downtown,2026-12,Sun,15,96,76
+FX4,Downtown,2026-12,Sun,16,92,35
+FX4,Downtown,2026-12,Sun,17,102,59
+FX4,Downtown,2026-12,Sun,18,90,52
 FX4,Downtown,2026-12,Sun,19,21,21
 FX4,Gateway at McLeod,2026-11,Wee,14,51,46
 FX4,Gateway at McLeod,2026-11,Wee,15,1212,792
@@ -10456,21 +10756,21 @@ FX4,Polo Park Hub,2026-12,Sat,20,14,0
 FX4,Polo Park Hub,2026-12,Sat,21,35,24
 FX4,Polo Park Hub,2026-12,Sat,22,18,18
 FX4,Polo Park Hub,2026-12,Sat,23,17,5
-FX4,Polo Park Hub,2026-12,Sun,6,68,49
-FX4,Polo Park Hub,2026-12,Sun,7,76,45
-FX4,Polo Park Hub,2026-12,Sun,8,140,109
-FX4,Polo Park Hub,2026-12,Sun,9,56,48
-FX4,Polo Park Hub,2026-12,Sun,10,98,62
-FX4,Polo Park Hub,2026-12,Sun,11,175,158
-FX4,Polo Park Hub,2026-12,Sun,12,113,98
-FX4,Polo Park Hub,2026-12,Sun,13,187,130
-FX4,Polo Park Hub,2026-12,Sun,14,129,108
-FX4,Polo Park Hub,2026-12,Sun,15,117,88
-FX4,Polo Park Hub,2026-12,Sun,16,165,146
-FX4,Polo Park Hub,2026-12,Sun,17,112,82
-FX4,Polo Park Hub,2026-12,Sun,18,135,104
-FX4,Polo Park Hub,2026-12,Sun,19,86,58
-FX4,Polo Park Hub,2026-12,Sun,20,15,8
+FX4,Polo Park Hub,2026-12,Sun,6,85,62
+FX4,Polo Park Hub,2026-12,Sun,7,94,54
+FX4,Polo Park Hub,2026-12,Sun,8,175,139
+FX4,Polo Park Hub,2026-12,Sun,9,70,62
+FX4,Polo Park Hub,2026-12,Sun,10,126,85
+FX4,Polo Park Hub,2026-12,Sun,11,222,181
+FX4,Polo Park Hub,2026-12,Sun,12,133,114
+FX4,Polo Park Hub,2026-12,Sun,13,231,159
+FX4,Polo Park Hub,2026-12,Sun,14,167,143
+FX4,Polo Park Hub,2026-12,Sun,15,150,120
+FX4,Polo Park Hub,2026-12,Sun,16,212,181
+FX4,Polo Park Hub,2026-12,Sun,17,134,103
+FX4,Polo Park Hub,2026-12,Sun,18,172,134
+FX4,Polo Park Hub,2026-12,Sun,19,116,77
+FX4,Polo Park Hub,2026-12,Sun,20,20,13
 FX4,Polo Park Hub,2026-12,Wee,0,90,89
 FX4,Polo Park Hub,2026-12,Wee,1,28,26
 FX4,Polo Park Hub,2026-12,Wee,5,1338,1241
@@ -10589,22 +10889,22 @@ FX4,Raleigh & Knowles,2026-12,Sat,20,129,104
 FX4,Raleigh & Knowles,2026-12,Sat,21,5,5
 FX4,Raleigh & Knowles,2026-12,Sat,22,30,30
 FX4,Raleigh & Knowles,2026-12,Sat,23,29,29
-FX4,Raleigh & Knowles,2026-12,Sun,5,5,1
-FX4,Raleigh & Knowles,2026-12,Sun,6,120,44
-FX4,Raleigh & Knowles,2026-12,Sun,7,99,94
-FX4,Raleigh & Knowles,2026-12,Sun,8,28,26
-FX4,Raleigh & Knowles,2026-12,Sun,9,129,89
-FX4,Raleigh & Knowles,2026-12,Sun,10,71,61
-FX4,Raleigh & Knowles,2026-12,Sun,11,56,36
-FX4,Raleigh & Knowles,2026-12,Sun,12,128,95
-FX4,Raleigh & Knowles,2026-12,Sun,13,21,12
-FX4,Raleigh & Knowles,2026-12,Sun,14,73,63
-FX4,Raleigh & Knowles,2026-12,Sun,15,76,62
-FX4,Raleigh & Knowles,2026-12,Sun,16,21,21
-FX4,Raleigh & Knowles,2026-12,Sun,17,94,62
-FX4,Raleigh & Knowles,2026-12,Sun,18,46,38
-FX4,Raleigh & Knowles,2026-12,Sun,19,48,29
-FX4,Raleigh & Knowles,2026-12,Sun,20,94,64
+FX4,Raleigh & Knowles,2026-12,Sun,5,7,1
+FX4,Raleigh & Knowles,2026-12,Sun,6,148,68
+FX4,Raleigh & Knowles,2026-12,Sun,7,124,118
+FX4,Raleigh & Knowles,2026-12,Sun,8,35,31
+FX4,Raleigh & Knowles,2026-12,Sun,9,161,112
+FX4,Raleigh & Knowles,2026-12,Sun,10,89,70
+FX4,Raleigh & Knowles,2026-12,Sun,11,70,45
+FX4,Raleigh & Knowles,2026-12,Sun,12,160,115
+FX4,Raleigh & Knowles,2026-12,Sun,13,28,18
+FX4,Raleigh & Knowles,2026-12,Sun,14,98,88
+FX4,Raleigh & Knowles,2026-12,Sun,15,101,83
+FX4,Raleigh & Knowles,2026-12,Sun,16,28,28
+FX4,Raleigh & Knowles,2026-12,Sun,17,126,93
+FX4,Raleigh & Knowles,2026-12,Sun,18,62,53
+FX4,Raleigh & Knowles,2026-12,Sun,19,64,45
+FX4,Raleigh & Knowles,2026-12,Sun,20,126,95
 FX4,Raleigh & Knowles,2026-12,Wee,0,92,66
 FX4,Raleigh & Knowles,2026-12,Wee,1,116,99
 FX4,Raleigh & Knowles,2026-12,Wee,5,1180,859
