@@ -1,10 +1,11 @@
 {
- "through": "2026-12-31",
+ "through": "2027-01-01",
  "api_window_start": "2026-11-14",
  "recomputed_months": [
-  "2026-12"
+  "2026-12",
+  "2027-01"
  ],
- "generated_utc": "2027-01-01T16:12Z",
+ "generated_utc": "2027-01-02T14:22Z",
  "daily_from": "2026-11-07",
- "daily_to": "2026-12-31"
+ "daily_to": "2027-01-01"
 }
